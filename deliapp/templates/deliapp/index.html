@@ -1,3 +1,4 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="es">
@@ -7,43 +8,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#492b1d">
 
+    <meta name="description" content="Deli Arepas JD: disfruta el auténtico sabor colombiano con arepas artesanales, preparadas con maíz seleccionado y mucho sabor.">
+
     <title>Deli Arepas JD | Artesanal y Delicioso</title>
 
-    <!-- ICONO DE LA PESTAÑA -->
+    <!-- Favicon -->
     <link
         rel="icon"
         type="image/svg+xml"
         href="{% static 'deliapp/img/favicon.svg' %}?v=3"
     >
 
-    <!-- ESTILOS -->
-    <link rel="stylesheet" href="{% static 'deliapp/css/styles.css' %}">
+    <!-- Hoja de estilos externa -->
+    <link
+        rel="stylesheet"
+        href="{% static 'deliapp/css/styles.css' %}"
+    >
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
+    <!-- BARRA DE NAVEGACIÓN -->
     <header>
         {% include 'deliapp/components/navbar.html' %}
     </header>
 
     <main class="main">
 
-        <!-- SECCIÓN HERO -->
-        <section class="hero">
+        <!-- PORTADA PRINCIPAL -->
+        <section class="hero" id="inicio">
             <div class="glassCard">
-                <span class="badge">100% Maíz Seleccionado</span>
 
-                <h1 class="title">DELI AREPAS</h1>
-                <h2 class="subtitle">Artesanal y Delicioso</h2>
+                <span class="badge">
+                    100% Maíz Seleccionado
+                </span>
+
+                <h1 class="title">
+                    DELI AREPAS
+                </h1>
+
+                <h2 class="subtitle">
+                    Artesanal y Delicioso
+                </h2>
 
                 <p class="description">
                     Disfruta de la auténtica tradición colombiana con arepas doradas,
-                    crujientes por fuera y generosamente rellenas por dentro. Hechas a
-                    mano con amor y el mejor maíz.
+                    crujientes por fuera y generosamente rellenas por dentro.
+                    Hechas a mano con amor y el mejor maíz.
                 </p>
 
                 <div class="heroButtons">
+
                     <a href="{% url 'menu' %}" class="btnPrimary">
                         Ver Productos
                     </a>
@@ -51,35 +66,63 @@
                     <a href="#nuestra-historia" class="btnSecondary">
                         Nuestra Historia
                     </a>
+
                 </div>
+
             </div>
         </section>
 
-        <!-- SECCIÓN NUESTROS CIMIENTOS -->
-        <section class="cimientosSection" id="nuestra-historia">
+        <!-- MISIÓN Y VISIÓN -->
+        <section
+            class="cimientosSection"
+            id="nuestra-historia"
+        >
 
-            <div class="subtag">Nuestros Cimientos</div>
+            <div class="subtag">
+                Nuestros Cimientos
+            </div>
 
-            <h2 class="sectionTitle">Tradición y Compromiso</h2>
+            <h2 class="sectionTitle">
+                Tradición y Compromiso
+            </h2>
 
             <div class="cardsGrid">
 
-                <div class="infoCard">
+                <!-- MISIÓN -->
+                <article class="infoCard">
+
                     <div class="cardHeader">
-                        <div class="iconContainer">◎</div>
-                        <h3 class="cardTitle">Misión</h3>
+
+                        <div class="iconContainer" aria-hidden="true">
+                            ◎
+                        </div>
+
+                        <h3 class="cardTitle">
+                            Misión
+                        </h3>
+
                     </div>
 
                     <p class="cardText">
                         Ofrecer productos de excelente calidad, brindando a nuestros
                         clientes una experiencia deliciosa y un servicio confiable.
                     </p>
-                </div>
 
-                <div class="infoCard">
+                </article>
+
+                <!-- VISIÓN -->
+                <article class="infoCard">
+
                     <div class="cardHeader">
-                        <div class="iconContainer">👁</div>
-                        <h3 class="cardTitle">Visión</h3>
+
+                        <div class="iconContainer" aria-hidden="true">
+                            👁
+                        </div>
+
+                        <h3 class="cardTitle">
+                            Visión
+                        </h3>
+
                     </div>
 
                     <p class="cardText">
@@ -87,34 +130,47 @@
                         creciendo junto a nuestros clientes para llevar la arepa a nuevos
                         horizontes.
                     </p>
-                </div>
+
+                </article>
 
             </div>
+
         </section>
 
-        <!-- SECCIÓN PQRS -->
-        <section class="pqrSection" id="pqr">
+        <!-- PETICIONES, QUEJAS Y RECLAMOS -->
+        <section
+            class="pqrSection"
+            id="pqr"
+        >
 
             <div class="pqrContainer">
 
+                <!-- INFORMACIÓN DE CONTACTO -->
                 <div class="pqrInfo">
 
                     <div class="pqrTag">
                         Peticiones, Quejas y Reclamos
                     </div>
 
-                    <h2 class="pqrTitle">Contáctanos</h2>
+                    <h2 class="pqrTitle">
+                        Contáctanos
+                    </h2>
 
                     <p class="pqrDesc">
                         Comunícate con nosotros para realizar tus pedidos, cotizar
-                        eventos especiales o hacer cualquier queja o reclamo que
-                        tengas con cualquiera de nuestros productos.
+                        eventos especiales o presentar cualquier petición, queja
+                        o reclamo relacionado con nuestros productos y servicios.
                     </p>
 
+                    <!-- TELÉFONO -->
                     <div class="contactoItem">
-                        <div class="contactoIcono">📞</div>
+
+                        <div class="contactoIcono" aria-hidden="true">
+                            📞
+                        </div>
 
                         <div>
+
                             <p class="contactoLabel">
                                 Llámanos o escríbenos
                             </p>
@@ -122,13 +178,20 @@
                             <p class="contactoValor">
                                 +57 321 423 1438
                             </p>
+
                         </div>
+
                     </div>
 
+                    <!-- DIRECCIÓN -->
                     <div class="contactoItem">
-                        <div class="contactoIcono">📍</div>
+
+                        <div class="contactoIcono" aria-hidden="true">
+                            📍
+                        </div>
 
                         <div>
+
                             <p class="contactoLabel">
                                 Dirección Principal
                             </p>
@@ -136,22 +199,31 @@
                             <p class="contactoValor">
                                 Carrera 15c 27 - 69s, Soacha, Cundinamarca
                             </p>
+
                         </div>
+
                     </div>
 
                 </div>
 
+                <!-- FORMULARIO PQRS -->
                 <div class="pqrCard">
 
                     <h3 class="formTitle">
                         Envíanos un mensaje
                     </h3>
 
+                    <!-- MENSAJES DE CONFIRMACIÓN O ERROR -->
                     {% if messages %}
                         {% for message in messages %}
-                            <div class="alerta-pqr {% if message.tags == 'success' %}alerta-exito{% else %}alerta-error{% endif %}">
+
+                            <div
+                                class="alerta-pqr {% if message.tags == 'success' %}alerta-exito{% else %}alerta-error{% endif %}"
+                                role="alert"
+                            >
                                 {{ message }}
                             </div>
+
                         {% endfor %}
                     {% endif %}
 
@@ -160,9 +232,12 @@
                         action="{% url 'inicio' %}#pqr"
                         class="pqrForm"
                     >
+
                         {% csrf_token %}
 
+                        <!-- NOMBRE -->
                         <div class="formGroup">
+
                             <label
                                 class="formLabel"
                                 for="{{ form.nombre.id_for_label }}"
@@ -171,9 +246,18 @@
                             </label>
 
                             {{ form.nombre }}
+
+                            {% if form.nombre.errors %}
+                                <div class="formError" role="alert">
+                                    {{ form.nombre.errors }}
+                                </div>
+                            {% endif %}
+
                         </div>
 
+                        <!-- CORREO O CELULAR -->
                         <div class="formGroup">
+
                             <label
                                 class="formLabel"
                                 for="{{ form.contacto.id_for_label }}"
@@ -182,9 +266,18 @@
                             </label>
 
                             {{ form.contacto }}
+
+                            {% if form.contacto.errors %}
+                                <div class="formError" role="alert">
+                                    {{ form.contacto.errors }}
+                                </div>
+                            {% endif %}
+
                         </div>
 
+                        <!-- MENSAJE -->
                         <div class="formGroup">
+
                             <label
                                 class="formLabel"
                                 for="{{ form.mensaje.id_for_label }}"
@@ -193,22 +286,39 @@
                             </label>
 
                             {{ form.mensaje }}
+
+                            {% if form.mensaje.errors %}
+                                <div class="formError" role="alert">
+                                    {{ form.mensaje.errors }}
+                                </div>
+                            {% endif %}
+
+                            <small class="formHelp">
+                                Tu mensaje debe tener entre 10 y 200 caracteres.
+                            </small>
+
                         </div>
 
-                        <button type="submit" class="btnContactar">
-                            Contactar
+                        <!-- BOTÓN -->
+                        <button
+                            type="submit"
+                            class="btnContactar"
+                        >
+                            Enviar mensaje
                         </button>
 
                     </form>
+
                 </div>
 
             </div>
+
         </section>
 
     </main>
 
-    <!-- FOOTER -->
-    <footer>
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
         {% include 'deliapp/components/footer.html' %}
     </footer>
 

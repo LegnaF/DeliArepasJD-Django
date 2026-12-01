@@ -148,14 +148,21 @@ urlpatterns = [
         name='api_usuarios'
     ),
 
-    # =====================================================
-    # GESTIÓN DE PQR
-    # =====================================================
+
+# =====================================================
+# GESTIÓN DE PQR
+# =====================================================
 
     path(
         'gestion-pqr/',
         views.gestion_pqr_page,
         name='gestion_pqr'
+    ),
+
+    path(
+        'gestion-pqr/responder/<int:id>/',
+        views.responder_pqr,
+        name='responder_pqr'
     ),
 
     path(

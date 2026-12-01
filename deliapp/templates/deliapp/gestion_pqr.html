@@ -1,474 +1,518 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestión de PQRS - Deli Arepas JD</title>
+
+    <title>Gestión de PQRS | Deli Arepas JD</title>
+
     <link rel="stylesheet" href="{% static 'deliapp/css/styles.css' %}">
     <link rel="stylesheet" href="{% static 'deliapp/css/pqr.css' %}">
 </head>
+
 <body>
-    <div class="pqr-page">
-        <header>
-            {% include 'deliapp/components/navbar.html' %}
-        </header>
 
-        <main class="pqr-main">
-            <!-- HERO -->
-            <section class="pqr-hero">
-                <div class="pqr-hero-content">
-                    <div class="pqr-title-area">
-                        <span class="pqr-eyebrow">CENTRO DE ATENCIÓN</span>
+<div class="pqr-page">
 
-                        <h1>Gestión de PQRS</h1>
+    <header>
+        {% include 'deliapp/components/navbar.html' %}
+    </header>
 
-                        <p>
-                            Administra las peticiones, quejas, reclamos y sugerencias
-                            recibidas por Deli Arepas JD.
-                        </p>
-                    </div>
+    <main class="pqr-main">
 
-                    <button
-                        type="button"
-                        id="btn-refresh-pqr"
-                        class="pqr-refresh-btn"
-                        onclick="actualizarLista()"
-                    >
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M20 11a8.1 8.1 0 0 0-14.9-3.9L3 10" />
-                            <path d="M3 5v5h5" />
-                            <path d="M4 13a8.1 8.1 0 0 0 14.9 3.9L21 14" />
-                            <path d="M21 19v-5h-5" />
-                        </svg>
-                        <span id="refresh-pqr-text">Actualizar lista</span>
-                    </button>
-                </div>
+        <!-- ENCABEZADO -->
+        <section class="pqr-hero">
 
-                <div class="pqr-hero-decoration">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            </section>
+            <div class="pqr-hero-content">
 
-            <!-- ESTADÍSTICAS -->
-            <section class="pqr-stats">
-                <article class="pqr-stat-card">
-                    <div class="pqr-stat-icon">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.7 8.7 0 0 1-3.4-.7L4 20l1.7-4.1A7.2 7.2 0 0 1 4 11.5 7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 8 7.5Z" />
-                        </svg>
-                    </div>
+                <div class="pqr-title-area">
 
-                    <div>
-                        <span class="pqr-stat-label">Solicitudes registradas</span>
-                        <strong id="stat-total-pqr">{{ total_count|default:0 }}</strong>
-                    </div>
-                </article>
+                    <span class="pqr-eyebrow">
+                        CENTRO DE ATENCIÓN AL CLIENTE
+                    </span>
 
-                <article class="pqr-stat-card pqr-stat-card-green">
-                    <div class="pqr-stat-icon">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M12 3v18" />
-                            <path d="M3 12h18" />
-                            <path d="M5 5l14 14" />
-                            <path d="M19 5 5 19" />
-                        </svg>
-                    </div>
-
-                    <div>
-                        <span class="pqr-stat-label">Recibidas últimos 7 días</span>
-                        <strong id="stat-recientes-pqr">{{ recientes_count|default:0 }}</strong>
-                    </div>
-                </article>
-
-                <article class="pqr-stat-card pqr-stat-card-orange">
-                    <div class="pqr-stat-icon">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <circle cx="12" cy="12" r="8" />
-                            <path d="M12 8v4l2.5 2" />
-                        </svg>
-                    </div>
-
-                    <div>
-                        <span class="pqr-stat-label">Gestión disponible</span>
-                        <strong>Activa</strong>
-                    </div>
-                </article>
-            </section>
-
-            <!-- TABLA O ESTADO VACÍO -->
-            {% if not pqrs %}
-                <section class="pqr-empty">
-                    <div class="pqr-empty-icon">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.7 8.7 0 0 1-3.4-.7L4 20l1.7-4.1A7.2 7.2 0 0 1 4 11.5 7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 8 7.5Z" />
-                        </svg>
-                    </div>
-
-                    <span class="pqr-eyebrow">SIN REGISTROS</span>
-
-                    <h2>No hay solicitudes de PQRS</h2>
+                    <h1>Gestión de PQRS</h1>
 
                     <p>
-                        Actualmente no existen peticiones, quejas, reclamos o
-                        sugerencias registradas en el sistema.
+                        Consulta las solicitudes recibidas y brinda respuestas
+                        oportunas a los clientes de Deli Arepas JD.
                     </p>
 
-                    <button
-                        type="button"
-                        class="pqr-empty-button"
-                        onclick="actualizarLista()"
-                    >
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M20 11a8.1 8.1 0 0 0-14.9-3.9L3 10" />
-                            <path d="M3 5v5h5" />
-                            <path d="M4 13a8.1 8.1 0 0 0 14.9 3.9L21 14" />
-                            <path d="M21 19v-5h-5" />
-                        </svg>
-                        Actualizar
-                    </button>
-                </section>
-            {% else %}
-                <section class="pqr-table-section" id="pqr-table-section">
-                    <div class="pqr-table-header">
-                        <div>
-                            <span class="pqr-section-label">REGISTROS</span>
-
-                            <h2>Solicitudes recibidas</h2>
-
-                            <p>Consulta y administra cada solicitud registrada.</p>
-                        </div>
-
-                        <div class="pqr-count">
-                            <strong id="pqr-count-num">{{ total_count }}</strong>
-                            <span id="pqr-count-label">
-                                {% if total_count == 1 %}registro{% else %}registros{% endif %}
-                            </span>
-                        </div>
-                    </div>
-
-                    <div class="pqr-table-wrapper">
-                        <table class="pqr-table">
-                            <thead>
-                                <tr>
-                                    <th>ID</th>
-                                    <th>Fecha</th>
-                                    <th>Cliente</th>
-                                    <th>Contacto</th>
-                                    <th>Mensaje</th>
-                                    <th class="pqr-actions-heading">Acciones</th>
-                                </tr>
-                            </thead>
-
-                            <tbody id="pqr-tbody">
-                                {% for item in pqrs %}
-                                    <tr id="pqr-row-{{ item.id }}" style="--pqr-delay: {{ forloop.counter0|add:0 }}5ms;">
-                                        <td>
-                                            <span class="pqr-id">#{{ item.id }}</span>
-                                        </td>
-
-                                        <td>
-                                            <div class="pqr-date">
-                                                <strong>{{ item.createdAt|date:"d M Y" }}</strong>
-                                                <span>{{ item.createdAt|date:"H:i" }}</span>
-                                            </div>
-                                        </td>
-
-                                        <td>
-                                            <div class="pqr-client">
-                                                <div class="pqr-avatar" id="avatar-{{ item.id }}">
-                                                    {{ item.nombre|slice:":1"|upper }}
-                                                </div>
-
-                                                <div>
-                                                    <strong id="nombre-{{ item.id }}">{{ item.nombre }}</strong>
-                                                    <span>Cliente</span>
-                                                </div>
-                                            </div>
-                                        </td>
-
-                                        <td>
-                                            <span class="pqr-contact" id="contacto-{{ item.id }}">{{ item.contacto }}</span>
-                                        </td>
-
-                                        <td>
-                                            <div class="pqr-message" id="mensaje-{{ item.id }}">{{ item.mensaje }}</div>
-                                        </td>
-
-                                        <td class="pqr-actions">
-                                            <button
-                                                type="button"
-                                                class="pqr-action-btn pqr-edit-btn"
-                                                data-id="{{ item.id }}"
-                                                data-nombre="{{ item.nombre }}"
-                                                data-contacto="{{ item.contacto }}"
-                                                data-mensaje="{{ item.mensaje }}"
-                                                onclick="abrirModalEditar(this)"
-                                                title="Editar PQR"
-                                            >
-                                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                                    <path d="M12 20h9" />
-                                                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" />
-                                                </svg>
-                                                <span>Editar</span>
-                                            </button>
-
-                                            <button
-                                                type="button"
-                                                class="pqr-action-btn pqr-delete-btn"
-                                                onclick="eliminarPqr({{ item.id }})"
-                                                title="Eliminar PQR"
-                                            >
-                                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                                    <path d="M4 7h16" />
-                                                    <path d="M10 11v6" />
-                                                    <path d="M14 11v6" />
-                                                    <path d="M6 7l1 13h10l1-13" />
-                                                    <path d="M9 7V4h6v3" />
-                                                </svg>
-                                                <span>Eliminar</span>
-                                            </button>
-                                        </td>
-                                    </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
-            {% endif %}
-
-            <div class="pqr-bottom-info">
-                <span class="pqr-bottom-dot"></span>
-                Sistema de gestión de PQRS · Deli Arepas JD
-            </div>
-        </main>
-
-        <!-- MODAL DE EDICIÓN -->
-        <div
-            id="pqr-modal-backdrop"
-            class="pqr-modal-backdrop"
-            style="display: none;"
-            onmousedown="if (event.target === this) cerrarModalEditar();"
-        >
-            <section
-                class="pqr-modal"
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="pqr-modal-title"
-            >
-                <div class="pqr-modal-header">
-                    <div>
-                        <span class="pqr-section-label">ACTUALIZACIÓN</span>
-
-                        <h2 id="pqr-modal-title">Editar solicitud #<span id="modal-pqr-id"></span></h2>
-
-                        <p>Modifica la información registrada por el cliente.</p>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="pqr-modal-close"
-                        onclick="cerrarModalEditar()"
-                        aria-label="Cerrar"
-                    >
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="m6 6 12 12" />
-                            <path d="m18 6-12 12" />
-                        </svg>
-                    </button>
                 </div>
 
-                <form id="form-editar-pqr" class="pqr-form" onsubmit="guardarEdicion(event)">
-                    <input type="hidden" id="edit-pqr-id">
+                <button
+                    type="button"
+                    class="pqr-refresh-btn"
+                    id="btn-refresh-pqr"
+                    onclick="actualizarLista()"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 11a8 8 0 0 0-14-5L3 9"/>
+                        <path d="M3 4v5h5"/>
+                        <path d="M4 13a8 8 0 0 0 14 5l3-3"/>
+                        <path d="M21 20v-5h-5"/>
+                    </svg>
 
-                    <div class="pqr-form-grid">
-                        <label class="pqr-field">
-                            <span>Nombre completo</span>
-                            <input type="text" id="edit-pqr-nombre" required>
-                        </label>
+                    Actualizar solicitudes
+                </button>
 
-                        <label class="pqr-field">
-                            <span>Contacto</span>
-                            <input type="text" id="edit-pqr-contacto" required>
-                        </label>
+            </div>
+
+        </section>
+
+
+        <!-- ESTADÍSTICAS -->
+        <section class="pqr-stats">
+
+            <article class="pqr-stat-card">
+
+                <div class="pqr-stat-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.7 8.7 0 0 1-3.4-.7L4 20l1.7-4.1A7.2 7.2 0 0 1 4 11.5 7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 8 7.5Z"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <span class="pqr-stat-label">
+                        Solicitudes registradas
+                    </span>
+
+                    <strong id="stat-total-pqr">
+                        {{ total_count|default:0 }}
+                    </strong>
+                </div>
+
+            </article>
+
+
+            <article class="pqr-stat-card">
+
+                <div class="pqr-stat-icon pqr-icon-pending">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 7v5l3 2"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <span class="pqr-stat-label">
+                        Pendientes de respuesta
+                    </span>
+
+                    <strong id="stat-pendientes-pqr">
+                        {{ pendientes_count|default:0 }}
+                    </strong>
+                </div>
+
+            </article>
+
+
+            <article class="pqr-stat-card">
+
+                <div class="pqr-stat-icon pqr-icon-success">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m5 12 4 4L19 6"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <span class="pqr-stat-label">
+                        Solicitudes respondidas
+                    </span>
+
+                    <strong id="stat-respondidas-pqr">
+                        {{ respondidas_count|default:0 }}
+                    </strong>
+                </div>
+
+            </article>
+
+
+            <article class="pqr-stat-card">
+
+                <div class="pqr-stat-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="17" rx="2"/>
+                        <path d="M16 2v4M8 2v4M3 10h18"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <span class="pqr-stat-label">
+                        Recibidas últimos 7 días
+                    </span>
+
+                    <strong id="stat-recientes-pqr">
+                        {{ recientes_count|default:0 }}
+                    </strong>
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- MENSAJES DEL SISTEMA -->
+        <div
+            id="pqr-notification"
+            class="pqr-notification"
+            role="status"
+            aria-live="polite"
+            hidden
+        ></div>
+
+
+        <!-- LISTADO -->
+        <section class="pqr-list-section">
+
+            <div class="pqr-section-heading">
+
+                <div>
+                    <span class="pqr-section-label">
+                        ATENCIÓN Y SEGUIMIENTO
+                    </span>
+
+                    <h2>Solicitudes de los clientes</h2>
+
+                    <p>
+                        El mensaje original se conserva sin modificaciones.
+                        Puedes registrar una respuesta desde cada solicitud.
+                    </p>
+                </div>
+
+                <span class="pqr-total-badge">
+                    {{ total_count|default:0 }}
+                    registros
+                </span>
+
+            </div>
+
+
+            {% if pqrs %}
+
+                <div class="pqr-list">
+
+                    {% for item in pqrs %}
+
+                        <article
+                            class="pqr-card"
+                            id="pqr-card-{{ item.id }}"
+                        >
+
+                            <!-- CABECERA DE SOLICITUD -->
+                            <div class="pqr-card-header">
+
+                                <div class="pqr-card-identification">
+
+                                    <span class="pqr-id">
+                                        SOLICITUD #{{ item.id }}
+                                    </span>
+
+                                    <div class="pqr-client-info">
+
+                                        <div class="pqr-avatar">
+                                            {{ item.nombre|slice:":1"|upper }}
+                                        </div>
+
+                                        <div>
+                                            <h3>{{ item.nombre }}</h3>
+
+                                            <span>
+                                                {{ item.contacto }}
+                                            </span>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="pqr-card-status">
+
+                                    {% if item.esta_respondida %}
+
+                                        <span class="pqr-status pqr-status-answered">
+                                            <span></span>
+                                            Respondida
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="pqr-status pqr-status-pending">
+                                            <span></span>
+                                            Pendiente de respuesta
+                                        </span>
+
+                                    {% endif %}
+
+                                    <span class="pqr-date">
+                                        {{ item.createdAt|date:"d/m/Y" }}
+                                        ·
+                                        {{ item.createdAt|date:"H:i" }}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- MENSAJE ORIGINAL -->
+                            <section class="pqr-original">
+
+                                <div class="pqr-content-heading">
+
+                                    <div>
+                                        <span class="pqr-section-label">
+                                            CLIENTE · SOLICITUD RECIBIDA
+                                        </span>
+
+                                        <h4>Mensaje original</h4>
+                                    </div>
+
+                                    <span class="pqr-readonly-label">
+                                        Solo lectura
+                                    </span>
+
+                                </div>
+
+                                <div class="pqr-original-message">
+                                    {{ item.mensaje }}
+                                </div>
+
+                            </section>
+
+
+                            <!-- RESPUESTA REGISTRADA -->
+                            {% if item.esta_respondida %}
+
+                                <section
+                                    class="pqr-saved-response"
+                                    id="pqr-saved-response-{{ item.id }}"
+                                >
+
+                                    <div class="pqr-content-heading">
+
+                                        <div>
+                                            <span class="pqr-section-label">
+                                                RESPUESTA REGISTRADA
+                                            </span>
+
+                                            <h4>Respuesta del equipo</h4>
+                                        </div>
+
+                                        <span class="pqr-status pqr-status-answered">
+                                            Registrada
+                                        </span>
+
+                                    </div>
+
+                                    <p class="pqr-response-text">
+                                        {{ item.respuesta }}
+                                    </p>
+
+                                    <div class="pqr-response-meta">
+
+                                        <span>
+                                            Respondido por:
+                                            <strong>
+                                                {% if item.respondido_por %}
+                                                    {{ item.respondido_por.get_full_name|default:item.respondido_por.username }}
+                                                {% else %}
+                                                    Usuario no disponible
+                                                {% endif %}
+                                            </strong>
+                                        </span>
+
+                                        {% if item.fecha_respuesta %}
+                                            <span>
+                                                Fecha:
+                                                <strong>
+                                                    {{ item.fecha_respuesta|date:"d/m/Y H:i" }}
+                                                </strong>
+                                            </span>
+                                        {% endif %}
+
+                                    </div>
+
+                                </section>
+
+                            {% endif %}
+
+
+                            <!-- FORMULARIO DE RESPUESTA -->
+                            <section class="pqr-answer-section">
+
+                                <div class="pqr-content-heading">
+
+                                    <div>
+                                        <span class="pqr-section-label">
+                                            RESPUESTA · MÁXIMO 1.000 CARACTERES
+                                        </span>
+
+                                        <h4>
+                                            {% if item.esta_respondida %}
+                                                Actualizar respuesta
+                                            {% else %}
+                                                Responder al cliente
+                                            {% endif %}
+                                        </h4>
+                                    </div>
+
+                                </div>
+
+
+                                <form
+                                    class="pqr-answer-form"
+                                    data-pqr-id="{{ item.id }}"
+                                    data-url="{% url 'responder_pqr' item.id %}"
+                                    onsubmit="enviarRespuesta(event, this)"
+                                >
+
+                                    {% csrf_token %}
+
+                                    <label
+                                        for="respuesta-{{ item.id }}"
+                                        class="pqr-answer-label"
+                                    >
+                                        Escribe una respuesta clara y respetuosa
+                                    </label>
+
+                                    <textarea
+                                        id="respuesta-{{ item.id }}"
+                                        class="pqr-answer-input"
+                                        name="respuesta"
+                                        rows="5"
+                                        minlength="10"
+                                        maxlength="1000"
+                                        required
+                                        placeholder="Escribe aquí la respuesta para el cliente..."
+                                        oninput="actualizarContador(this)"
+                                    >{% if item.esta_respondida %}{{ item.respuesta }}{% endif %}</textarea>
+
+
+                                    <div class="pqr-input-footer">
+
+                                        <span class="pqr-input-help">
+                                            Entre 10 y 1.000 caracteres.
+                                        </span>
+
+                                        <span
+                                            class="pqr-character-counter"
+                                            id="contador-{{ item.id }}"
+                                        >
+                                            {% if item.esta_respondida %}
+                                                {{ item.respuesta|length }}
+                                            {% else %}
+                                                0
+                                            {% endif %}
+                                            / 1000
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="pqr-answer-footer">
+
+                                        <p class="pqr-security-note">
+                                            La respuesta quedará registrada
+                                            con el usuario y la fecha de envío.
+                                        </p>
+
+                                        <button
+                                            type="submit"
+                                            class="pqr-submit-btn"
+                                        >
+
+                                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="m22 2-7 20-4-9-9-4Z"/>
+                                                <path d="M22 2 11 13"/>
+                                            </svg>
+
+                                            <span>
+                                                {% if item.esta_respondida %}
+                                                    Actualizar respuesta
+                                                {% else %}
+                                                    Enviar respuesta
+                                                {% endif %}
+                                            </span>
+
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                            </section>
+
+
+                            <!-- ELIMINACIÓN SOLO PARA ADMINISTRADOR -->
+                            {% if request.user.is_superuser %}
+
+                                <div class="pqr-admin-actions">
+
+                                    <button
+                                        type="button"
+                                        class="pqr-delete-btn"
+                                        onclick="eliminarPqr({{ item.id }})"
+                                    >
+                                        Eliminar solicitud
+                                    </button>
+
+                                </div>
+
+                            {% endif %}
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="pqr-empty">
+
+                    <div class="pqr-empty-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.7 8.7 0 0 1-3.4-.7L4 20l1.7-4.1A7.2 7.2 0 0 1 4 11.5 7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 8 7.5Z"/>
+                        </svg>
                     </div>
 
-                    <label class="pqr-field">
-                        <span>Mensaje de la solicitud</span>
-                        <textarea id="edit-pqr-mensaje" required></textarea>
-                    </label>
+                    <span class="pqr-eyebrow">
+                        SIN REGISTROS
+                    </span>
 
-                    <div class="pqr-modal-footer">
-                        <button
-                            type="button"
-                            class="pqr-cancel-btn"
-                            id="btn-cancelar-pqr"
-                            onclick="cerrarModalEditar()"
-                        >
-                            Cancelar
-                        </button>
+                    <h3>No hay solicitudes registradas</h3>
 
-                        <button
-                            type="submit"
-                            class="pqr-save-btn"
-                            id="btn-guardar-pqr"
-                        >
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M5 4h12l2 2v14H5Z" />
-                                <path d="M8 4v6h8V4" />
-                                <path d="M8 20v-6h8v6" />
-                            </svg>
-                            <span id="btn-guardar-texto">Guardar cambios</span>
-                        </button>
-                    </div>
-                </form>
-            </section>
+                    <p>
+                        Cuando un cliente envíe una petición, queja,
+                        reclamo o sugerencia, aparecerá en esta sección.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <div class="pqr-bottom-info">
+            <span class="pqr-bottom-dot"></span>
+            Gestión de solicitudes · Deli Arepas JD
         </div>
 
-        <footer>
-            {% include 'deliapp/components/footer.html' %}
-        </footer>
-    </div>
+    </main>
 
-    {% csrf_token %}
 
-    <script>
-        const csrfToken = document.querySelector("[name=csrfmiddlewaretoken]").value;
+    <footer>
+        {% include 'deliapp/components/footer.html' %}
+    </footer>
 
-        function actualizarLista() {
-            const btn = document.getElementById("btn-refresh-pqr");
-            const txt = document.getElementById("refresh-pqr-text");
-            if (btn && txt) {
-                btn.classList.add("is-loading");
-                btn.disabled = true;
-                txt.textContent = "Actualizando...";
-            }
-            window.location.reload();
-        }
+</div>
 
-        // ABRIR MODAL DE EDICIÓN
-        function abrirModalEditar(btn) {
-            const id = btn.dataset.id;
-            const nombre = btn.dataset.nombre;
-            const contacto = btn.dataset.contacto;
-            const mensaje = btn.dataset.mensaje;
 
-            document.getElementById("edit-pqr-id").value = id;
-            document.getElementById("modal-pqr-id").textContent = id;
-            document.getElementById("edit-pqr-nombre").value = nombre;
-            document.getElementById("edit-pqr-contacto").value = contacto;
-            document.getElementById("edit-pqr-mensaje").value = mensaje;
-
-            document.getElementById("pqr-modal-backdrop").style.display = "flex";
-        }
-
-        function cerrarModalEditar() {
-            document.getElementById("pqr-modal-backdrop").style.display = "none";
-        }
-
-        // Cerrar modal con tecla Escape
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape") {
-                cerrarModalEditar();
-            }
-        });
-
-        // GUARDAR EDICIÓN (POST a /gestion-pqr/editar/<id>/)
-        async function guardarEdicion(event) {
-            event.preventDefault();
-
-            const id = document.getElementById("edit-pqr-id").value;
-            const nombre = document.getElementById("edit-pqr-nombre").value.trim();
-            const contacto = document.getElementById("edit-pqr-contacto").value.trim();
-            const mensaje = document.getElementById("edit-pqr-mensaje").value.trim();
-
-            const btnGuardar = document.getElementById("btn-guardar-pqr");
-            const btnCancelar = document.getElementById("btn-cancelar-pqr");
-            const textoGuardar = document.getElementById("btn-guardar-texto");
-
-            btnGuardar.disabled = true;
-            btnCancelar.disabled = true;
-            textoGuardar.textContent = "Guardando...";
-
-            try {
-                const res = await fetch(`/gestion-pqr/editar/${id}/`, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "X-CSRFToken": csrfToken,
-                    },
-                    body: JSON.stringify({ nombre, contacto, mensaje }),
-                });
-
-                const data = await res.json();
-
-                if (!res.ok) {
-                    throw new Error(data.error || "Error al actualizar la PQR");
-                }
-
-                // Actualizar la fila en la tabla sin recargar
-                document.getElementById(`nombre-${id}`).textContent = nombre;
-                document.getElementById(`avatar-${id}`).textContent = nombre.charAt(0).toUpperCase();
-                document.getElementById(`contacto-${id}`).textContent = contacto;
-                document.getElementById(`mensaje-${id}`).textContent = mensaje;
-
-                const editBtn = document.querySelector(`#pqr-row-${id} .pqr-edit-btn`);
-                if (editBtn) {
-                    editBtn.dataset.nombre = nombre;
-                    editBtn.dataset.contacto = contacto;
-                    editBtn.dataset.mensaje = mensaje;
-                }
-
-                cerrarModalEditar();
-            } catch (err) {
-                alert(err.message || "Error al actualizar");
-            } finally {
-                btnGuardar.disabled = false;
-                btnCancelar.disabled = false;
-                textoGuardar.textContent = "Guardar cambios";
-            }
-        }
-
-        // ELIMINAR PQR (DELETE a /gestion-pqr/eliminar/<id>/)
-        async function eliminarPqr(id) {
-            if (!confirm("¿Estás seguro de que deseas eliminar este PQR?")) return;
-
-            try {
-                const res = await fetch(`/gestion-pqr/eliminar/${id}/`, {
-                    method: "DELETE",
-                    headers: {
-                        "X-CSRFToken": csrfToken,
-                    },
-                });
-
-                const data = await res.json();
-
-                if (!res.ok) {
-                    throw new Error(data.error || "No se pudo eliminar el registro");
-                }
-
-                const fila = document.getElementById(`pqr-row-${id}`);
-                if (fila) fila.remove();
-
-                // Actualizar contadores
-                const restantes = document.querySelectorAll("#pqr-tbody tr").length;
-                const totalEl = document.getElementById("stat-total-pqr");
-                const countNum = document.getElementById("pqr-count-num");
-                const countLabel = document.getElementById("pqr-count-label");
-
-                if (totalEl) totalEl.textContent = restantes;
-                if (countNum) countNum.textContent = restantes;
-                if (countLabel) countLabel.textContent = restantes === 1 ? "registro" : "registros";
-
-                if (restantes === 0) {
-                    window.location.reload();
-                }
-            } catch (err) {
-                alert(err.message || "Error al eliminar");
-            }
-        }
-    </script>
+<script src="{% static 'deliapp/js/gestion_pqr.js' %}" defer></script>
 </body>
 </html>

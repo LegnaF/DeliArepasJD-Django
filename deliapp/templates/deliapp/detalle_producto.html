@@ -1,12 +1,18 @@
+
+{# Carga de archivos estáticos de Django. #}
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <!-- Configuración del documento. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Título dinámico del producto. -->
     <title>{{ producto.nombre }} | Deli Arepas JD</title>
 
+    <!-- Hojas de estilos. -->
     <link rel="stylesheet" href="{% static 'deliapp/css/styles.css' %}">
     <link rel="stylesheet" href="{% static 'deliapp/css/detalle_producto.css' %}">
 </head>
@@ -14,10 +20,12 @@
 <body>
 <div class="detalle-page">
 
+    <!-- Barra de navegación. -->
     {% include 'deliapp/components/navbar.html' %}
 
     <main class="detalle-container">
 
+        <!-- Ruta de navegación. -->
         <nav class="detalle-migas" aria-label="Ruta de navegación">
             <a href="{% url 'inicio' %}">Inicio</a>
             <span>/</span>
@@ -26,8 +34,10 @@
             <span>{{ producto.nombre }}</span>
         </nav>
 
+        <!-- Contenedor principal del detalle del producto. -->
         <section class="detalle-card">
 
+            <!-- Imagen y estado del inventario. -->
             <div class="detalle-imagen-contenedor">
                 <img
                     class="detalle-imagen"
@@ -47,6 +57,7 @@
                 {% endif %}
             </div>
 
+            <!-- Información general y comercial del producto. -->
             <div class="detalle-informacion">
 
                 <span class="detalle-etiqueta">DELI AREPAS JD</span>
@@ -61,6 +72,7 @@
                     {{ producto.descripcion|default:"Una deliciosa preparación artesanal, elaborada para disfrutar el auténtico sabor de nuestras arepas." }}
                 </p>
 
+                <!-- Visualización del precio y las promociones. -->
                 <div class="detalle-precio-contenedor">
 
                     {% if producto.descuento > 0 %}
@@ -84,6 +96,7 @@
                     {% endif %}
                 </div>
 
+                <!-- Estado de disponibilidad del producto. -->
                 <div class="detalle-disponibilidad">
                     {% if producto.stock > 0 %}
                         <span class="detalle-punto disponible"></span>
@@ -94,12 +107,14 @@
                     {% endif %}
                 </div>
 
+                <!-- Cantidad de unidades disponibles. -->
                 {% if producto.stock > 0 %}
                     <p class="detalle-stock">
                         Unidades disponibles: {{ producto.stock }}
                     </p>
                 {% endif %}
 
+                <!-- Opciones de navegación. -->
                 <div class="detalle-acciones">
                     <a href="{% url 'menu' %}" class="detalle-btn-principal">
                         Volver al menú
@@ -117,6 +132,7 @@
             </div>
         </section>
 
+        <!-- Sección de características del servicio. -->
         <section class="detalle-confianza">
             <article>
                 <span class="confianza-icono">01</span>
@@ -145,6 +161,7 @@
 
     </main>
 
+    <!-- Pie de página. -->
     {% include 'deliapp/components/footer.html' %}
 
 </div>

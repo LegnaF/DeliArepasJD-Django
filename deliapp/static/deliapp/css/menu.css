@@ -2213,3 +2213,56 @@ body.carrito-abierto {
         transition-duration: 0.01ms !important;
     }
 }
+
+.menu-toast-notificacion {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 300px;
+    max-width: 92vw;
+    padding: 16px 26px;
+    border-radius: 14px;
+    background-color: #1b5e20;
+    border: 2px solid #a5d6a7;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    animation: toastCentroEntrada 0.25s ease-out;
+}
+
+.menu-toast-notificacion[hidden] {
+    display: none !important;
+}
+
+.menu-toast-notificacion .toast-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: #4caf50;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 900;
+}
+
+@keyframes toastCentroEntrada {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+}

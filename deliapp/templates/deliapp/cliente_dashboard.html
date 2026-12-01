@@ -1,26 +1,33 @@
+
+{# Carga de archivos estáticos. #}
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <!-- Configuración del documento. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel de Cliente | Deli Arepas JD</title>
 
+    <!-- Importación de tipografías. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@700;800;900&display=swap" rel="stylesheet">
 
+    <!-- Hojas de estilos. -->
     <link rel="stylesheet" href="{% static 'deliapp/css/styles.css' %}">
     <link rel="stylesheet" href="{% static 'deliapp/css/cliente.css' %}">
 </head>
 
 <body class="cliente-layout">
 
+    <!-- Barra de navegación. -->
     {% include 'deliapp/components/navbar.html' %}
 
     <main class="cliente-container">
 
-        <!-- Encabezado del Panel -->
+        <!-- Encabezado del panel. -->
         <header class="cliente-header">
             <div class="cliente-header-copy">
                 <span class="cliente-eyebrow">GESTIÓN DEL CLIENTE</span>
@@ -35,11 +42,13 @@
             </div>
         </header>
 
-        <!-- 1. Módulos de Servicio -->
+        <!-- Módulos de servicio. -->
         <section class="cliente-seccion">
             <h2 class="cliente-titulo-seccion">Servicios del Cliente</h2>
 
             <div class="modulos-cliente-grid">
+
+                <!-- Acceso a la cuenta. -->
                 <article class="modulo-cliente-card">
                     <div>
                         <span class="modulo-cliente-codigo">01 · CUENTA</span>
@@ -49,6 +58,7 @@
                     <a href="{% url 'login' %}" class="btn-modulo-cliente">Ingresar →</a>
                 </article>
 
+                <!-- Acceso al catálogo. -->
                 <article class="modulo-cliente-card">
                     <div>
                         <span class="modulo-cliente-codigo">02 · CATÁLOGO</span>
@@ -58,6 +68,7 @@
                     <a href="{% url 'menu' %}" class="btn-modulo-cliente">Ingresar →</a>
                 </article>
 
+                <!-- Gestión de pedidos. -->
                 <article class="modulo-cliente-card">
                     <div>
                         <span class="modulo-cliente-codigo">03 · ORDEN</span>
@@ -67,6 +78,7 @@
                     <a href="{% url 'consultar_pedido' %}" class="btn-modulo-cliente">Ingresar →</a>
                 </article>
 
+                <!-- Acceso al módulo de pagos. -->
                 <article class="modulo-cliente-card">
                     <div>
                         <span class="modulo-cliente-codigo">04 · FACTURACIÓN</span>
@@ -76,25 +88,31 @@
                     <a href="{% url 'menu' %}" class="btn-modulo-cliente">Ingresar →</a>
                 </article>
 
+                <!-- Módulo de atención PQRS. -->
                 <article class="modulo-cliente-card">
                     <div>
                         <span class="modulo-cliente-codigo">05 · ATENCIÓN</span>
                         <h3>PQRS</h3>
                         <p>Crear y consultar peticiones, quejas, reclamos o sugerencias.</p>
                     </div>
-                    <a href="{% url 'inicio' %}#contacto" class="btn-modulo-cliente">Ingresar →</a>
+                    <a href="{% url 'inicio' %}#pqr" class="btn-modulo-cliente">Ingresar →</a>
                 </article>
             </div>
         </section>
 
-        <!-- 2. Historial de Pedidos -->
+        <!-- Historial de pedidos. -->
         <section class="cliente-seccion" id="mis-pedidos">
             <h2 class="cliente-titulo-seccion">Mis Pedidos</h2>
 
+            <!-- Validación de pedidos registrados. -->
             {% if pedidos %}
                 <div class="pedidos-lista">
+
+                    <!-- Recorrido de los pedidos del cliente. -->
                     {% for p in pedidos %}
                         <article class="tarjeta-pedido-cliente">
+
+                            <!-- Identificación y estado del pedido. -->
                             <div class="tarjeta-cabecera">
                                 <span class="pedido-codigo">Pedido #{{ p.id }}</span>
                                 <span class="badge-cliente estado-{{ p.estado }}">
@@ -102,6 +120,7 @@
                                 </span>
                             </div>
 
+                            <!-- Detalle de productos asociados. -->
                             <div class="items-cliente-lista">
                                 {% for item in p.detallepedido.all %}
                                     <div class="item-cliente-linea">
@@ -115,12 +134,14 @@
                                 {% endfor %}
                             </div>
 
+                            <!-- Dirección de entrega. -->
                             {% if p.cliente.direccion %}
                                 <p class="direccion-pedido-cliente">
                                     <strong>Dirección de entrega:</strong> {{ p.cliente.direccion }}
                                 </p>
                             {% endif %}
 
+                            <!-- Fecha e importe total. -->
                             <div class="tarjeta-pie">
                                 <span class="fecha-pedido">
                                     Fecha: {{ p.createdAt|date:"d/m/Y H:i" }}
@@ -132,6 +153,8 @@
                         </article>
                     {% endfor %}
                 </div>
+
+            <!-- Mensaje cuando no existen pedidos. -->
             {% else %}
                 <div class="sin-pedidos">
                     <h3>Aún no has realizado ningún pedido</h3>
@@ -145,6 +168,7 @@
 
     </main>
 
+    <!-- Pie de página. -->
     {% include 'deliapp/components/footer.html' %}
 
 </body>

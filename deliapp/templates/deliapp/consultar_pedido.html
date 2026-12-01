@@ -1,32 +1,43 @@
+
+{# Carga el sistema de gestión de archivos estáticos de Django. #}
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <!-- Configuración de metadatos y visualización adaptable del documento. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#38251c">
 
     <title>Consultar Pedido | Deli Arepas JD</title>
 
+    <!-- Importación de recursos tipográficos externos. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@700;800;900&display=swap" rel="stylesheet">
 
+    <!-- Vinculación de las hojas de estilos global y específica del módulo. -->
     <link rel="stylesheet" href="{% static 'deliapp/css/styles.css' %}">
     <link rel="stylesheet" href="{% static 'deliapp/css/consultar_pedido.css' %}">
 </head>
 
 <body class="consulta-body">
 
+    <!-- Inclusión del componente reutilizable de navegación. -->
     {% include 'deliapp/components/navbar.html' %}
 
+    <!-- Contenedor principal del módulo de consulta de pedidos. -->
     <main class="consulta-page">
         <div class="consulta-container">
+
+            <!-- Encabezado descriptivo e instrucciones para consultar una orden. -->
             <header class="consulta-header">
                 <h1>Consultar estado de pedido</h1>
                 <p>Ingresa el número de tu pedido y el teléfono registrado al momento de la compra.</p>
             </header>
 
+            <!-- Visualización de mensajes informativos generados desde el backend. -->
             {% if messages %}
                 {% for message in messages %}
                     <div class="consulta-alert {% if message.tags %}{{ message.tags }}{% else %}info{% endif %}" role="status">
@@ -35,15 +46,20 @@
                 {% endfor %}
             {% endif %}
 
+            <!-- Presentación de mensajes de error cuando existe una validación fallida. -->
             {% if error %}
                 <div class="consulta-alert error" role="alert">
                     {{ error }}
                 </div>
             {% endif %}
 
+            <!-- Formulario de búsqueda mediante identificador del pedido y teléfono del cliente. -->
             <div class="consulta-card">
                 <form method="post" class="consulta-form">
+
+                    <!-- Token de seguridad CSRF para validar el envío del formulario en Django. -->
                     {% csrf_token %}
+
                     <div class="consulta-field">
                         <label for="pedido_id">Número de pedido</label>
                         <input
@@ -69,17 +85,22 @@
                         >
                     </div>
 
+                    <!-- Botón que envía los datos mediante el método POST para procesar la consulta. -->
                     <button type="submit" class="consulta-btn">Buscar pedido</button>
                 </form>
             </div>
 
+            <!-- Renderizado condicional de los resultados cuando el backend encuentra un pedido. -->
             {% if pedido %}
                 <div class="consulta-card">
+
+                    <!-- Encabezado del resultado con identificador y estado actual de la orden. -->
                     <div class="pedido-resultado-header">
                         <h2>Pedido #{{ pedido.id }}</h2>
                         <span class="estado-pill">{{ pedido.get_estado_display }}</span>
                     </div>
 
+                    <!-- Presentación de los datos asociados al cliente y a la orden consultada. -->
                     <div class="pedido-datos">
                         <p><strong>Cliente:</strong> {{ pedido.cliente.nombre }}</p>
                         <p><strong>Teléfono:</strong> {{ pedido.cliente.telefono }}</p>
@@ -87,6 +108,7 @@
                         <p><strong>Fecha:</strong> {{ pedido.createdAt|date:"d/m/Y H:i" }}</p>
                     </div>
 
+                    <!-- Tabla estructurada para visualizar los productos asociados al pedido. -->
                     <table class="pedido-items-tabla">
                         <thead>
                             <tr>
@@ -96,6 +118,8 @@
                             </tr>
                         </thead>
                         <tbody>
+
+                            <!-- Iteración sobre los detalles relacionados con la orden mediante el ORM de Django. -->
                             {% for item in pedido.detallepedido.all %}
                                 <tr>
                                     <td>{{ item.producto.nombre }}</td>
@@ -106,14 +130,17 @@
                         </tbody>
                     </table>
 
+                    <!-- Presentación del importe total registrado para el pedido. -->
                     <p class="pedido-total-final">Total: ${{ pedido.total|floatformat:0 }}</p>
                 </div>
             {% endif %}
 
+            <!-- Enlace de navegación inversa hacia el catálogo de productos. -->
             <a href="{% url 'menu' %}" class="consulta-volver">&larr; Volver al menú</a>
         </div>
     </main>
 
+    <!-- Inclusión del componente reutilizable de pie de página. -->
     {% include 'deliapp/components/footer.html' %}
 
 </body>

@@ -301,3 +301,11 @@ LOGGING = {
         },
     },
 }
+
+# =========================================================
+# WOMPI COLOMBIA (SANDBOX / PRODUCCIÓN)
+# =========================================================
+WOMPI_PUBLIC_KEY = "pub_test_7GWFerL4aEfp79VzbjDrJaVd9N9x3zUK"
+WOMPI_PRIVATE_KEY = "prv_test_54uQGvdmHwZGIN1upeF3YZ51yYe9TIEx"
+WOMPI_INTEGRITY_SECRET = "test_integrity_4bswAPxEc26d5UisUPCXXECS4PkTB8UY"
+WOMPI_API_URL = "https://sandbox.wompi.co/v1"  # En producción cambia a https://production.wompi.co/v1
