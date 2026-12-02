@@ -7083,3 +7083,74 @@ DETAIL:  Ya existe la llave (username)=(154545454).
 2026-12-01 21:20:33 | INFO | django.utils.autoreload | C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\deliapp\forms.py changed, reloading.
 2026-12-01 21:20:34 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
 2026-12-01 21:20:47 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-01 21:20:50 | INFO | django.server | "GET /usuarios/ HTTP/1.1" 200 24381
+2026-12-01 21:20:50 | INFO | django.server | "GET /api/usuarios/ HTTP/1.1" 200 401
+2026-12-01 21:21:00 | WARNING | django.request | Bad Request: /api/usuarios/
+2026-12-01 21:21:00 | WARNING | django.server | "PUT /api/usuarios/ HTTP/1.1" 400 54
+2026-12-01 21:21:07 | WARNING | django.request | Bad Request: /api/usuarios/
+2026-12-01 21:21:07 | WARNING | django.server | "PUT /api/usuarios/ HTTP/1.1" 400 54
+2026-12-01 21:21:45 | INFO | django.server | "GET / HTTP/1.1" 200 18492
+2026-12-01 21:21:45 | INFO | django.server | "GET /static/deliapp/img/fondo.jpg HTTP/1.1" 304 0
+2026-12-01 21:21:56 | INFO | django.server | "GET /menu/ HTTP/1.1" 200 22019
+2026-12-01 21:21:56 | INFO | django.server | "GET /static/deliapp/css/menu.css HTTP/1.1" 304 0
+2026-12-01 21:21:56 | INFO | django.server | "GET /static/deliapp/js/menu.js HTTP/1.1" 304 0
+2026-12-01 21:21:56 | WARNING | django.request | Not Found: /arepa3.jpg
+2026-12-01 21:21:56 | WARNING | django.server | "GET /arepa3.jpg HTTP/1.1" 404 13083
+2026-12-01 21:24:24 | INFO | django.server | "GET /menu/ HTTP/1.1" 200 22019
+2026-12-01 21:24:24 | WARNING | django.request | Not Found: /arepa3.jpg
+2026-12-01 21:24:24 | WARNING | django.server | "GET /arepa3.jpg HTTP/1.1" 404 13083
+2026-12-01 21:24:25 | INFO | django.server | "GET / HTTP/1.1" 200 18418
+2026-12-01 21:27:17 | INFO | django.server | "GET / HTTP/1.1" 200 20921
+2026-12-01 21:27:17 | INFO | django.server | "GET /static/deliapp/img/favicon.svg?v=3 HTTP/1.1" 200 1873
+2026-12-01 21:27:21 | INFO | django.server | "GET /cliente/ HTTP/1.1" 200 16716
+2026-12-01 21:27:21 | INFO | django.server | "GET /static/deliapp/css/cliente.css HTTP/1.1" 304 0
+2026-12-01 21:29:08 | INFO | django.server | "GET / HTTP/1.1" 200 21057
+2026-12-01 21:29:17 | INFO | django.server | "GET /cliente/ HTTP/1.1" 200 16852
+2026-12-01 21:29:17 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 304 0
+2026-12-01 21:29:17 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 304 0
+2026-12-01 21:29:38 | INFO | django.server | "GET /login/ HTTP/1.1" 302 0
+2026-12-01 21:29:39 | INFO | django.server | "GET / HTTP/1.1" 200 21057
+2026-12-01 21:29:41 | INFO | django.server | "GET /cliente/ HTTP/1.1" 200 16852
+2026-12-01 21:29:43 | INFO | django.server | "GET /menu/ HTTP/1.1" 200 24658
+2026-12-01 21:29:43 | WARNING | django.request | Not Found: /arepa3.jpg
+2026-12-01 21:29:43 | WARNING | django.server | "GET /arepa3.jpg HTTP/1.1" 404 13083
+2026-12-01 21:29:46 | INFO | django.server | "GET /cliente/ HTTP/1.1" 200 16852
+2026-12-01 21:29:47 | INFO | django.server | "GET /consultar-pedido/ HTTP/1.1" 200 15847
+2026-12-01 21:29:47 | INFO | django.server | "GET /static/deliapp/css/consultar_pedido.css HTTP/1.1" 200 4102
+2026-12-01 21:29:50 | INFO | django.server | "GET /menu/ HTTP/1.1" 200 24658
+2026-12-01 21:29:50 | WARNING | django.request | Not Found: /arepa3.jpg
+2026-12-01 21:29:50 | WARNING | django.server | "GET /arepa3.jpg HTTP/1.1" 404 13083
+2026-12-01 21:29:52 | INFO | django.server | "GET /cliente/ HTTP/1.1" 200 16852
+2026-12-01 21:29:54 | INFO | django.server | "GET /menu/ HTTP/1.1" 200 24658
+2026-12-01 21:29:54 | WARNING | django.request | Not Found: /arepa3.jpg
+2026-12-01 21:29:54 | WARNING | django.server | "GET /arepa3.jpg HTTP/1.1" 404 13083
+2026-12-01 21:29:57 | INFO | django.server | "GET /cliente/ HTTP/1.1" 200 16852
+2026-12-01 21:29:58 | INFO | django.server | "GET / HTTP/1.1" 200 21057
+2026-12-01 21:31:24 | INFO | django.server | "GET /menu/ HTTP/1.1" 200 24658
+2026-12-01 21:31:24 | WARNING | django.request | Not Found: /arepa3.jpg
+2026-12-01 21:31:24 | WARNING | django.server | "GET /arepa3.jpg HTTP/1.1" 404 13083
+2026-12-01 21:32:43 | INFO | django.server | "GET /cliente/ HTTP/1.1" 200 16852
+2026-12-01 21:32:45 | INFO | django.server | "GET /admin-dashboard/ HTTP/1.1" 200 34663
+2026-12-01 21:32:45 | INFO | django.server | "GET /static/deliapp/js/admin_dashboard.js HTTP/1.1" 304 0
+2026-12-01 21:32:45 | INFO | django.server | "GET /static/deliapp/css/admin_dashboard.css HTTP/1.1" 304 0
+2026-12-01 21:32:49 | INFO | django.server | "GET /admin-dashboard/productos/ HTTP/1.1" 200 9473
+2026-12-01 21:32:49 | WARNING | django.server | "GET /static/deliapp/js/productos_admin.js%20defer HTTP/1.1" 404 1974
+2026-12-01 21:32:49 | INFO | django.server | "GET /static/deliapp/css/productos_admin.css?v=20261118-2 HTTP/1.1" 304 0
+2026-12-01 21:32:49 | INFO | django.server | "GET /static/deliapp/img/arepa3.jpg HTTP/1.1" 304 0
+2026-12-01 21:35:53 | INFO | django.server | "GET /admin-dashboard/productos/ HTTP/1.1" 200 9473
+2026-12-01 21:35:53 | WARNING | django.server | "GET /static/deliapp/js/productos_admin.js%20defer HTTP/1.1" 404 1974
+2026-12-01 21:35:56 | INFO | django.server | "GET /admin-dashboard/ HTTP/1.1" 200 34663
+2026-12-01 21:35:59 | INFO | django.server | "GET /menu/ HTTP/1.1" 200 24696
+2026-12-01 21:36:30 | INFO | django.server | "GET /cliente/ HTTP/1.1" 200 16852
+2026-12-01 21:36:32 | INFO | django.server | "GET /admin-dashboard/ HTTP/1.1" 200 34663
+2026-12-01 21:36:39 | INFO | django.server | "GET /menu/ HTTP/1.1" 200 24696
+2026-12-01 21:36:39 | INFO | django.server | "GET /cliente/ HTTP/1.1" 200 16852
+2026-12-01 21:39:50 | INFO | django.server | "GET /usuarios/ HTTP/1.1" 200 27020
+2026-12-01 21:39:50 | INFO | django.server | "GET /static/deliapp/js/usuarios.js HTTP/1.1" 304 0
+2026-12-01 21:39:50 | INFO | django.server | "GET /static/deliapp/css/usuarios.css HTTP/1.1" 304 0
+2026-12-01 21:39:50 | INFO | django.server | "GET /api/usuarios/ HTTP/1.1" 200 401
+2026-12-01 21:40:04 | INFO | django.server | "GET /menu/ HTTP/1.1" 200 24696
+2026-12-01 21:40:06 | INFO | django.server | "GET /cliente/ HTTP/1.1" 200 16852
+2026-12-01 21:45:04 | INFO | django.server | "GET /menu/ HTTP/1.1" 200 24696
+2026-12-01 21:45:04 | INFO | django.server | "GET /static/deliapp/css/menu.css HTTP/1.1" 304 0
+2026-12-01 21:45:04 | INFO | django.server | "GET /static/deliapp/js/menu.js HTTP/1.1" 304 0
