@@ -6870,3 +6870,216 @@ LINE 1: ..."."contacto", "pqr"."mensaje", "pqr"."respuesta", "pqr"."sol...
 2026-12-01 17:28:51 | INFO | django.server | "GET / HTTP/1.1" 200 17122
 2026-12-01 17:28:51 | INFO | django.server | "GET /registro/ HTTP/1.1" 200 7305
 2026-12-01 17:30:10 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-01 20:25:18 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-01 20:25:26 | INFO | django.server | "GET / HTTP/1.1" 200 14890
+2026-12-01 20:25:26 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 200 41006
+2026-12-01 20:25:26 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 200 59312
+2026-12-01 20:25:26 | INFO | django.server | "GET /static/deliapp/img/fondo.jpg HTTP/1.1" 200 143613
+2026-12-01 20:25:27 | INFO | django.server | "GET / HTTP/1.1" 200 14890
+2026-12-01 20:25:40 | INFO | django.server | "GET /menu/ HTTP/1.1" 200 18612
+2026-12-01 20:25:40 | INFO | django.server | "GET /static/deliapp/css/menu.css HTTP/1.1" 200 41862
+2026-12-01 20:25:40 | INFO | django.server | "GET /static/deliapp/js/menu.js HTTP/1.1" 200 34452
+2026-12-01 20:25:40 | WARNING | django.request | Not Found: /media/arepas/arepa3.jpg
+2026-12-01 20:25:40 | WARNING | django.server | "GET /media/arepas/arepa3.jpg HTTP/1.1" 404 13396
+2026-12-01 20:25:40 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-01 20:25:40 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 13086
+2026-12-01 20:26:05 | INFO | django.server | "GET / HTTP/1.1" 200 14890
+2026-12-01 20:26:06 | INFO | django.server | "GET /menu/ HTTP/1.1" 200 18612
+2026-12-01 20:26:06 | WARNING | django.request | Not Found: /media/arepas/arepa3.jpg
+2026-12-01 20:26:06 | WARNING | django.server | "GET /media/arepas/arepa3.jpg HTTP/1.1" 404 13396
+2026-12-01 20:26:10 | INFO | django.server | "GET /login/ HTTP/1.1" 200 6114
+2026-12-01 20:26:10 | INFO | django.server | "GET /static/deliapp/css/login.css HTTP/1.1" 200 25342
+2026-12-01 20:26:10 | INFO | django.server | "GET /static/deliapp/js/login.js HTTP/1.1" 200 4900
+2026-12-01 20:26:10 | INFO | django.server | "GET /static/deliapp/img/inicio.jpg HTTP/1.1" 200 623276
+2026-12-01 20:26:18 | INFO | django.server | "POST /login/ HTTP/1.1" 302 0
+2026-12-01 20:26:18 | INFO | django.server | "GET / HTTP/1.1" 200 18658
+2026-12-01 20:26:24 | INFO | django.server | "GET /usuarios/ HTTP/1.1" 200 24381
+2026-12-01 20:26:24 | INFO | django.server | "GET /static/deliapp/css/usuarios.css HTTP/1.1" 200 33197
+2026-12-01 20:26:24 | INFO | django.server | "GET /static/deliapp/js/usuarios.js HTTP/1.1" 200 14805
+2026-12-01 20:26:24 | INFO | django.server | "GET /api/usuarios/ HTTP/1.1" 200 136
+2026-12-01 20:26:29 | INFO | django.server | "GET / HTTP/1.1" 200 18315
+2026-12-01 20:27:27 | INFO | django.server | "GET /gestion-pqr/ HTTP/1.1" 200 15728
+2026-12-01 20:27:27 | INFO | django.server | "GET /static/deliapp/css/pqr.css HTTP/1.1" 200 15965
+2026-12-01 20:27:27 | INFO | django.server | "GET /static/deliapp/js/gestion_pqr.js HTTP/1.1" 200 6450
+2026-12-01 20:28:21 | INFO | django.server | "GET / HTTP/1.1" 200 18315
+2026-12-01 20:28:45 | INFO | django.server | "POST / HTTP/1.1" 200 19084
+2026-12-01 20:28:54 | INFO | django.server | "POST / HTTP/1.1" 200 19081
+2026-12-01 20:28:59 | INFO | django.server | "POST / HTTP/1.1" 302 0
+2026-12-01 20:29:00 | INFO | django.server | "GET / HTTP/1.1" 200 18691
+2026-12-01 20:29:05 | INFO | django.server | "GET /gestion-pqr/ HTTP/1.1" 200 22924
+2026-12-01 20:37:00 | INFO | django.server | "GET /gestion-pqr/ HTTP/1.1" 200 22924
+2026-12-01 20:37:02 | INFO | django.server | "GET /gestion/ HTTP/1.1" 200 18811
+2026-12-01 20:37:02 | INFO | django.server | "GET /static/deliapp/css/gestion.css HTTP/1.1" 200 45057
+2026-12-01 20:37:02 | INFO | django.server | "GET /static/deliapp/js/gestion.js HTTP/1.1" 200 12175
+2026-12-01 20:37:04 | INFO | django.server | "GET /api/gestion/pedidos/ HTTP/1.1" 200 2
+2026-12-01 20:37:17 | INFO | django.server | "GET /gestion/ HTTP/1.1" 200 18811
+2026-12-01 20:37:19 | INFO | django.server | "GET /facturacion/ HTTP/1.1" 200 19734
+2026-12-01 20:37:19 | WARNING | django.server | "GET /static/deliapp/js/facturacion.js HTTP/1.1" 404 1942
+2026-12-01 20:37:19 | INFO | django.server | "GET /static/deliapp/css/facturacion.css HTTP/1.1" 200 42688
+2026-12-01 20:37:22 | INFO | django.server | "GET /empleado-pedidos/ HTTP/1.1" 200 21055
+2026-12-01 20:37:22 | INFO | django.server | "GET /static/deliapp/css/styles.css?v=20261123 HTTP/1.1" 200 41006
+2026-12-01 20:37:22 | INFO | django.server | "GET /static/deliapp/css/empleado_pedidos.css?v=20261123 HTTP/1.1" 200 32114
+2026-12-01 20:37:22 | INFO | django.server | "GET /static/deliapp/js/empleado_pedidos.js HTTP/1.1" 200 9132
+2026-12-01 20:37:24 | INFO | django.server | "GET /gestion/ HTTP/1.1" 200 18811
+2026-12-01 20:37:29 | INFO | django.server | "GET /empleado-pedidos/ HTTP/1.1" 200 21055
+2026-12-01 20:37:45 | INFO | django.server | "GET /admin-dashboard/ HTTP/1.1" 200 36672
+2026-12-01 20:37:45 | INFO | django.server | "GET /static/deliapp/css/admin_dashboard.css HTTP/1.1" 200 48638
+2026-12-01 20:37:45 | INFO | django.server | "GET /static/deliapp/js/admin_dashboard.js HTTP/1.1" 200 3131
+2026-12-01 20:37:48 | INFO | django.server | "GET /empleado-pedidos/ HTTP/1.1" 200 21055
+2026-12-01 20:38:09 | INFO | django.server | "GET /admin-dashboard/ HTTP/1.1" 200 36672
+2026-12-01 20:38:50 | INFO | django.server | "GET /empleado-pedidos/ HTTP/1.1" 200 21055
+2026-12-01 20:38:51 | INFO | django.server | "GET /gestion/ HTTP/1.1" 200 18811
+2026-12-01 20:38:52 | INFO | django.server | "GET /empleado-pedidos/ HTTP/1.1" 200 21055
+2026-12-01 20:38:53 | INFO | django.server | "GET /admin-dashboard/ HTTP/1.1" 200 36672
+2026-12-01 20:38:58 | INFO | django.server | "GET /facturacion/ HTTP/1.1" 200 19734
+2026-12-01 20:38:58 | WARNING | django.server | "GET /static/deliapp/js/facturacion.js HTTP/1.1" 404 1942
+2026-12-01 20:39:22 | INFO | django.server | "GET /facturacion/ HTTP/1.1" 200 19734
+2026-12-01 20:39:22 | WARNING | django.server | "GET /static/deliapp/js/facturacion.js HTTP/1.1" 404 1942
+2026-12-01 20:39:30 | INFO | django.server | "GET /admin-dashboard/ HTTP/1.1" 200 36672
+2026-12-01 20:39:33 | INFO | django.server | "GET /admin-dashboard/productos/ HTTP/1.1" 200 9467
+2026-12-01 20:39:33 | WARNING | django.server | "GET /static/deliapp/js/productos_admin.js%20defer HTTP/1.1" 404 1974
+2026-12-01 20:39:33 | INFO | django.server | "GET /static/deliapp/css/productos_admin.css?v=20261118-2 HTTP/1.1" 200 40110
+2026-12-01 20:39:33 | WARNING | django.request | Not Found: /media/arepas/arepa3.jpg
+2026-12-01 20:39:33 | WARNING | django.server | "GET /media/arepas/arepa3.jpg HTTP/1.1" 404 13396
+2026-12-01 20:39:39 | INFO | django.server | "GET /admin-dashboard/productos/editar/1/ HTTP/1.1" 200 9098
+2026-12-01 20:39:39 | WARNING | django.server | "GET /static/deliapp/js/producto_formulario.js%20defer HTTP/1.1" 404 1986
+2026-12-01 20:39:39 | INFO | django.server | "GET /static/deliapp/css/productos_admin.css?v=20261118 HTTP/1.1" 200 40110
+2026-12-01 20:39:39 | WARNING | django.request | Not Found: /media/arepas/arepa3.jpg
+2026-12-01 20:39:39 | WARNING | django.server | "GET /media/arepas/arepa3.jpg HTTP/1.1" 404 13396
+2026-12-01 20:39:45 | INFO | django.server | "POST /admin-dashboard/productos/editar/1/ HTTP/1.1" 302 0
+2026-12-01 20:39:45 | INFO | django.server | "GET /admin-dashboard/productos/ HTTP/1.1" 200 9729
+2026-12-01 20:39:45 | WARNING | django.server | "GET /static/deliapp/js/productos_admin.js%20defer HTTP/1.1" 404 1974
+2026-12-01 20:39:45 | INFO | django.server | "GET /static/deliapp/img/arepa3.jpg HTTP/1.1" 200 42296
+2026-12-01 20:39:47 | INFO | django.server | "GET /admin-dashboard/productos/editar/1/ HTTP/1.1" 200 8879
+2026-12-01 20:39:47 | WARNING | django.server | "GET /static/deliapp/js/producto_formulario.js%20defer HTTP/1.1" 404 1986
+2026-12-01 20:39:52 | INFO | django.server | "POST /admin-dashboard/productos/editar/1/ HTTP/1.1" 302 0
+2026-12-01 20:39:52 | INFO | django.server | "GET /admin-dashboard/productos/ HTTP/1.1" 200 9729
+2026-12-01 20:39:52 | WARNING | django.server | "GET /static/deliapp/js/productos_admin.js%20defer HTTP/1.1" 404 1974
+2026-12-01 20:39:56 | INFO | django.server | "GET /admin-dashboard/ HTTP/1.1" 200 36672
+2026-12-01 20:39:58 | INFO | django.server | "GET /menu/ HTTP/1.1" 200 22019
+2026-12-01 20:39:59 | WARNING | django.request | Not Found: /arepa3.jpg
+2026-12-01 20:39:59 | WARNING | django.server | "GET /arepa3.jpg HTTP/1.1" 404 13083
+2026-12-01 20:43:26 | INFO | django.server | "GET /empleado-pedidos/ HTTP/1.1" 200 21055
+2026-12-01 20:43:26 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 304 0
+2026-12-01 20:43:31 | INFO | django.server | "GET /gestion-pqr/ HTTP/1.1" 200 22924
+2026-12-01 20:43:31 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 304 0
+2026-12-01 20:44:16 | INFO | django.server | "GET /admin-dashboard/ HTTP/1.1" 200 36672
+2026-12-01 20:46:22 | INFO | django.server | "GET /admin-dashboard/ HTTP/1.1" 200 32024
+2026-12-01 20:46:22 | INFO | django.server | "GET /static/deliapp/css/admin_dashboard.css HTTP/1.1" 200 48638
+2026-12-01 20:46:22 | INFO | django.server | "GET /static/deliapp/js/admin_dashboard.js HTTP/1.1" 200 3131
+2026-12-01 20:46:22 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 200 41006
+2026-12-01 20:46:22 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 200 59312
+2026-12-01 20:46:22 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-01 20:46:22 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 13086
+2026-12-01 20:56:22 | INFO | django.server | "GET / HTTP/1.1" 200 18315
+2026-12-01 20:56:22 | INFO | django.server | "GET /static/deliapp/img/fondo.jpg HTTP/1.1" 304 0
+2026-12-01 20:56:34 | INFO | django.server | "POST /logout/ HTTP/1.1" 302 0
+2026-12-01 20:56:34 | INFO | django.server | "GET / HTTP/1.1" 200 15237
+2026-12-01 20:56:35 | INFO | django.server | "GET /login/ HTTP/1.1" 200 6114
+2026-12-01 20:56:35 | INFO | django.server | "GET /static/deliapp/js/login.js HTTP/1.1" 304 0
+2026-12-01 20:56:35 | INFO | django.server | "GET /static/deliapp/css/login.css HTTP/1.1" 304 0
+2026-12-01 20:56:35 | INFO | django.server | "GET /static/deliapp/img/inicio.jpg HTTP/1.1" 304 0
+2026-12-01 20:56:42 | INFO | django.server | "GET /registro/ HTTP/1.1" 200 7305
+2026-12-01 20:57:36 | INFO | django.server | "POST /registro/ HTTP/1.1" 302 0
+2026-12-01 20:57:36 | INFO | django.server | "GET / HTTP/1.1" 200 17134
+2026-12-01 20:58:07 | INFO | django.server | "GET /cliente/ HTTP/1.1" 200 12652
+2026-12-01 20:58:08 | INFO | django.server | "GET /static/deliapp/css/cliente.css HTTP/1.1" 200 6864
+2026-12-01 21:07:05 | INFO | django.utils.autoreload | C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\deliapp\models.py changed, reloading.
+2026-12-01 21:07:26 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-01 21:07:33 | INFO | django.server | "GET /cliente/ HTTP/1.1" 200 12652
+2026-12-01 21:07:33 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 304 0
+2026-12-01 21:07:33 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 304 0
+2026-12-01 21:07:35 | INFO | django.server | "POST /logout/ HTTP/1.1" 302 0
+2026-12-01 21:07:35 | INFO | django.server | "GET / HTTP/1.1" 200 15237
+2026-12-01 21:07:37 | INFO | django.server | "GET /login/ HTTP/1.1" 200 6114
+2026-12-01 21:07:39 | INFO | django.server | "GET /registro/ HTTP/1.1" 200 7305
+2026-12-01 21:08:12 | INFO | django.server | "POST /registro/ HTTP/1.1" 200 7504
+2026-12-01 21:08:36 | INFO | django.server | - Broken pipe from ('127.0.0.1', 60511)
+2026-12-01 21:08:36 | INFO | django.server | - Broken pipe from ('127.0.0.1', 56724)
+2026-12-01 21:08:36 | INFO | django.server | - Broken pipe from ('127.0.0.1', 53168)
+2026-12-01 21:08:36 | INFO | django.server | - Broken pipe from ('127.0.0.1', 62293)
+2026-12-01 21:08:36 | INFO | django.server | "POST /registro/ HTTP/1.1" 200 7639
+2026-12-01 21:08:37 | ERROR | django.request | Internal Server Error: /registro/
+Traceback (most recent call last):
+  File "C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\venv\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UniqueViolation: llave duplicada viola restricción de unicidad «auth_user_username_key»
+DETAIL:  Ya existe la llave (username)=(154545454).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\venv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\venv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\deliapp\auth_views.py", line 189, in registro_usuario
+    usuario = form.save()
+              ^^^^^^^^^^^
+  File "C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\venv\Lib\site-packages\django\contrib\auth\forms.py", line 248, in save
+    user = self.set_password_and_save(user, commit=commit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\venv\Lib\site-packages\django\contrib\auth\forms.py", line 134, in set_password_and_save
+    user.save()
+  File "C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\venv\Lib\site-packages\django\contrib\auth\base_user.py", line 62, in save
+    super().save(**kwargs)
+  File "C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\venv\Lib\site-packages\django\db\models\base.py", line 904, in save
+    self.save_base(
+  File "C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\venv\Lib\site-packages\django\db\models\base.py", line 996, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\venv\Lib\site-packages\django\db\models\base.py", line 1201, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\venv\Lib\site-packages\django\db\models\base.py", line 1253, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\venv\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\venv\Lib\site-packages\django\db\models\query.py", line 2166, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\venv\Lib\site-packages\django\db\models\sql\compiler.py", line 1954, in execute_sql
+    cursor.execute(sql, params)
+  File "C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\venv\Lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\venv\Lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\venv\Lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\venv\Lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\venv\Lib\site-packages\django\db\utils.py", line 94, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\venv\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\venv\Lib\site-packages\psycopg\cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+django.db.utils.IntegrityError: llave duplicada viola restricción de unicidad «auth_user_username_key»
+DETAIL:  Ya existe la llave (username)=(154545454).
+2026-12-01 21:08:37 | INFO | django.server | - Broken pipe from ('127.0.0.1', 60256)
+2026-12-01 21:08:42 | INFO | django.server | "GET /login/ HTTP/1.1" 200 6114
+2026-12-01 21:08:50 | INFO | django.server | "POST /login/ HTTP/1.1" 302 0
+2026-12-01 21:08:50 | INFO | django.server | "GET / HTTP/1.1" 200 18658
+2026-12-01 21:08:52 | INFO | django.server | "GET /usuarios/ HTTP/1.1" 200 24381
+2026-12-01 21:08:52 | INFO | django.server | "GET /static/deliapp/css/usuarios.css HTTP/1.1" 304 0
+2026-12-01 21:08:52 | INFO | django.server | "GET /static/deliapp/js/usuarios.js HTTP/1.1" 304 0
+2026-12-01 21:08:52 | INFO | django.server | "GET /api/usuarios/ HTTP/1.1" 200 401
+2026-12-01 21:09:21 | INFO | django.utils.autoreload | C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\deliapp\models.py changed, reloading.
+2026-12-01 21:09:22 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-01 21:18:05 | INFO | django.utils.autoreload | C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\deliapp\forms.py changed, reloading.
+2026-12-01 21:18:06 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-01 21:20:33 | INFO | django.utils.autoreload | C:\Users\KristianP\Documents\sena\ADSO\6 trimestre\desorrallar soluciones\DeliArepasJD-Django\deliapp\forms.py changed, reloading.
+2026-12-01 21:20:34 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-01 21:20:47 | INFO | django.utils.autoreload | Watching for file changes with StatReloader

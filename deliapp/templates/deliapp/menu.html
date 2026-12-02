@@ -96,7 +96,7 @@
                         data-precio="{{ prod.precio|unlocalize }}"
                         data-descuento="{{ prod.descuento|default:0 }}"
                         data-stock="{{ prod.stock }}"
-                        data-imagen="{% if prod.imagen_archivo %}{{ prod.imagen_archivo.url }}{% elif prod.imagen %}{{ prod.imagen }}{% else %}{% static 'deliapp/img/arepa3.jpg' %}{% endif %}"
+                        data-imagen="{% if prod.imagen_archivo %}{{ prod.imagen_archivo.url }}{% elif prod.imagen and prod.imagen != '/arepa3.jpg' %}{{ prod.imagen }}{% else %}{% static 'deliapp/img/arepa3.jpg' %}{% endif %}"
                     >
 
                         <div class="menu-card-imagen">
@@ -106,7 +106,7 @@
                                     alt="{{ prod.nombre }}"
                                     loading="lazy"
                                 >
-                            {% elif prod.imagen %}
+                            {% elif prod.imagen and prod.imagen != '/arepa3.jpg' %}
                                 <img
                                     src="{{ prod.imagen }}"
                                     alt="{{ prod.nombre }}"

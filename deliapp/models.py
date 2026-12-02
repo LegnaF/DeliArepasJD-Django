@@ -1,4 +1,3 @@
-
 """
 MODELOS DE DATOS - DELI AREPAS JD
 Aplicación: deliapp
@@ -8,16 +7,13 @@ que utiliza el sistema para administrar clientes, productos,
 pedidos, usuarios y peticiones, quejas y reclamos (PQR).
 
 IMPORTANTE:
-- Los validadores se ejecutan mediante full_clean() y ModelForm.
-- El método save() no ejecuta automáticamente todos los validadores.
-- Las vistas que crean registros directamente deben validar los datos.
+- Los validadores se ejecutan mediante full_clean(), ModelForm y save().
+- Ningún campo de nombre (clientes, usuarios, PQR ni productos) permite números.
 - Los límites de caracteres también se definen en los campos del modelo.
 """
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
-#from django.core.exceptions import ValidationError permite 
-# importar la clase ValidationError
 from django.core.validators import (
     FileExtensionValidator,
     MinLengthValidator,
@@ -36,14 +32,33 @@ from django.db import models
 
 # Valida nombres personales.
 # Permite letras, tildes, ñ, espacios, apóstrofes y guiones.
-# No permite números ni símbolos especiales.
+# Prohíbe terminantemente números y símbolos especiales.
 VALIDAR_NOMBRE = RegexValidator(
     regex=r"^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:[ '\-][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*$",
     message=(
-        "Escribe un nombre válido. Solo se permiten letras, "
-        "tildes, espacios, apóstrofes y guiones."
+        "Escribe un nombre válido. No se permiten números ni símbolos especiales; "
+        "solo letras, tildes, espacios, apóstrofes y guiones."
     )
 )
+
+
+# Valida nombres de productos.
+# Permite letras, tildes, espacios y signos comerciales básicos sin números.
+VALIDAR_NOMBRE_PRODUCTO = RegexValidator(
+    regex=r"^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ '\-.,()]*$",
+    message=(
+        "El nombre del producto no puede contener números ni caracteres no permitidos."
+    )
+)
+
+
+def validar_sin_numeros(valor, mensaje="Este campo no permite números."):
+    """
+    Rechaza cualquier texto que contenga al menos un dígito numérico (0-9).
+    """
+    texto = str(valor or "")
+    if any(caracter.isdigit() for caracter in texto):
+        raise ValidationError(mensaje)
 
 
 # Valida teléfonos colombianos e internacionales.
@@ -54,8 +69,6 @@ VALIDAR_NOMBRE = RegexValidator(
 # - Formato E.164, comenzando por + y con máximo 15 dígitos.
 VALIDAR_TELEFONO = RegexValidator(
     regex=r"^(?:3[0-9]{9}|60[0-9]{8}|\+[1-9][0-9]{7,14})$",
-    #regex=r"^(?:3[0-9]{9}|60[0-9]{8}|\+[1-9][0-9]{7,14})$" esto 
-    # permite validar teléfonos colombianos e internacionales.
     message=(
         "Ingresa un teléfono colombiano de 10 dígitos "
         "o un número internacional con prefijo +."
@@ -63,23 +76,11 @@ VALIDAR_TELEFONO = RegexValidator(
 )
 
 
-# Valida nombres de productos.
-# Permite letras, números y signos comerciales básicos.
-VALIDAR_NOMBRE_PRODUCTO = RegexValidator(
-    #regex permite definir una expresión regular para
-    #  validar el formato del nombre del producto.
-    regex=r"^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9][A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9 '\-.,()]*$",
-    message="El nombre del producto contiene caracteres no permitidos."
-)
-
-
 # Valida categorías del catálogo.
-# Permite letras, tildes, espacios y guiones.
-#regexValidator permite definir una expresión regular para
-#  validar el formato de la categoría.
+# Permite letras, tildes, espacios y guiones (sin números).
 VALIDAR_CATEGORIA = RegexValidator(
     regex=r"^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:[ '\-][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*$",
-    message="La categoría solo permite letras, tildes y espacios."
+    message="La categoría solo permite letras, tildes y espacios (sin números)."
 )
 
 
@@ -108,9 +109,6 @@ def validar_correo(valor):
     - Tenga una estructura válida de correo electrónico.
     """
 
-    #correo = str(valor or "").strip() 
-    # convierte el valor a cadena y elimina espacios.
-    #or sirve para manejar el caso en que valor sea None.
     correo = str(valor or "").strip()
 
     if not correo:
@@ -143,10 +141,8 @@ def validar_contacto_pqr(valor):
     contacto = str(valor or "").strip()
 
     if not contacto:
-        #raise lanza una excepción de validación si el contacto está vacío.
         raise ValidationError("El contacto es obligatorio.")
 
-    #if "@" in contacto verifica si el contacto contiene un símbolo @.
     if "@" in contacto:
         validar_correo(contacto)
     else:
@@ -163,12 +159,7 @@ def validar_texto_sin_controles(valor):
         return
 
     if any(
-        #if any verifica si algún caracter cumple la condición.
-        #ord(caracter) < 32 and caracter not in "\n\r\t"
-        #ord(caracter) < 32 verifica si el caracter
-        #  es un carácter de control.
         ord(caracter) < 32 and caracter not in "\n\r\t"
-        #for caracter in valor itera sobre cada caracter en el texto.
         for caracter in valor
     ):
         raise ValidationError(
@@ -186,10 +177,6 @@ def validar_tamano_imagen(archivo):
 
     limite_bytes = 5 * 1024 * 1024
 
-    #if archivo es None, no se realiza la validación de tamaño.
-    # Esto permite que el campo de imagen sea opcional.
-    #and archivo.size > limite_bytes verifica si el tamaño
-    #  del archivo supera el límite.
     if archivo and archivo.size > limite_bytes:
         raise ValidationError(
             "La imagen no puede superar el tamaño máximo de 5 MB."
@@ -201,8 +188,6 @@ def validar_tamano_imagen(archivo):
 # ============================================================
 
 class PedidoEstado(models.TextChoices):
-    #textChoices permite definir un conjunto de 
-    # opciones de texto para un campo de modelo.
     """
     Define los estados que puede tener un pedido.
     """
@@ -247,10 +232,7 @@ class PerfilUsuario(models.Model):
     La autenticación continúa siendo administrada por Django.
     """
 
-    
     usuario = models.OneToOneField(
-        #settings.AUTH_USER_MODEL se utiliza para 
-        # referirse al modelo de usuario configurado en Django.
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name="perfil",
@@ -296,10 +278,8 @@ class cliente(models.Model):
             MinLengthValidator(2),
             VALIDAR_NOMBRE
         ],
-        #verbose_name y help_text proporcionan información adicional
-        # para la interfaz de administración y formularios.
         verbose_name="Nombre completo",
-        help_text="Nombre del cliente. Entre 2 y 50 caracteres."
+        help_text="Nombre del cliente (sin números). Entre 2 y 50 caracteres."
     )
 
     telefono = models.CharField(
@@ -321,7 +301,6 @@ class cliente(models.Model):
         verbose_name="Fecha de registro"
     )
 
-    #class meta sirve para definir metadatos adicionales para el modelo.
     class Meta:
         db_table = "cliente"
         verbose_name = "Cliente"
@@ -331,10 +310,9 @@ class cliente(models.Model):
     def clean(self):
         """
         Limpia los espacios innecesarios y verifica
-        que los datos principales no estén vacíos.
+        que los datos principales sean válidos y el nombre no tenga números.
         """
 
-        #super().clean() ejecuta las validaciones de la clase base.
         super().clean()
 
         self.nombre = (self.nombre or "").strip()
@@ -345,6 +323,12 @@ class cliente(models.Model):
 
         if not self.nombre:
             errores["nombre"] = "El nombre es obligatorio."
+        else:
+            try:
+                validar_sin_numeros(self.nombre, "El nombre del cliente no puede contener números.")
+                VALIDAR_NOMBRE(self.nombre)
+            except ValidationError as exc:
+                errores["nombre"] = exc.message
 
         if not self.telefono:
             errores["telefono"] = "El teléfono es obligatorio."
@@ -354,6 +338,10 @@ class cliente(models.Model):
 
         if errores:
             raise ValidationError(errores)
+
+    def save(self, *args, **kwargs):
+        self.full_clean()
+        return super().save(*args, **kwargs)
 
     def __str__(self):
         return self.nombre
@@ -378,7 +366,7 @@ class producto(models.Model):
             VALIDAR_NOMBRE_PRODUCTO
         ],
         verbose_name="Nombre del producto",
-        help_text="Nombre comercial. Entre 3 y 50 caracteres."
+        help_text="Nombre comercial (sin números). Entre 3 y 50 caracteres."
     )
 
     descripcion = models.CharField(
@@ -419,7 +407,7 @@ class producto(models.Model):
             VALIDAR_CATEGORIA
         ],
         verbose_name="Categoría",
-        help_text="Categoría del producto. Entre 3 y 50 caracteres."
+        help_text="Categoría del producto (sin números). Entre 3 y 50 caracteres."
     )
 
     imagen = models.CharField(
@@ -465,26 +453,46 @@ class producto(models.Model):
         verbose_name="Fecha de creación"
     )
 
-    # class Meta sirve para definir metadatos adicionales para el modelo.
     class Meta:
         db_table = "producto"
         verbose_name = "Producto"
         verbose_name_plural = "Productos"
-        # ordering establece el orden predeterminado de los registros.
         ordering = ["nombre"]
 
     def clean(self):
         """
-        Normaliza los textos del producto antes de validarlos.
+        Normaliza los textos del producto y valida que el nombre no contenga números.
         """
 
-        #super().clean() ejecuta las validaciones de la clase base.
         super().clean()
 
         self.nombre = (self.nombre or "").strip()
         self.descripcion = (self.descripcion or "").strip()
         self.categoria = (self.categoria or "").strip()
         self.imagen = (self.imagen or "").strip()
+
+        errores = {}
+
+        if self.nombre:
+            try:
+                validar_sin_numeros(self.nombre, "El nombre del producto no puede contener números.")
+                VALIDAR_NOMBRE_PRODUCTO(self.nombre)
+            except ValidationError as exc:
+                errores["nombre"] = exc.message
+
+        if self.categoria:
+            try:
+                validar_sin_numeros(self.categoria, "La categoría no puede contener números.")
+                VALIDAR_CATEGORIA(self.categoria)
+            except ValidationError as exc:
+                errores["categoria"] = exc.message
+
+        if errores:
+            raise ValidationError(errores)
+
+    def save(self, *args, **kwargs):
+        self.full_clean()
+        return super().save(*args, **kwargs)
 
     def __str__(self):
         return self.nombre
@@ -533,8 +541,6 @@ class pedido(models.Model):
         default="",
         validators=[
             MaxLengthValidator(200),
-            #validar_texto_sin_controles 
-            # evita caracteres de control invisibles
             validar_texto_sin_controles
         ],
         verbose_name="Observaciones",
@@ -546,7 +552,6 @@ class pedido(models.Model):
         verbose_name="Fecha de creación"
     )
 
-    #class Meta sirve para definir metadatos adicionales para el modelo.
     class Meta:
         db_table = "pedido"
         verbose_name = "Pedido"
@@ -560,9 +565,6 @@ class pedido(models.Model):
 
         super().clean()
         self.observaciones = (self.observaciones or "").strip()
-
-        # strip elimina los espacios en blanco al inicio y al final.
-        # or permite manejar el caso en que observaciones sea None.
 
     def __str__(self):
         return f"Pedido #{self.id} - {self.cliente.nombre}"
@@ -620,7 +622,6 @@ class detallepedido(models.Model):
         verbose_name = "Detalle de pedido"
         verbose_name_plural = "Detalles de pedidos"
 
-    #property permite acceder a un método como si fuera un atributo.
     @property
     def subtotal(self):
         """
@@ -656,7 +657,7 @@ class usuario(models.Model):
             VALIDAR_NOMBRE
         ],
         verbose_name="Nombre completo",
-        help_text="Nombre de la persona. Entre 2 y 50 caracteres."
+        help_text="Nombre de la persona (sin números). Entre 2 y 50 caracteres."
     )
 
     email = models.EmailField(
@@ -706,8 +707,6 @@ class usuario(models.Model):
         help_text="Fecha y hora en que finaliza el bloqueo."
     )
 
-    # El campo resetCode se utiliza para almacenar un código temporal
-    # que permite a un usuario recuperar el acceso a su cuenta.
     resetCode = models.CharField(
         max_length=255,
         null=True,
@@ -716,8 +715,6 @@ class usuario(models.Model):
         help_text="Código utilizado para recuperar el acceso."
     )
 
-    #resetCodeExpires almacena la fecha y hora de expiración 
-    # del código de recuperación.
     resetCodeExpires = models.DateTimeField(
         null=True,
         blank=True,
@@ -725,8 +722,6 @@ class usuario(models.Model):
         help_text="Fecha y hora de expiración del código."
     )
 
-    #createdAt registra automáticamente la fecha 
-    # y hora de creación del registro.
     createdAt = models.DateTimeField(
         auto_now_add=True,
         verbose_name="Fecha de creación"
@@ -740,7 +735,7 @@ class usuario(models.Model):
     def clean(self):
         """
         Normaliza el nombre y el correo y comprueba
-        que los datos obligatorios estén diligenciados.
+        que los datos obligatorios estén diligenciados y sin números en el nombre.
         """
 
         super().clean()
@@ -752,6 +747,12 @@ class usuario(models.Model):
 
         if not self.nombre:
             errores["nombre"] = "El nombre es obligatorio."
+        else:
+            try:
+                validar_sin_numeros(self.nombre, "El nombre del usuario no puede contener números.")
+                VALIDAR_NOMBRE(self.nombre)
+            except ValidationError as exc:
+                errores["nombre"] = exc.message
 
         if not self.email:
             errores["email"] = "El correo electrónico es obligatorio."
@@ -763,6 +764,10 @@ class usuario(models.Model):
 
         if errores:
             raise ValidationError(errores)
+
+    def save(self, *args, **kwargs):
+        self.full_clean()
+        return super().save(*args, **kwargs)
 
     def __str__(self):
         return self.email
@@ -791,7 +796,7 @@ class pqr(models.Model):
             VALIDAR_NOMBRE
         ],
         verbose_name="Nombre del cliente",
-        help_text="Nombre de quien presenta la PQR. Entre 2 y 50 caracteres."
+        help_text="Nombre de quien presenta la PQR (sin números). Entre 2 y 50 caracteres."
     )
 
     contacto = models.CharField(
@@ -811,8 +816,6 @@ class pqr(models.Model):
             MaxLengthValidator(200),
             validar_texto_sin_controles
         ],
-        #verbose sirve para mostrar
-        #  un nombre más amigable en la interfaz de administración.
         verbose_name="Mensaje de la PQR",
         help_text="Explica tu solicitud. Entre 10 y 200 caracteres."
     )
@@ -823,8 +826,7 @@ class pqr(models.Model):
         default="",
         validators=[
             MaxLengthValidator(200),
-            #validar_texto sin controles sirve para evitar 
-            # caracteres de control invisibles          vaalilidar_texto_sin_controles
+            validar_texto_sin_controles
         ],
         verbose_name="Respuesta del equipo",
         help_text=(
@@ -883,7 +885,6 @@ class pqr(models.Model):
         10 y 200 caracteres.
         """
 
-        # super().clean() ejecuta las validaciones de la clase base.
         super().clean()
 
         self.nombre = (self.nombre or "").strip()
@@ -893,7 +894,7 @@ class pqr(models.Model):
 
         errores = {}
 
-        # Validación del nombre.
+        # Validación del nombre (obligatorio, longitud y sin números).
         if not self.nombre:
             errores["nombre"] = "El nombre es obligatorio."
         elif len(self.nombre) < 2:
@@ -904,6 +905,12 @@ class pqr(models.Model):
             errores["nombre"] = (
                 "El nombre no puede superar los 50 caracteres."
             )
+        else:
+            try:
+                validar_sin_numeros(self.nombre, "El nombre no puede contener números.")
+                VALIDAR_NOMBRE(self.nombre)
+            except ValidationError as exc:
+                errores["nombre"] = exc.message
 
         # Validación del contacto.
         if not self.contacto:
@@ -922,7 +929,6 @@ class pqr(models.Model):
             )
 
         # Validación condicional de la respuesta.
-        # Si está vacía, la PQR continúa pendiente.
         if self.respuesta:
             if len(self.respuesta) < 10:
                 errores["respuesta"] = (
@@ -934,13 +940,15 @@ class pqr(models.Model):
                 )
 
         if errores:
-            # raise lanza una excepción con los errores encontrados.
             raise ValidationError(errores)
+
+    def save(self, *args, **kwargs):
+        self.full_clean()
+        return super().save(*args, **kwargs)
 
     def __str__(self):
         return f"PQR de {self.nombre}"
 
-    # @property permite acceder a un método como si fuera un atributo.
     @property
     def esta_respondida(self):
         """

@@ -1,4 +1,3 @@
-
 {% load static %}
 
 <nav class="navbar" aria-label="Navegación principal">
@@ -38,6 +37,9 @@
     <!-- NAVEGACIÓN DE ESCRITORIO -->
     <div class="navbar-links desktop-navigation">
 
+        <!-- ==================================================== -->
+        <!-- INICIO ENLACES PÚBLICOS (VISITANTES Y TODOS LOS ROLES) -->
+        <!-- ==================================================== -->
         <a href="{% url 'inicio' %}" class="nav-link">
             Inicio
         </a>
@@ -49,9 +51,21 @@
         <a href="{% url 'menu' %}" class="nav-link">
             Productos
         </a>
+        <!-- FIN ENLACES PÚBLICOS -->
 
         {% if request.user.is_authenticated %}
 
+            <!-- ==================================================== -->
+            <!-- INICIO PERFIL CLIENTE (APLICADO A TODOS LOS ROLES)    -->
+            <!-- ==================================================== -->
+            <a href="{% url 'cliente' %}" class="nav-link">
+                Mis Pedidos
+            </a>
+            <!-- FIN PERFIL CLIENTE -->
+
+            <!-- ==================================================== -->
+            <!-- INICIO PERFIL ADMINISTRADOR (request.user.is_superuser) -->
+            <!-- ==================================================== -->
             {% if request.user.is_superuser %}
 
                 <a href="{% url 'admin_dashboard' %}" class="nav-link">
@@ -78,6 +92,10 @@
                     Gestión PQRS
                 </a>
 
+            <!-- ==================================================== -->
+            <!-- FIN PERFIL ADMINISTRADOR                              -->
+            <!-- INICIO PERFIL EMPLEADO (request.user.is_staff)        -->
+            <!-- ==================================================== -->
             {% elif request.user.is_staff %}
 
                 <a href="{% url 'empleado_pedidos' %}" class="nav-link">
@@ -92,13 +110,10 @@
                     Facturas
                 </a>
 
-            {% else %}
-
-                <a href="{% url 'cliente' %}" class="nav-link">
-                    Mis Pedidos
-                </a>
-
             {% endif %}
+            <!-- ==================================================== -->
+            <!-- FIN PERFIL EMPLEADO                                   -->
+            <!-- ==================================================== -->
 
         {% endif %}
 
@@ -169,6 +184,7 @@
             <span>NAVEGACIÓN</span>
         </div>
 
+        <!-- INICIO ENLACES PÚBLICOS MÓVIL -->
         <a href="{% url 'inicio' %}" class="mobile-menu-link">
             <span>Inicio</span>
             <span class="mobile-menu-arrow" aria-hidden="true">›</span>
@@ -183,8 +199,16 @@
             <span>Productos</span>
             <span class="mobile-menu-arrow" aria-hidden="true">›</span>
         </a>
+        <!-- FIN ENLACES PÚBLICOS MÓVIL -->
 
         {% if request.user.is_authenticated %}
+
+            <!-- INICIO PERFIL CLIENTE MÓVIL (APLICADO A TODOS LOS ROLES) -->
+            <a href="{% url 'cliente' %}" class="mobile-menu-link">
+                <span>Mis pedidos</span>
+                <span class="mobile-menu-arrow" aria-hidden="true">›</span>
+            </a>
+            <!-- FIN PERFIL CLIENTE MÓVIL -->
 
             {% if request.user.is_superuser or request.user.is_staff %}
 
@@ -197,6 +221,9 @@
 
                     <div class="mobile-modules-content">
 
+                        <!-- ==================================================== -->
+                        <!-- INICIO PERFIL ADMINISTRADOR MÓVIL (is_superuser)      -->
+                        <!-- ==================================================== -->
                         {% if request.user.is_superuser %}
 
                             <a href="{% url 'admin_dashboard' %}">
@@ -223,6 +250,10 @@
                                 Gestión PQRS
                             </a>
 
+                        <!-- ==================================================== -->
+                        <!-- FIN PERFIL ADMINISTRADOR MÓVIL                        -->
+                        <!-- INICIO PERFIL EMPLEADO MÓVIL (is_staff)               -->
+                        <!-- ==================================================== -->
                         {% elif request.user.is_staff %}
 
                             <a href="{% url 'empleado_pedidos' %}">
@@ -238,17 +269,13 @@
                             </a>
 
                         {% endif %}
+                        <!-- ==================================================== -->
+                        <!-- FIN PERFIL EMPLEADO MÓVIL                             -->
+                        <!-- ==================================================== -->
 
                     </div>
 
                 </details>
-
-            {% else %}
-
-                <a href="{% url 'cliente' %}" class="mobile-menu-link">
-                    <span>Mis pedidos</span>
-                    <span class="mobile-menu-arrow" aria-hidden="true">›</span>
-                </a>
 
             {% endif %}
 
