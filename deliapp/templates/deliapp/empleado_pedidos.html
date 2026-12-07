@@ -1,27 +1,32 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+    <!-- Configuración de la página y archivos de estilos. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#fbf7f0">
     <title>Panel de empleados | Deli Arepas JD</title>
 
+    <!-- Estilos generales y del panel de empleados. -->
     <link rel="stylesheet" href="{% static 'deliapp/css/styles.css' %}?v=20261123">
     <link rel="stylesheet" href="{% static 'deliapp/css/empleado_pedidos.css' %}?v=20261123">
 </head>
 
 <body class="empleado-body">
+
+<!-- Contenedor principal del panel. -->
 <div id="empleado-layout" class="empleado-layout tema-claro">
 
+    <!-- Barra de navegación. -->
     <header>
         {% include 'deliapp/components/navbar.html' %}
     </header>
 
     <main class="empleado-content">
 
-        <!-- ENCABEZADO PRINCIPAL -->
+        <!-- Encabezado y presentación del panel. -->
         <section class="empleado-hero">
             <div class="hero-decoration hero-decoration-one"></div>
             <div class="hero-decoration hero-decoration-two"></div>
@@ -41,6 +46,7 @@
                     y controla cada etapa de preparación y entrega.
                 </p>
 
+                <!-- Accesos rápidos y cambio de tema. -->
                 <div class="hero-actions">
                     <a href="#pedidos" class="hero-scroll-button">
                         Ver pedidos
@@ -60,6 +66,7 @@
                 </div>
             </div>
 
+            <!-- Información del usuario que inició sesión. -->
             <aside class="empleado-profile">
                 <div class="profile-icon">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -79,7 +86,7 @@
             </aside>
         </section>
 
-        <!-- RESUMEN -->
+        <!-- Resumen general de los pedidos registrados. -->
         <section class="resumen-section" aria-label="Resumen de pedidos">
             <div class="section-heading resumen-heading">
                 <div>
@@ -90,8 +97,10 @@
                 <span class="resumen-fecha">Panel operativo</span>
             </div>
 
+            <!-- Tarjetas con las estadísticas de los pedidos. -->
             <div class="estadisticas-grid">
 
+                <!-- Cantidad total de pedidos. -->
                 <article class="estadistica-card estadistica-total">
                     <div class="estadistica-top">
                         <span class="estadistica-icon">
@@ -109,6 +118,7 @@
                     <div class="estadistica-linea"></div>
                 </article>
 
+                <!-- Cantidad de pedidos pendientes. -->
                 <article class="estadistica-card estadistica-pendiente">
                     <div class="estadistica-top">
                         <span class="estadistica-icon">
@@ -126,6 +136,7 @@
                     <div class="estadistica-linea"></div>
                 </article>
 
+                <!-- Cantidad de pedidos en preparación. -->
                 <article class="estadistica-card estadistica-preparacion">
                     <div class="estadistica-top">
                         <span class="estadistica-icon">
@@ -143,6 +154,7 @@
                     <div class="estadistica-linea"></div>
                 </article>
 
+                <!-- Cantidad de pedidos entregados. -->
                 <article class="estadistica-card estadistica-completado">
                     <div class="estadistica-top">
                         <span class="estadistica-icon">
@@ -159,6 +171,7 @@
                     <div class="estadistica-linea"></div>
                 </article>
 
+                <!-- Cantidad de pedidos cancelados. -->
                 <article class="estadistica-card estadistica-cancelado">
                     <div class="estadistica-top">
                         <span class="estadistica-icon">
@@ -179,7 +192,7 @@
             </div>
         </section>
 
-        <!-- ADMINISTRACIÓN DE PEDIDOS -->
+        <!-- Administración y seguimiento de los pedidos. -->
         <section id="pedidos" class="pedidos-seccion">
 
             <div class="pedidos-header">
@@ -192,6 +205,7 @@
                     <p>Busca, filtra y administra los pedidos de tus clientes.</p>
                 </div>
 
+                <!-- Botón para actualizar la lista de pedidos. -->
                 <button type="button" id="btn-actualizar" class="btn-actualizar">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M20 11a8 8 0 0 0-14.9-4M4 5v5h5"/>
@@ -201,7 +215,7 @@
                 </button>
             </div>
 
-            <!-- HERRAMIENTAS -->
+            <!-- Herramientas para buscar y filtrar pedidos. -->
             <div class="pedidos-toolbar">
                 <div class="filtro-busqueda">
                     <label for="buscar-pedido">Buscar pedidos</label>
@@ -219,6 +233,7 @@
                     </div>
                 </div>
 
+                <!-- Filtro según el estado del pedido. -->
                 <div class="filtro-estado">
                     <label for="filtrar-estado">Estado del pedido</label>
                     <select id="filtrar-estado">
@@ -230,6 +245,7 @@
                     </select>
                 </div>
 
+                <!-- Contador de pedidos visibles. -->
                 <div class="toolbar-count">
                     <span class="toolbar-count-label">Mostrando</span>
                     <strong id="pedidos-visibles">{{ total_pedidos|default:0 }}</strong>
@@ -237,6 +253,7 @@
                 </div>
             </div>
 
+            <!-- Mensaje que aparece cuando no existen pedidos registrados. -->
             {% if not pedidos %}
                 <div class="pedidos-vacio">
                     <div class="vacio-icon">
@@ -253,6 +270,7 @@
                 </div>
             {% else %}
 
+                <!-- Lista de tarjetas generadas para cada pedido. -->
                 <div class="pedidos-grid" id="pedidos-grid">
 
                     {% for item_pedido in pedidos %}
@@ -266,6 +284,7 @@
                             style="--animation-delay: {{ forloop.counter0 }}00ms;"
                         >
 
+                            <!-- Número, fecha y estado del pedido. -->
                             <div class="pedido-card-top">
                                 <div class="pedido-identificacion">
                                     <span class="pedido-label">PEDIDO</span>
@@ -273,6 +292,7 @@
                                     <span class="pedido-fecha">{{ item_pedido.createdAt|date:"d/m/Y · H:i" }}</span>
                                 </div>
 
+                                <!-- Muestra el estado actual con su etiqueta correspondiente. -->
                                 <span
                                     id="badge-{{ item_pedido.id }}"
                                     class="badge-estado estado-{% if item_pedido.estado == 'EN_PREPARACION' %}preparacion{% elif item_pedido.estado == 'ENTREGADO' %}completado{% else %}{{ item_pedido.estado|lower }}{% endif %}"
@@ -294,6 +314,7 @@
 
                             <div class="pedido-card-body">
 
+                                <!-- Información del cliente asociado al pedido. -->
                                 <section class="pedido-cliente-section">
                                     <div class="card-section-title">
                                         <span class="section-icon">
@@ -323,6 +344,7 @@
                                     </div>
                                 </section>
 
+                                <!-- Productos y cantidades incluidos en el pedido. -->
                                 <section class="items-container">
                                     <div class="card-section-title items-heading">
                                         <span class="section-icon">
@@ -359,6 +381,7 @@
                                     </div>
                                 </section>
 
+                                <!-- Observaciones registradas para el pedido. -->
                                 <section class="pedido-observaciones">
                                     <span>Observaciones</span>
                                     <p>
@@ -372,6 +395,7 @@
 
                             </div>
 
+                            <!-- Total y opciones para cambiar el estado del pedido. -->
                             <div class="pedido-footer">
                                 <div class="pedido-total">
                                     <span>Total del pedido</span>
@@ -394,12 +418,14 @@
                                 </div>
                             </div>
 
+                            <!-- Espacio para mostrar mensajes sobre la actualización del pedido. -->
                             <div class="pedido-mensaje" id="mensaje-{{ item_pedido.id }}" aria-live="polite"></div>
                         </article>
                     {% endfor %}
 
                 </div>
 
+                <!-- Mensaje que aparece cuando la búsqueda no encuentra resultados. -->
                 <div id="sin-resultados" class="pedidos-vacio" hidden>
                     <div class="vacio-icon">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -416,19 +442,23 @@
         </section>
     </main>
 
+    <!-- Botón para regresar rápidamente al inicio de la página. -->
     <button type="button" id="btn-volver-arriba" class="volver-arriba" aria-label="Volver arriba">
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m6 14 6-6 6 6M12 8v10"/>
         </svg>
     </button>
 
+    <!-- Pie de página compartido del proyecto. -->
     <footer>
         {% include 'deliapp/components/footer.html' %}
     </footer>
 </div>
 
+<!-- Token de seguridad para las solicitudes de Django. -->
 {% csrf_token %}
 
+<!-- Archivo JavaScript encargado de las funciones del panel. -->
 <script src="{% static 'deliapp/js/empleado_pedidos.js' %}" defer> </script>
 
 </body>

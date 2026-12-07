@@ -2,86 +2,75 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <!-- Configura la codificación de caracteres y la adaptación a dispositivos móviles. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Define el título que aparece en la pestaña del navegador. -->
     <title>Gestión de Pedidos - Deli Arepas JD</title>
+
+    <!-- Carga los estilos generales y los estilos específicos de la gestión de pedidos. -->
     <link rel="stylesheet" href="{% static 'deliapp/css/styles.css' %}">
     <link rel="stylesheet" href="{% static 'deliapp/css/gestion.css' %}">
 </head>
 <body>
+
+    <!-- Contenedor que agrupa todos los elementos de la página. -->
     <div id="page-wrapper" class="page-wrapper">
+
+        <!-- Inserta la barra de navegación compartida del proyecto. -->
         <header>
             {% include 'deliapp/components/navbar.html' %}
         </header>
 
-        <!-- Sub-Barra de Gestión -->
-        <div class="panel-subbar" style="padding: 1rem 0;">
-            <div
-                class="subbar-container"
-                style="max-width: 1350px; margin: 0 auto; width: 100%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 0 1.5rem;"
-            >
-                <div class="subbar-titulo">
-                    <h1 style="margin: 0; font-size: 1.5rem; font-weight: bold;">
-                        Panel de Gestión de Pedidos
-                    </h1>
-                </div>
+        <!-- CONTENIDO PRINCIPAL: reúne las estadísticas, gráficas y herramientas de gestión. -->
+        <main class="main-content-gestion">
 
-                <div class="subbar-acciones" style="display: flex; align-items: center; gap: 1rem;">
-                    <div class="buscador">
-                        <span class="buscar-icono">⌕</span>
-                        <input
-                            id="input-busqueda"
-                            type="text"
-                            placeholder="Buscar por cliente, # o producto..."
-                        />
-                    </div>
-
-                    <button type="button" id="btn-tema" class="tema-boton">
-                        🌙 Modo Noche
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Contenedor Principal Centrado -->
-        <main
-            class="main-content-gestion"
-            style="max-width: 1350px; margin: 0 auto; width: 100%; padding: 1.5rem 1.5rem 3rem;"
-        >
-            <!-- HERO -->
+            <!-- HERO: presenta el propósito del panel y un acceso directo a los pedidos. -->
             <section id="inicio" class="hero-panel">
-                <div>
-                    <span class="hero-etiqueta">CONTROL DE PEDIDOS</span>
-                    <h2>Todo bajo control,<br />pedido por pedido.</h2>
+                <div class="hero-texto">
+                    <!-- Etiqueta que identifica el área de control de pedidos. -->
+                    <span class="hero-etiqueta">
+                        <span class="hero-etiqueta-linea"></span>
+                        CONTROL DE PEDIDOS
+                    </span>
+
+                    <!-- Título y descripción de las funciones principales del panel. -->
+                    <h2>Todo bajo control,<br /><span>pedido por pedido.</span></h2>
                     <p>
                         Consulta clientes, productos, cantidades, estados y valores de cada
                         pedido desde un solo lugar.
                     </p>
 
+                    <!-- Desplaza la página hasta la sección de pedidos al hacer clic. -->
                     <button
                         type="button"
                         class="boton-principal"
                         onclick="document.getElementById('pedidos')?.scrollIntoView({ behavior: 'smooth', block: 'start' })"
-                        style="margin-top: 1.5rem; display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.75rem; background-color: #ffffff; color: #c0392b; font-weight: 700; font-size: 1rem; border-radius: 50px; border: none; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15); transition: all 0.2s ease-in-out;"
                     >
                         <span>Ver pedidos</span>
-                        <span style="font-size: 1.2rem; line-height: 1;">→</span>
+                        <span class="boton-flecha">→</span>
                     </button>
                 </div>
 
+                <!-- Elementos decorativos y tarjeta que muestra los pedidos activos. -->
                 <div class="hero-decoracion">
                     <div class="hero-circulo grande"></div>
                     <div class="hero-circulo pequeno"></div>
+
+                    <!-- Muestra la cantidad de pedidos que están en proceso. -->
                     <div class="hero-mini-card">
-                        <span>Pedidos activos</span>
+                        <span>PEDIDOS ACTIVOS</span>
                         <strong id="hero-activos">0</strong>
-                        <small>En proceso</small>
+                        <small><span class="punto-activo"></span> En proceso</small>
                     </div>
                 </div>
             </section>
 
-            <!-- MÉTRICAS Y CARDS DE ESTADO -->
+            <!-- ESTADÍSTICAS: presenta los principales indicadores de los pedidos. -->
             <section class="estadisticas-grid">
+
+                <!-- Tarjeta que muestra la cantidad total de pedidos registrados. -->
                 <article class="stat-card">
                     <div class="stat-cabecera">
                         <span>Total pedidos</span>
@@ -92,6 +81,7 @@
                     <div class="stat-linea"><span style="width: 100%"></span></div>
                 </article>
 
+                <!-- Tarjeta que muestra la cantidad de pedidos pendientes. -->
                 <article class="stat-card">
                     <div class="stat-cabecera">
                         <span>Pendientes</span>
@@ -104,6 +94,7 @@
                     </div>
                 </article>
 
+                <!-- Tarjeta que indica cuántos pedidos se encuentran en preparación. -->
                 <article class="stat-card">
                     <div class="stat-cabecera">
                         <span>En preparación</span>
@@ -116,6 +107,7 @@
                     </div>
                 </article>
 
+                <!-- Tarjeta que muestra los ingresos generados por los pedidos no cancelados. -->
                 <article class="stat-card">
                     <div class="stat-cabecera">
                         <span>Ingresos</span>
@@ -127,8 +119,10 @@
                 </article>
             </section>
 
-            <!-- GRÁFICAS DE ESTADO Y PRODUCTOS -->
+            <!-- GRÁFICAS: organiza los datos de pedidos por estado y los productos más solicitados. -->
             <section id="estadisticas" class="graficas-grid">
+
+                <!-- Gráfica que representa la cantidad de pedidos según su estado. -->
                 <article class="grafica-card">
                     <div class="seccion-cabecera">
                         <div>
@@ -138,9 +132,11 @@
                         <span class="grafica-periodo">Actual</span>
                     </div>
 
+                    <!-- Contenedor donde JavaScript genera las barras de los estados. -->
                     <div id="barras-estado" class="barras-estado"></div>
                 </article>
 
+                <!-- Gráfica que presenta los cinco productos con más solicitudes. -->
                 <article class="grafica-card">
                     <div class="seccion-cabecera">
                         <div>
@@ -150,11 +146,12 @@
                         <span class="grafica-periodo">Top 5</span>
                     </div>
 
+                    <!-- Contenedor donde JavaScript muestra los productos más vendidos o solicitados. -->
                     <div id="productos-grafica" class="productos-grafica"></div>
                 </article>
             </section>
 
-            <!-- TABLA / LISTA DE PEDIDOS -->
+            <!-- GESTIÓN DE PEDIDOS: permite consultar, filtrar y actualizar los pedidos registrados. -->
             <section id="pedidos" class="pedidos-section">
                 <div class="pedidos-cabecera">
                     <div>
@@ -162,41 +159,74 @@
                         <h2>Gestión de pedidos</h2>
                         <p>Consulta toda la información de cada compra y actualiza su estado.</p>
                     </div>
-                    <button type="button" class="actualizar-boton" onclick="cargarPedidos()">
-                        Actualizar
-                    </button>
+
+                    <div class="pedidos-controles-top">
+                        <!-- Campo para buscar pedidos por cliente, número o producto. -->
+                        <div class="buscador">
+                            <span class="buscar-icono">⌕</span>
+                            <input
+                                id="input-busqueda"
+                                type="text"
+                                placeholder="Buscar por cliente, # o producto..."
+                            />
+                        </div>
+
+                        <!-- Ejecuta cargarPedidos() para solicitar nuevamente la información de los pedidos. -->
+                        <button type="button" class="actualizar-boton" onclick="cargarPedidos()">
+                            Actualizar
+                        </button>
+                    </div>
                 </div>
 
+                <!-- FILTROS: permite seleccionar los pedidos según su estado. -->
                 <div id="filtros-container" class="filtros">
+
+                    <!-- Muestra todos los pedidos sin aplicar un filtro de estado. -->
                     <button type="button" class="filtro activo" data-filtro="TODOS">
                         Todos <span id="count-TODOS">0</span>
                     </button>
+
+                    <!-- Filtra los pedidos que todavía están pendientes. -->
                     <button type="button" class="filtro" data-filtro="PENDIENTE">
                         Pendientes <span id="count-PENDIENTE">0</span>
                     </button>
+
+                    <!-- Filtra los pedidos que están en proceso de preparación. -->
                     <button type="button" class="filtro" data-filtro="EN_PREPARACION">
                         En preparación <span id="count-EN_PREPARACION">0</span>
                     </button>
+
+                    <!-- Filtra los pedidos que ya están listos. -->
                     <button type="button" class="filtro" data-filtro="LISTOS">
                         Listos <span id="count-LISTOS">0</span>
                     </button>
+
+                    <!-- Filtra los pedidos que ya fueron entregados. -->
                     <button type="button" class="filtro" data-filtro="ENTREGADO">
                         Entregados <span id="count-ENTREGADO">0</span>
                     </button>
                 </div>
 
+                <!-- MENSAJE DE ERROR: aparece cuando no se pueden cargar los pedidos. -->
                 <div id="mensaje-error" class="mensaje-error" style="display: none;">
                     <strong>No se pudieron cargar los pedidos</strong>
+
+                    <!-- Muestra el detalle del error recibido desde JavaScript. -->
                     <p id="texto-error"></p>
+
+                    <!-- Permite volver a intentar la carga de los pedidos. -->
                     <button type="button" onclick="cargarPedidos()">Intentar nuevamente</button>
                 </div>
 
+                <!-- Contenedor donde JavaScript genera la tabla o lista con los pedidos. -->
                 <div id="tabla-contenedor" class="tabla-contenedor"></div>
             </section>
         </main>
 
+        <!-- NOTIFICACIONES: muestra mensajes temporales sobre las acciones realizadas. -->
         <div id="toast" class="toast" style="display: none;"></div>
 
+        <!-- Botón flotante que permite regresar al inicio de la página. -->
         <button
             type="button"
             id="boton-arriba"
@@ -208,15 +238,19 @@
             ↑
         </button>
 
+        <!-- Inserta el pie de página compartido del proyecto. -->
         <footer>
             {% include 'deliapp/components/footer.html' %}
         </footer>
     </div>
 
+    <!-- Genera el token de seguridad que Django utiliza en las solicitudes protegidas. -->
     {% csrf_token %}
 
+    <!-- Convierte los pedidos enviados desde Django en datos JSON para utilizarlos con JavaScript. -->
     {{ pedidos_json|json_script:"pedidos-data" }}
 
+    <!-- Carga el archivo JavaScript encargado de la búsqueda, estadísticas, filtros y gestión de pedidos. -->
     <script src="{% static 'deliapp/js/gestion.js' %}" defer></script>
 </body>
 </html>

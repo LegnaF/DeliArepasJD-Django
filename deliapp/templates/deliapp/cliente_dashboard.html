@@ -1,4 +1,3 @@
-
 {# Carga de archivos estáticos. #}
 {% load static %}
 
@@ -30,79 +29,71 @@
         <!-- Encabezado del panel. -->
         <header class="cliente-header">
             <div class="cliente-header-copy">
-                <span class="cliente-eyebrow">GESTIÓN DEL CLIENTE</span>
-                <h1>Panel de Cliente</h1>
+                <span class="cliente-eyebrow">
+                    <span class="cliente-eyebrow-line"></span>
+                    GESTIÓN DEL CLIENTE
+                </span>
+                <h1>Panel de <span>Cliente</span></h1>
+                <p>Consulta el estado de tus órdenes recientes y comunícate con nuestro equipo de atención.</p>
             </div>
 
             <div class="cliente-header-meta">
-                <span class="cliente-rol-badge">Rol: Cliente</span>
-                <strong class="cliente-bienvenida">
-                    Bienvenido, {{ nombre_cliente|default:"Cliente" }}
-                </strong>
+                <div class="cliente-meta-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21a8 8 0 0 1 16 0"></path>
+                    </svg>
+                </div>
+                <div class="cliente-meta-content">
+                    <span class="cliente-rol-badge">
+                        <span class="cliente-rol-dot"></span>
+                        Rol: Cliente
+                    </span>
+                    <strong class="cliente-bienvenida">
+                        Bienvenid@, {{ nombre_cliente|default:"Cliente" }}
+                    </strong>
+                </div>
             </div>
         </header>
 
         <!-- Módulos de servicio. -->
         <section class="cliente-seccion">
-            <h2 class="cliente-titulo-seccion">Servicios del Cliente</h2>
+            <div class="cliente-seccion-heading">
+                <span class="cliente-kicker">ACCESOS RÁPIDOS</span>
+                <h2 class="cliente-titulo-seccion">Servicios del Cliente</h2>
+            </div>
 
             <div class="modulos-cliente-grid">
-
-                <!-- Acceso a la cuenta. -->
-                <article class="modulo-cliente-card">
-                    <div>
-                        <span class="modulo-cliente-codigo">01 · CUENTA</span>
-                        <h3>Autenticación</h3>
-                        <p>Iniciar sesión, registrarse, actualizar datos o restablecer contraseña.</p>
-                    </div>
-                    <a href="{% url 'login' %}" class="btn-modulo-cliente">Ingresar →</a>
-                </article>
-
-                <!-- Acceso al catálogo. -->
-                <article class="modulo-cliente-card">
-                    <div>
-                        <span class="modulo-cliente-codigo">02 · CATÁLOGO</span>
-                        <h3>Productos</h3>
-                        <p>Consultar menú de productos y agregarlos al carrito.</p>
-                    </div>
-                    <a href="{% url 'menu' %}" class="btn-modulo-cliente">Ingresar →</a>
-                </article>
 
                 <!-- Gestión de pedidos. -->
                 <article class="modulo-cliente-card">
                     <div>
-                        <span class="modulo-cliente-codigo">03 · ORDEN</span>
+                        <span class="modulo-cliente-codigo">01 · ORDENAR</span>
                         <h3>Pedido</h3>
                         <p>Consultar carrito, confirmar pedidos, cancelar o ver historial.</p>
                     </div>
                     <a href="{% url 'consultar_pedido' %}" class="btn-modulo-cliente">Ingresar →</a>
                 </article>
 
-                <!-- Acceso al módulo de pagos. -->
-                <article class="modulo-cliente-card">
-                    <div>
-                        <span class="modulo-cliente-codigo">04 · FACTURACIÓN</span>
-                        <h3>Pago</h3>
-                        <p>Realizar pagos seleccionando el método de pago de tu preferencia.</p>
-                    </div>
-                    <a href="{% url 'menu' %}" class="btn-modulo-cliente">Ingresar →</a>
-                </article>
-
                 <!-- Módulo de atención PQRS. -->
                 <article class="modulo-cliente-card">
                     <div>
-                        <span class="modulo-cliente-codigo">05 · ATENCIÓN</span>
+                        <span class="modulo-cliente-codigo">02 · ATENCIÓN</span>
                         <h3>PQRS</h3>
                         <p>Crear y consultar peticiones, quejas, reclamos o sugerencias.</p>
                     </div>
                     <a href="{% url 'inicio' %}#pqr" class="btn-modulo-cliente">Ingresar →</a>
                 </article>
+
             </div>
         </section>
 
         <!-- Historial de pedidos. -->
         <section class="cliente-seccion" id="mis-pedidos">
-            <h2 class="cliente-titulo-seccion">Mis Pedidos</h2>
+            <div class="cliente-seccion-heading">
+                <span class="cliente-kicker">HISTORIAL DE COMPRAS</span>
+                <h2 class="cliente-titulo-seccion">Mis Pedidos</h2>
+            </div>
 
             <!-- Validación de pedidos registrados. -->
             {% if pedidos %}
@@ -114,8 +105,12 @@
 
                             <!-- Identificación y estado del pedido. -->
                             <div class="tarjeta-cabecera">
-                                <span class="pedido-codigo">Pedido #{{ p.id }}</span>
+                                <div class="pedido-id-grupo">
+                                    <span class="pedido-etiqueta">ORDEN</span>
+                                    <span class="pedido-codigo">Pedido #{{ p.id }}</span>
+                                </div>
                                 <span class="badge-cliente estado-{{ p.estado }}">
+                                    <span class="badge-dot"></span>
                                     {{ p.get_estado_display }}
                                 </span>
                             </div>
@@ -124,8 +119,10 @@
                             <div class="items-cliente-lista">
                                 {% for item in p.detallepedido.all %}
                                     <div class="item-cliente-linea">
-                                        <span>{{ item.cantidad }}x {{ item.producto.nombre }}</span>
-                                        <span>${{ item.precioUnit|floatformat:0 }} c/u</span>
+                                        <span class="item-cliente-nombre">
+                                            <strong>{{ item.cantidad }}x</strong> {{ item.producto.nombre }}
+                                        </span>
+                                        <span class="item-cliente-precio">${{ item.precioUnit|floatformat:0 }} c/u</span>
                                     </div>
                                 {% empty %}
                                     <div class="item-cliente-linea">
@@ -157,10 +154,17 @@
             <!-- Mensaje cuando no existen pedidos. -->
             {% else %}
                 <div class="sin-pedidos">
+                    <div class="sin-pedidos-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"></path>
+                            <path d="M3.3 7L12 12l8.7-5"></path>
+                            <path d="M12 22V12"></path>
+                        </svg>
+                    </div>
                     <h3>Aún no has realizado ningún pedido</h3>
                     <p>Explora nuestro menú y disfruta de las mejores arepas artesanales.</p>
                     <a href="{% url 'menu' %}" class="btn-ver-menu-cliente">
-                        Ver Menú de Productos
+                        Ver Menú de Productos →
                     </a>
                 </div>
             {% endif %}

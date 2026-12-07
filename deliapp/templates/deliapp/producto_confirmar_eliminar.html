@@ -1,36 +1,54 @@
-{% load static %}
+{% load static %} <!-- Carga las rutas de archivos estáticos de Django. -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eliminar arepa | Deli Arepas JD</title>
+    <meta charset="UTF-8"> <!-- Define la codificación de caracteres. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adapta la página a diferentes dispositivos. -->
+    <title>Eliminar arepa | Deli Arepas JD</title> <!-- Define el título de la pestaña del navegador. -->
+
+    <!-- Carga los estilos de la página de administración de productos. -->
     <link rel="stylesheet" href="{% static 'deliapp/css/productos_admin.css' %}">
 </head>
 <body>
+    <!-- Contenedor principal de la página de confirmación. -->
     <main class="confirm-page">
         <section class="confirm-panel">
+            <!-- Texto que identifica el tipo de pantalla. -->
             <span class="eyebrow">CONFIRMACIÓN</span>
+
+            <!-- Pregunta para confirmar la eliminación del producto. -->
             <h1>¿Eliminar esta arepa?</h1>
 
+            <!-- Muestra la información del producto seleccionado. -->
             <div class="confirm-product">
                 {% if producto.imagen_archivo %}
+                    <!-- Muestra la imagen guardada del producto si está disponible. -->
                     <img src="{{ producto.imagen_archivo.url }}" alt="{{ producto.nombre }}">
                 {% else %}
+                    <!-- Muestra una imagen predeterminada si el producto no tiene imagen. -->
                     <img src="{% static 'deliapp/img/arepa3.jpg' %}" alt="{{ producto.nombre }}">
                 {% endif %}
                 <div>
+                    <!-- Muestra el nombre del producto. -->
                     <strong>{{ producto.nombre }}</strong>
+
+                    <!-- Muestra el precio sin decimales. -->
                     <span>${{ producto.precio|floatformat:0 }}</span>
                 </div>
             </div>
 
+            <!-- Informa al usuario sobre las consecuencias de eliminar el producto. -->
             <p>Esta acción eliminará el producto del catálogo. No podrás recuperar su registro desde esta pantalla.</p>
 
+            <!-- Formulario que envía la solicitud de eliminación. -->
             <form method="POST">
-                {% csrf_token %}
+                {% csrf_token %} <!-- Protege el formulario mediante el token de seguridad de Django. -->
+
                 <div class="form-actions">
+                    <!-- Permite cancelar y regresar al listado de productos. -->
                     <a class="secondary-button" href="{% url 'productos_admin' %}">Cancelar</a>
+
+                    <!-- Envía el formulario para confirmar la eliminación. -->
                     <button class="delete-button large" type="submit">Sí, eliminar arepa</button>
                 </div>
             </form>

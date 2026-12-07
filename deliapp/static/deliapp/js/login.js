@@ -2,6 +2,10 @@
 (() => {
     "use strict";
 
+    // =====================================================
+    // 1. ICONOS PARA MOSTRAR Y OCULTAR CONTRASEÑA
+    // =====================================================
+
     const ICON_SHOW = `
         <svg viewBox="0 0 24 24" fill="none"
              stroke="currentColor" stroke-width="1.8"
@@ -24,11 +28,13 @@
         </svg>
     `;
 
+
     // =====================================================
-    // OBTENER CAMPO DE CONTRASEÑA
+    // 2. OBTENER EL CAMPO DE CONTRASEÑA
     // =====================================================
 
     function obtenerCampo(button) {
+
         const target = button.getAttribute("data-target");
 
         if (target) {
@@ -42,11 +48,13 @@
             : null;
     }
 
+
     // =====================================================
-    // ACTUALIZAR ICONO DEL BOTÓN
+    // 3. ACTUALIZAR EL ICONO DEL BOTÓN
     // =====================================================
 
     function actualizarBoton(button, mostrar) {
+
         button.innerHTML = mostrar ? ICON_HIDE : ICON_SHOW;
 
         button.setAttribute(
@@ -56,31 +64,41 @@
 
         button.setAttribute(
             "aria-label",
-            mostrar ? "Ocultar contraseña" : "Mostrar contraseña"
+            mostrar
+                ? "Ocultar contraseña"
+                : "Mostrar contraseña"
         );
 
         button.setAttribute(
             "title",
-            mostrar ? "Ocultar contraseña" : "Mostrar contraseña"
+            mostrar
+                ? "Ocultar contraseña"
+                : "Mostrar contraseña"
         );
     }
 
+
     // =====================================================
-    // CONFIGURAR BOTONES DE CONTRASEÑA
+    // 4. CONFIGURAR LOS BOTONES DE CONTRASEÑA
     // =====================================================
 
     function configurarContraseñas() {
+
         document.querySelectorAll(".togglePassword").forEach((button) => {
+
             button.type = "button";
 
             const input = obtenerCampo(button);
 
             if (!input) {
+
                 console.warn(
                     "No se encontró el campo asociado al botón:",
                     button
                 );
+
                 button.hidden = true;
+
                 return;
             }
 
@@ -90,30 +108,40 @@
                 button,
                 input.type === "text"
             );
+
         });
     }
 
+
     // =====================================================
-    // EVENTOS DE MOSTRAR / OCULTAR
+    // 5. EVENTOS PARA MOSTRAR Y OCULTAR LA CONTRASEÑA
     // =====================================================
 
     function configurarEventos() {
-        if (document.documentElement.dataset.passwordEvents === "true") {
+
+        if (
+            document.documentElement.dataset.passwordEvents === "true"
+        ) {
             return;
         }
 
         document.documentElement.dataset.passwordEvents = "true";
 
         document.addEventListener("click", (event) => {
+
             const button = event.target.closest(".togglePassword");
 
-            if (!button) return;
+            if (!button || button.disabled) {
+                return;
+            }
 
             event.preventDefault();
 
             const input = obtenerCampo(button);
 
-            if (!input) return;
+            if (!input) {
+                return;
+            }
 
             const mostrar = input.type === "password";
 
@@ -124,18 +152,24 @@
             input.focus({
                 preventScroll: true
             });
+
         });
     }
 
+
     // =====================================================
-    // LOGOS
+    // 6. CONFIGURACIÓN DEL LOGOTIPO
     // =====================================================
 
     function configurarLogos() {
+
         document.querySelectorAll(".brandLogo").forEach((logo) => {
+
             const contenedor = logo.closest(".visualLogo");
 
-            if (!contenedor) return;
+            if (!contenedor) {
+                return;
+            }
 
             function logoNoDisponible() {
                 contenedor.classList.add("logoMissing");
@@ -150,27 +184,148 @@
             if (logo.complete && logo.naturalWidth === 0) {
                 logoNoDisponible();
             }
+
         });
     }
 
+
+    
     // =====================================================
-    // INICIALIZACIÓN
+    // 7. CONTROL DEL BLOQUEO TEMPORAL
+    //
+    // Django proporciona el tiempo restante.
+    // JavaScript únicamente muestra el cronómetro.
+    // La seguridad del bloqueo se valida en el servidor.
+    // =====================================================
+
+    function configurarContadorBloqueo() {
+
+        const aviso = document.getElementById("loginLockNotice");
+
+        const contador = document.getElementById("contador-bloqueo");
+
+        const formulario = document.getElementById("loginForm");
+
+        // Evitar ejecutar la función si no existe un bloqueo.
+        if (!aviso || !contador) {
+            return;
+        }
+
+        // Evitar inicializaciones duplicadas.
+        if (aviso.dataset.contadorIniciado === "true") {
+            return;
+        }
+
+        aviso.dataset.contadorIniciado = "true";
+
+        // Obtener los segundos enviados por Django.
+        let segundos = Number(aviso.dataset.segundos);
+
+        if (!Number.isFinite(segundos) || segundos < 0) {
+            segundos = 0;
+        }
+
+        // Desactivar todos los controles del formulario.
+        if (formulario) {
+
+            formulario.querySelectorAll(
+                "input, button"
+            ).forEach((elemento) => {
+
+                elemento.disabled = true;
+
+            });
+
+        }
+
+        // Mostrar el tiempo en formato MM:SS.
+        function actualizarContador() {
+
+            const minutos = Math.floor(segundos / 60);
+
+            const resto = segundos % 60;
+
+            contador.textContent =
+                String(minutos).padStart(2, "0") +
+                ":" +
+                String(resto).padStart(2, "0");
+
+        }
+
+        // Recargar para que Django compruebe el bloqueo.
+        function finalizarBloqueo() {
+
+            window.location.reload();
+
+        }
+
+        // Mostrar el tiempo inicial.
+        actualizarContador();
+
+        // Comprobar si el bloqueo ya terminó.
+        if (segundos <= 0) {
+
+            finalizarBloqueo();
+
+            return;
+        }
+
+        // Actualizar el cronómetro cada segundo.
+        const intervalo = window.setInterval(() => {
+
+            segundos--;
+
+            actualizarContador();
+
+            if (segundos <= 0) {
+
+                window.clearInterval(intervalo);
+
+                finalizarBloqueo();
+
+            }
+
+        }, 1000);
+
+    }
+
+
+
+    // =====================================================
+    // 8. INICIALIZACIÓN GENERAL DEL LOGIN
+    //
+    // Ejecuta las funciones cuando el documento está listo.
     // =====================================================
 
     function inicializar() {
+
         configurarContraseñas();
+
         configurarEventos();
+
         configurarLogos();
+
+        configurarContadorBloqueo();
+
     }
 
+
+    // =====================================================
+    // 9. DETECTAR CUÁNDO ESTÁ LISTO EL DOCUMENTO
+    // =====================================================
+
     if (document.readyState === "loading") {
+
         document.addEventListener(
             "DOMContentLoaded",
             inicializar,
             { once: true }
         );
+
     } else {
+
         inicializar();
+
     }
 
 })();

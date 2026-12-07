@@ -228,6 +228,22 @@ SERVER_EMAIL = DEFAULT_FROM_EMAIL
 
 
 # =====================================================
+# CACHÉ PARA CONTROL DE INTENTOS DE INICIO DE SESIÓN
+# =====================================================
+
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+        'LOCATION': 'deliarepas-login-lockout',
+        'TIMEOUT': 900,
+        'OPTIONS': {
+            'MAX_ENTRIES': 1000,
+        },
+    },
+}
+
+
+# =====================================================
 # CONFIGURACIÓN DE SESIONES
 # =====================================================
 

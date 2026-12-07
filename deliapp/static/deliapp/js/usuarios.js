@@ -376,13 +376,21 @@ async function eliminarUsuario(id) {
             method: "DELETE",
             credentials: "same-origin",
             headers: {
+                "Content-Type": "application/json",
                 "Accept": "application/json",
                 "X-CSRFToken": obtenerCSRFToken(),
                 "X-Requested-With": "XMLHttpRequest",
             },
+            body: JSON.stringify({ id: Number(id) }),
         });
 
-        const data = await res.json().catch(() => null);
+        const texto = await res.text();
+        let data = null;
+        try {
+            data = texto ? JSON.parse(texto) : null;
+        } catch {
+            throw new Error(`El servidor respondió HTML en lugar de JSON (HTTP ${res.status}).`);
+        }
 
         if (!res.ok) {
             throw new Error(data?.error || "No se pudo eliminar el usuario");

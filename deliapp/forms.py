@@ -32,6 +32,9 @@ def limpiar_texto(valor):
 def contiene_caracteres_de_control(valor):
     """Detecta caracteres de control no permitidos."""
     return any(
+        #ord(caracter) < 32 and caracter not in "\n\r\t" sirve
+        #  para detectar caracteres de control, pero 
+        # permite saltos de línea, retorno de carro y tabulaciones.
         ord(caracter) < 32 and caracter not in "\n\r\t"
         for caracter in str(valor or "")
     )
@@ -67,7 +70,7 @@ def validar_nombre_persona(nombre, minimo=2, maximo=50):
     return nombre
 
 
-def validar_telefono(telefono):
+def validar_telefono(telefono, minimo=10, maximo=16):
     telefono = limpiar_texto(telefono)
 
     if not telefono:
@@ -75,9 +78,9 @@ def validar_telefono(telefono):
             "El teléfono es obligatorio."
         )
 
-    if len(telefono) > 16:
+    if len(telefono) > maximo:
         raise forms.ValidationError(
-            "El teléfono no puede superar los 16 caracteres."
+            f"El teléfono no puede superar los {maximo} caracteres."
         )
 
     try:
@@ -103,6 +106,9 @@ class RegistroForm(forms.Form):
             "autocomplete": "name",
             "minlength": 2,
             "maxlength": 50,
+            #pattern para permitir 
+            # letras, tildes, espacios, apóstrofes y guiones,
+            #  pero no números
             "pattern": r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+([ '\-][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*",
             "title": "Solo se permiten letras, tildes, espacios, apóstrofes y guiones (sin números).",
             "required": True,
@@ -247,52 +253,75 @@ class PQRForm(forms.ModelForm):
 
         return contacto
 
-    def clean_mensaje(self):
-        mensaje = limpiar_texto(
-            self.cleaned_data.get("mensaje")
+    
+def clean_mensaje(self):
+    mensaje = limpiar_texto(
+        self.cleaned_data.get("mensaje")
+    )
+
+    if not mensaje:
+        raise forms.ValidationError(
+            "El mensaje es obligatorio."
         )
 
-        if not mensaje:
-            raise forms.ValidationError(
-                "El mensaje es obligatorio."
-            )
+    if len(mensaje) < 10:
+        raise forms.ValidationError(
+            "El mensaje debe contener mínimo 10 caracteres."
+        )
 
-        if len(mensaje) < 10:
-            raise forms.ValidationError(
-                "El mensaje debe contener mínimo 10 caracteres."
-            )
+    if len(mensaje) > 200:
+        raise forms.ValidationError(
+            "El mensaje no puede superar los 200 caracteres."
+        )
 
-        if len(mensaje) > 200:
-            raise forms.ValidationError(
-                "El mensaje no puede superar los 200 caracteres."
-            )
+    if contiene_caracteres_de_control(mensaje):
+        raise forms.ValidationError(
+            "El mensaje contiene caracteres de control no permitidos."
+        )
 
-        if contiene_caracteres_de_control(mensaje):
-            raise forms.ValidationError(
-                "El mensaje contiene caracteres de control no permitidos."
-            )
+    if not any(caracter.isalpha() for caracter in mensaje):
+        raise forms.ValidationError(
+            "El mensaje debe contener palabras."
+        )
 
-        patron = r"""[\w\s.,;:!?¡¿'"()\-]+"""
-
-        if not re.fullmatch(patron, mensaje, flags=re.UNICODE):
-            raise forms.ValidationError(
-                "Utiliza texto normal y puntuación básica. "
-                "No se permiten etiquetas HTML ni código."
-            )
-
-        if not any(caracter.isalpha() for caracter in mensaje):
-            raise forms.ValidationError(
-                "El mensaje debe contener palabras."
-            )
-
-        return mensaje
-
+    return mensaje
 
 # =========================================================
 # FORMULARIO DE PRODUCTOS (MODELO: producto)
 # =========================================================
 
 class ProductoForm(forms.ModelForm):
+
+    categoria = forms.CharField(
+        required=False,
+        initial="Arepas",
+        min_length=3,
+        max_length=50,
+        label="Categoría",
+        widget=forms.TextInput(attrs={
+            "class": "product-input",
+            "placeholder": "Ej. Arepas",
+            "minlength": 3,
+            "maxlength": 50,
+            "pattern": r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+([ '\-][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*",
+            "title": "La categoría solo permite letras, tildes y espacios (sin números).",
+        })
+    )
+
+    descuento = forms.IntegerField(
+        required=False,
+        initial=0,
+        min_value=0,
+        max_value=100,
+        label="Descuento",
+        widget=forms.NumberInput(attrs={
+            "class": "product-input",
+            "min": "0",
+            "max": "100",
+            "step": "1",
+            "placeholder": "0",
+        })
+    )
 
     class Meta:
         model = producto
@@ -352,26 +381,9 @@ class ProductoForm(forms.ModelForm):
                 "placeholder": "Cantidad disponible",
             }),
 
-            "categoria": forms.TextInput(attrs={
-                "class": "product-input",
-                "placeholder": "Ej. Arepas",
-                "minlength": 3,
-                "maxlength": 50,
-                "pattern": r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+([ '\-][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*",
-                "title": "La categoría solo permite letras, tildes y espacios (sin números).",
-            }),
-
             "imagen_archivo": forms.ClearableFileInput(attrs={
                 "class": "product-file-input",
                 "accept": ".jpg,.jpeg,.png,.webp",
-            }),
-
-            "descuento": forms.NumberInput(attrs={
-                "class": "product-input",
-                "min": "0",
-                "max": "100",
-                "step": "1",
-                "placeholder": "0",
             }),
 
             "activo": forms.CheckboxInput(attrs={
@@ -409,8 +421,8 @@ class ProductoForm(forms.ModelForm):
 
     def clean_categoria(self):
         categoria = limpiar_texto(
-            self.cleaned_data.get("categoria") or "Arepas"
-        )
+            self.cleaned_data.get("categoria")
+        ) or "Arepas"
 
         if len(categoria) < 3:
             raise forms.ValidationError(
@@ -480,7 +492,10 @@ class ProductoForm(forms.ModelForm):
     def clean_descuento(self):
         descuento = self.cleaned_data.get("descuento")
 
-        if descuento is None or not 0 <= descuento <= 100:
+        if descuento is None:
+            return 0
+
+        if not 0 <= descuento <= 100:
             raise forms.ValidationError(
                 "El descuento debe estar entre 0 y 100."
             )

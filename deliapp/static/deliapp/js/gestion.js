@@ -1,12 +1,16 @@
 // Datos iniciales cargados desde Django
 const pedidosElement = document.getElementById("pedidos-data");
 
-let pedidos = pedidosElement
-    ? JSON.parse(pedidosElement.textContent)
-    : [];
+let pedidos = [];
+try {
+    const contenido = pedidosElement ? pedidosElement.textContent.trim() : "";
+    pedidos = contenido ? JSON.parse(contenido) : [];
+} catch (e) {
+    pedidos = [];
+}
+
 let filtroActual = "TODOS";
 let busquedaActual = "";
-let modoNoche = localStorage.getItem("tema-panel") === "noche";
 
 const estadoTexto = {
     PENDIENTE: "Pendiente",
@@ -33,6 +37,7 @@ const formatoHora = (fecha) => {
 
 function mostrarToast(mensaje) {
     const toastEl = document.getElementById("toast");
+    if (!toastEl) return;
     toastEl.textContent = mensaje;
     toastEl.style.display = "block";
     clearTimeout(window._toastTimer);
@@ -41,33 +46,22 @@ function mostrarToast(mensaje) {
     }, 2800);
 }
 
-// TEMA DÍA / NOCHE
-const pageWrapper = document.getElementById("page-wrapper");
-const btnTema = document.getElementById("btn-tema");
-
-function aplicarTema() {
-    pageWrapper.classList.toggle("tema-noche", modoNoche);
-    btnTema.textContent = modoNoche ? "☀️ Modo Día" : "🌙 Modo Noche";
-    localStorage.setItem("tema-panel", modoNoche ? "noche" : "dia");
-}
-
-btnTema.addEventListener("click", () => {
-    modoNoche = !modoNoche;
-    aplicarTema();
-});
-aplicarTema();
-
 // BOTÓN VOLVER ARRIBA
 const btnArriba = document.getElementById("boton-arriba");
-window.addEventListener("scroll", () => {
-    btnArriba.style.display = window.scrollY > 300 ? "flex" : "none";
-});
+if (btnArriba) {
+    window.addEventListener("scroll", () => {
+        btnArriba.style.display = window.scrollY > 300 ? "grid" : "none";
+    });
+}
 
 // BUSCADOR Y FILTROS
-document.getElementById("input-busqueda").addEventListener("input", (e) => {
-    busquedaActual = e.target.value;
-    renderizarTabla();
-});
+const inputBusqueda = document.getElementById("input-busqueda");
+if (inputBusqueda) {
+    inputBusqueda.addEventListener("input", (e) => {
+        busquedaActual = e.target.value;
+        renderizarTabla();
+    });
+}
 
 document.querySelectorAll("#filtros-container .filtro").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -334,4 +328,8 @@ async function cambiarEstado(id, selectEl) {
 }
 
 // Renderizado inicial inmediato con los datos de Django
-renderizarDashboard();
+if (pedidos.length > 0) {
+    renderizarDashboard();
+} else {
+    cargarPedidos();
+}

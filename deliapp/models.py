@@ -100,13 +100,14 @@ VALIDAR_PRECIO = [
 ]
 
 
+
 def validar_correo(valor):
     """
-    Valida que un correo electrónico:
+    Valida que el correo electrónico:
     - Sea obligatorio.
     - Tenga mínimo 8 caracteres.
     - No supere los 30 caracteres.
-    - Tenga una estructura válida de correo electrónico.
+    - Tenga una estructura válida.
     """
 
     correo = str(valor or "").strip()
@@ -130,8 +131,7 @@ def validar_correo(valor):
         raise ValidationError(
             "Ingresa un correo electrónico con un formato válido."
         )
-
-
+    
 def validar_contacto_pqr(valor):
     """
     Permite utilizar un correo electrónico o un teléfono
@@ -647,7 +647,7 @@ class usuario(models.Model):
     de usuarios de Django.
 
     El campo password debe almacenar un hash seguro,
-    nunca la contraseña original en texto plano.
+    nunca la contraseñ a original en texto plano.
     """
 
     nombre = models.CharField(
@@ -660,6 +660,7 @@ class usuario(models.Model):
         help_text="Nombre de la persona (sin números). Entre 2 y 50 caracteres."
     )
 
+    
     email = models.EmailField(
         max_length=30,
         unique=True,
@@ -671,6 +672,7 @@ class usuario(models.Model):
             "unique": "Este correo electrónico ya está registrado."
         }
     )
+
 
     password = models.CharField(
         max_length=255,
@@ -799,15 +801,14 @@ class pqr(models.Model):
         help_text="Nombre de quien presenta la PQR (sin números). Entre 2 y 50 caracteres."
     )
 
+    
     contacto = models.CharField(
         max_length=30,
         validators=[validar_contacto_pqr],
         verbose_name="Correo o teléfono de contacto",
-        help_text=(
-            "Ingresa un correo de 8 a 30 caracteres "
-            "o un teléfono válido."
-        )
+        help_text="Ingresa un correo de 8 a 30 caracteres o un teléfono válido."
     )
+
 
     mensaje = models.CharField(
         max_length=200,

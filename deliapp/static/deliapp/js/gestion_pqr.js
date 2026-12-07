@@ -1,5 +1,16 @@
+
+"use strict";
+
 // =====================================================
-// CSRF
+// CONFIGURACIÓN GENERAL
+// =====================================================
+
+const RESPUESTA_MINIMA = 10;
+const RESPUESTA_MAXIMA = 200;
+
+
+// =====================================================
+// OBTENER TOKEN CSRF
 // =====================================================
 
 function obtenerCSRF() {
@@ -8,7 +19,7 @@ function obtenerCSRF() {
         'input[name="csrfmiddlewaretoken"]'
     );
 
-    if (campo) {
+    if (campo && campo.value) {
         return campo.value;
     }
 
@@ -19,6 +30,7 @@ function obtenerCSRF() {
         cookie = cookie.trim();
 
         if (cookie.startsWith("csrftoken=")) {
+
             return decodeURIComponent(
                 cookie.substring("csrftoken=".length)
             );
@@ -30,18 +42,24 @@ function obtenerCSRF() {
 
 
 // =====================================================
-// NOTIFICACIONES
+// MOSTRAR NOTIFICACIONES
 // =====================================================
 
-function mostrarNotificacion(mensaje, tipo = "success") {
+function mostrarNotificacion(
+    mensaje,
+    tipo = "success"
+) {
 
     const elemento = document.getElementById(
         "pqr-notification"
     );
 
+    if (!elemento) return;
+
     elemento.textContent = mensaje;
 
-    elemento.className = "pqr-notification pqr-notification-" + tipo;
+    elemento.className =
+        "pqr-notification pqr-notification-" + tipo;
 
     elemento.hidden = false;
 
@@ -49,7 +67,6 @@ function mostrarNotificacion(mensaje, tipo = "success") {
         behavior: "smooth",
         block: "nearest"
     });
-
 }
 
 
@@ -64,13 +81,15 @@ function actualizarLista() {
     );
 
     if (boton) {
+
         boton.disabled = true;
+
         boton.classList.add("is-loading");
+
         boton.textContent = "Actualizando...";
     }
 
     window.location.reload();
-
 }
 
 
@@ -79,6 +98,8 @@ function actualizarLista() {
 // =====================================================
 
 function actualizarContador(textarea) {
+
+    if (!textarea) return;
 
     const id = textarea.id.replace(
         "respuesta-",
@@ -93,23 +114,28 @@ function actualizarContador(textarea) {
 
     const cantidad = textarea.value.length;
 
-    contador.textContent = cantidad + " / 1000";
+    contador.textContent =
+        cantidad + " / " + RESPUESTA_MAXIMA;
 
     contador.classList.toggle(
         "pqr-counter-warning",
-        cantidad > 900
+        cantidad >= 180 &&
+        cantidad <= RESPUESTA_MAXIMA
     );
 
     contador.classList.toggle(
         "pqr-counter-error",
-        cantidad > 1000 || (cantidad > 0 && cantidad < 10)
+        cantidad > RESPUESTA_MAXIMA ||
+        (
+            cantidad > 0 &&
+            cantidad < RESPUESTA_MINIMA
+        )
     );
-
 }
 
 
 // =====================================================
-// ENVIAR RESPUESTA
+// ENVIAR RESPUESTA PQR
 // =====================================================
 
 async function enviarRespuesta(event, formulario) {
@@ -124,12 +150,38 @@ async function enviarRespuesta(event, formulario) {
         ".pqr-submit-btn"
     );
 
+    if (!textarea || !boton) {
+
+        mostrarNotificacion(
+            "No se encontró el campo o el botón de respuesta.",
+            "error"
+        );
+
+        return;
+    }
+
     const textoBoton = boton.querySelector("span");
 
     const respuesta = textarea.value.trim();
 
     const url = formulario.dataset.url;
 
+    const textoOriginal = textoBoton
+        ? textoBoton.textContent.trim()
+        : "Enviar respuesta";
+
+    // Comprobar URL.
+    if (!url) {
+
+        mostrarNotificacion(
+            "No se encontró la dirección para enviar la respuesta.",
+            "error"
+        );
+
+        return;
+    }
+
+    // Comprobar campo vacío.
     if (!respuesta) {
 
         mostrarNotificacion(
@@ -142,7 +194,8 @@ async function enviarRespuesta(event, formulario) {
         return;
     }
 
-    if (respuesta.length < 10) {
+    // Comprobar mínimo.
+    if (respuesta.length < RESPUESTA_MINIMA) {
 
         mostrarNotificacion(
             "La respuesta debe tener mínimo 10 caracteres.",
@@ -154,10 +207,11 @@ async function enviarRespuesta(event, formulario) {
         return;
     }
 
-    if (respuesta.length > 1000) {
+    // Comprobar máximo.
+    if (respuesta.length > RESPUESTA_MAXIMA) {
 
         mostrarNotificacion(
-            "La respuesta no puede superar los 1.000 caracteres.",
+            "La respuesta no puede superar los 200 caracteres.",
             "error"
         );
 
@@ -166,10 +220,26 @@ async function enviarRespuesta(event, formulario) {
         return;
     }
 
+    // Comprobar CSRF.
+    const csrfToken = obtenerCSRF();
+
+    if (!csrfToken) {
+
+        mostrarNotificacion(
+            "No se encontró el token de seguridad. Recarga la página.",
+            "error"
+        );
+
+        return;
+    }
+
+    // Evitar envíos repetidos.
     boton.disabled = true;
     textarea.disabled = true;
 
-    textoBoton.textContent = "Guardando respuesta...";
+    if (textoBoton) {
+        textoBoton.textContent = "Guardando respuesta...";
+    }
 
     try {
 
@@ -179,7 +249,7 @@ async function enviarRespuesta(event, formulario) {
 
             headers: {
                 "Content-Type": "application/json",
-                "X-CSRFToken": obtenerCSRF(),
+                "X-CSRFToken": csrfToken,
                 "X-Requested-With": "XMLHttpRequest"
             },
 
@@ -189,107 +259,175 @@ async function enviarRespuesta(event, formulario) {
 
         });
 
+        const contentType =
+            response.headers.get("content-type") || "";
+
+        if (!contentType.includes("application/json")) {
+
+            throw new Error(
+                "El servidor no devolvió JSON. "
+                + "Comprueba que tu sesión siga activa "
+                + "y que tengas permisos."
+            );
+        }
+
         const data = await response.json();
 
         if (!response.ok || data.status !== "success") {
 
             throw new Error(
-                data.error || data.message ||
+                data.error ||
+                data.message ||
                 "No fue posible registrar la respuesta."
             );
-
         }
 
         mostrarNotificacion(
-            data.message || "Respuesta registrada correctamente.",
-            "success"
+            data.message ||
+            "Respuesta registrada correctamente.",
+            data.correo_enviado === false
+                ? "warning"
+                : "success"
         );
 
-        // Se recarga para actualizar estado, responsable y fecha.
-        setTimeout(() => {
+        // Recargar para mostrar la respuesta y estadísticas actualizadas.
+        window.setTimeout(() => {
+
             window.location.reload();
-        }, 900);
+
+        }, 1200);
 
     } catch (error) {
 
         mostrarNotificacion(
-            error.message || "Ocurrió un error al enviar la respuesta.",
+            error.message ||
+            "Ocurrió un error al enviar la respuesta.",
             "error"
         );
 
         boton.disabled = false;
         textarea.disabled = false;
 
-        textoBoton.textContent = "Enviar respuesta";
-
+        if (textoBoton) {
+            textoBoton.textContent = textoOriginal;
+        }
     }
-
 }
 
 
 // =====================================================
-// ELIMINAR PQR
+// ELIMINAR SOLICITUD PQR
 // =====================================================
 
 async function eliminarPqr(id) {
 
-    const confirmar = confirm(
-        "¿Estás seguro de eliminar esta solicitud? Esta acción no se puede deshacer."
+    const confirmar = window.confirm(
+        "¿Estás seguro de eliminar esta solicitud? "
+        + "Esta acción no se puede deshacer."
     );
 
     if (!confirmar) return;
 
+    const tarjeta = document.getElementById(
+        "pqr-card-" + id
+    );
+
+    const botonEliminar = tarjeta
+        ? tarjeta.querySelector(".pqr-delete-btn")
+        : null;
+
+    const url = botonEliminar
+        ? botonEliminar.dataset.url
+        : "";
+
+    if (!url) {
+
+        mostrarNotificacion(
+            "No se encontró la dirección para eliminar la solicitud.",
+            "error"
+        );
+
+        return;
+    }
+
+    const csrfToken = obtenerCSRF();
+
+    if (!csrfToken) {
+
+        mostrarNotificacion(
+            "No se encontró el token de seguridad. Recarga la página.",
+            "error"
+        );
+
+        return;
+    }
+
+    if (botonEliminar) {
+        botonEliminar.disabled = true;
+    }
+
     try {
 
-        const response = await fetch(
-            `/gestion-pqr/eliminar/${id}/`,
-            {
-                method: "DELETE",
+        const response = await fetch(url, {
 
-                headers: {
-                    "X-CSRFToken": obtenerCSRF(),
-                    "X-Requested-With": "XMLHttpRequest"
-                }
+            method: "DELETE",
+
+            headers: {
+                "X-CSRFToken": csrfToken,
+                "X-Requested-With": "XMLHttpRequest"
             }
-        );
+
+        });
+
+        const contentType =
+            response.headers.get("content-type") || "";
+
+        if (!contentType.includes("application/json")) {
+
+            throw new Error(
+                "El servidor no devolvió una respuesta válida."
+            );
+        }
 
         const data = await response.json();
 
         if (!response.ok || data.status !== "success") {
 
             throw new Error(
-                data.error || data.message ||
+                data.error ||
+                data.message ||
                 "No fue posible eliminar la solicitud."
             );
-
         }
-
-        const tarjeta = document.getElementById(
-            "pqr-card-" + id
-        );
 
         if (tarjeta) {
             tarjeta.remove();
         }
 
         mostrarNotificacion(
-            data.message || "Solicitud eliminada correctamente.",
+            data.message ||
+            "Solicitud eliminada correctamente.",
             "success"
         );
 
-        setTimeout(() => {
+        window.setTimeout(() => {
+
             window.location.reload();
-        }, 700);
+
+        }, 900);
 
     } catch (error) {
 
         mostrarNotificacion(
-            error.message || "Error al eliminar la solicitud.",
+            error.message ||
+            "Error al eliminar la solicitud.",
             "error"
         );
 
+        if (botonEliminar) {
+            botonEliminar.disabled = false;
+        }
     }
-
 }
 
 
@@ -297,14 +435,21 @@ async function eliminarPqr(id) {
 // INICIALIZAR CONTADORES
 // =====================================================
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
 
-    document.querySelectorAll(
-        ".pqr-answer-input"
-    ).forEach(textarea => {
+        document.querySelectorAll(
+            ".pqr-answer-input"
+        ).forEach(textarea => {
 
-        actualizarContador(textarea);
+            actualizarContador(textarea);
 
-    });
+            textarea.addEventListener(
+                "input",
+                () => actualizarContador(textarea)
+            );
+        });
 
-});
+    }
+);

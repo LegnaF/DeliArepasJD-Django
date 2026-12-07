@@ -1,3 +1,4 @@
+
 from django.contrib.auth import views as django_auth_views
 from django.urls import path
 
@@ -126,7 +127,7 @@ urlpatterns = [
         name='actualizar_estado_pedido'
     ),
 
-        path(
+    path(
         'admin-dashboard/pedidos/<int:pedido_id>/editar/',
         views.api_editar_pedido_admin,
         name='api_editar_pedido_admin'
@@ -148,10 +149,9 @@ urlpatterns = [
         name='api_usuarios'
     ),
 
-
-# =====================================================
-# GESTIÓN DE PQR
-# =====================================================
+    # =====================================================
+    # GESTIÓN DE PQR
+    # =====================================================
 
     path(
         'gestion-pqr/',

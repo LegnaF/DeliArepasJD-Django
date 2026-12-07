@@ -1,40 +1,41 @@
-
 /* =========================================================
    DELI AREPAS JD
    GESTIÓN DE PEDIDOS — DISEÑO PREMIUM 2026
-   Diseño moderno | Día/Noche | Responsive | Microanimaciones
+   Diseño moderno | Responsive | Microanimaciones
 ========================================================= */
 
 /* =========================================================
-   1. VARIABLES Y CONFIGURACIÓN GENERAL
+1. VARIABLES Y CONFIGURACIÓN GENERAL
 ========================================================= */
 
 #page-wrapper {
-    --gestion-fondo: #f6f3ee;
+    --gestion-fondo: #fbf7f0;
     --gestion-superficie: #ffffff;
-    --gestion-superficie-2: #faf7f3;
-    --gestion-texto: #292522;
-    --gestion-secundario: #77716b;
-    --gestion-borde: #ebe4dc;
+    --gestion-superficie-2: #fffaf4;
+    --gestion-texto: #30251d;
+    --gestion-secundario: #74665b;
+    --gestion-borde: #eadfd2;
 
-    --gestion-rojo: #c94035;
-    --gestion-rojo-oscuro: #a92f28;
-    --gestion-naranja: #e58b42;
-    --gestion-verde: #29966d;
-    --gestion-azul: #477fbd;
+    --gestion-rojo: #e67e22;
+    --gestion-rojo-oscuro: #c96816;
+    --gestion-naranja: #f39a48;
+    --gestion-verde: #168653;
+    --gestion-azul: #3478c8;
 
     --gestion-sombra:
-        0 8px 28px rgba(49, 36, 25, .055),
-        0 2px 6px rgba(49, 36, 25, .025);
+        0 8px 28px rgba(70, 48, 28, .055),
+        0 2px 6px rgba(70, 48, 28, .025);
 
     --gestion-sombra-hover:
-        0 20px 45px rgba(49, 36, 25, .105),
-        0 5px 12px rgba(49, 36, 25, .035);
+        0 20px 45px rgba(70, 48, 28, .105),
+        0 5px 12px rgba(70, 48, 28, .035);
 
     min-height: 100vh;
-    background: var(--gestion-fondo);
+    background:
+        radial-gradient(circle at 8% 8%, rgba(230, 126, 34, .055), transparent 25%),
+        var(--gestion-fondo);
     color: var(--gestion-texto);
-    font-family: "Segoe UI", Arial, sans-serif;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
     font-size: 17px;
 
     transition:
@@ -62,51 +63,16 @@
 }
 
 /* =========================================================
-   2. BARRA SUPERIOR Y BUSCADOR
+2. BUSCADOR
 ========================================================= */
-
-#page-wrapper .panel-subbar {
-    position: relative;
-    z-index: 5;
-    padding: 20px 0 !important;
-
-    background: var(--gestion-superficie);
-    border-bottom: 1px solid var(--gestion-borde);
-
-    box-shadow: 0 5px 22px rgba(40, 30, 20, .035);
-
-    transition:
-        background .35s ease,
-        border-color .35s ease;
-}
-
-#page-wrapper .subbar-container {
-    max-width: 1540px !important;
-    padding: 0 36px !important;
-    gap: 22px !important;
-}
-
-#page-wrapper .subbar-titulo h1 {
-    margin: 0;
-    color: var(--gestion-texto);
-    font-size: 28px !important;
-    font-weight: 900 !important;
-    letter-spacing: -.9px;
-}
-
-#page-wrapper .subbar-acciones {
-    display: flex;
-    align-items: center;
-    gap: 13px !important;
-}
 
 #page-wrapper .buscador {
     display: flex;
     align-items: center;
     gap: 12px;
 
-    width: min(410px, 100%);
-    min-height: 53px;
+    width: 340px;
+    min-height: 50px;
     padding: 0 18px;
 
     border: 1px solid var(--gestion-borde);
@@ -124,12 +90,12 @@
 #page-wrapper .buscador:focus-within {
     border-color: var(--gestion-rojo);
     background: var(--gestion-superficie);
-    box-shadow: 0 0 0 4px rgba(201, 64, 53, .10);
+    box-shadow: 0 0 0 4px rgba(230, 126, 34, .12);
     transform: translateY(-2px);
 }
 
 #page-wrapper .buscar-icono {
-    color: var(--gestion-rojo);
+    color: var(--gestion-rojo-oscuro);
     font-size: 26px;
     line-height: 1;
 }
@@ -143,139 +109,17 @@
     background: transparent;
 
     color: var(--gestion-texto);
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 600;
 }
 
 #page-wrapper .buscador input::placeholder {
-    color: var(--gestion-secundario);
-    opacity: .75;
+    color: #9a8b7e;
+    opacity: .85;
 }
 
 /* =========================================================
-   3. BOTÓN DE MODO DÍA / NOCHE
-========================================================= */
-
-#page-wrapper .tema-boton {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 11px;
-
-    min-width: 160px;
-    min-height: 53px;
-    padding: 0 18px;
-
-    overflow: hidden;
-    isolation: isolate;
-
-    border: 1px solid rgba(201, 64, 53, .17);
-    border-radius: 16px;
-
-    background: linear-gradient(145deg, #fff, #f8f2ed);
-    color: #38312e;
-
-    font-size: 0 !important;
-    font-weight: 800;
-
-    box-shadow:
-        0 5px 15px rgba(55, 37, 25, .055),
-        inset 0 1px 0 rgba(255,255,255,.95);
-
-    cursor: pointer;
-
-    transition:
-        background .35s ease,
-        border-color .35s ease,
-        box-shadow .35s ease,
-        transform .35s cubic-bezier(.2,.8,.2,1);
-}
-
-#page-wrapper .tema-boton::before {
-    content: "☾";
-
-    display: grid;
-    place-items: center;
-
-    width: 32px;
-    height: 32px;
-    flex: 0 0 32px;
-
-    border-radius: 11px;
-
-    background: linear-gradient(145deg, #343b52, #202638);
-    color: #fff4cf;
-
-    font-family: Georgia, serif;
-    font-size: 23px;
-    line-height: 1;
-
-    box-shadow: 0 4px 11px rgba(34, 39, 57, .2);
-
-    transition:
-        transform .45s ease,
-        background .35s ease;
-}
-
-#page-wrapper .tema-boton::after {
-    content: "Modo noche";
-    color: inherit;
-    font-size: 14px;
-    font-weight: 850;
-    letter-spacing: -.2px;
-}
-
-#page-wrapper .tema-boton:hover {
-    transform: translateY(-3px);
-    border-color: rgba(201, 64, 53, .38);
-    background: linear-gradient(145deg, #fff, #fff2ec);
-    color: var(--gestion-rojo);
-
-    box-shadow:
-        0 12px 25px rgba(201, 64, 53, .12),
-        inset 0 1px 0 #fff;
-}
-
-#page-wrapper .tema-boton:hover::before {
-    transform: rotate(-20deg) scale(1.1);
-}
-
-#page-wrapper .tema-boton:active {
-    transform: scale(.96);
-}
-
-#page-wrapper.tema-noche .tema-boton {
-    border-color: rgba(255,255,255,.12);
-    background: linear-gradient(145deg, #363d43, #252a2e);
-    color: #f3eee7;
-
-    box-shadow:
-        0 7px 20px rgba(0,0,0,.2),
-        inset 0 1px 0 rgba(255,255,255,.05);
-}
-
-#page-wrapper.tema-noche .tema-boton::before {
-    content: "☀";
-    background: linear-gradient(145deg, #f3c56d, #d88a35);
-    color: #fff;
-    font-family: Arial, sans-serif;
-    font-size: 20px;
-    box-shadow: 0 4px 13px rgba(224,157,66,.25);
-}
-
-#page-wrapper.tema-noche .tema-boton::after {
-    content: "Modo día";
-}
-
-#page-wrapper.tema-noche .tema-boton:hover {
-    border-color: rgba(238,180,91,.42);
-    background: linear-gradient(145deg, #343b40, #252b30);
-    color: #f4c878;
-}
-
-/* =========================================================
-   4. HERO PRINCIPAL
+3. HERO PRINCIPAL
 ========================================================= */
 
 #page-wrapper .hero-panel {
@@ -291,32 +135,32 @@
     overflow: hidden;
     isolation: isolate;
 
-    border: 1px solid rgba(255,255,255,.13);
+    border: 1px solid rgba(255, 255, 255, .13);
     border-radius: 30px;
 
     background:
         radial-gradient(
             circle at 90% 15%,
-            rgba(255,255,255,.23),
+            rgba(255, 255, 255, .20),
             transparent 24%
         ),
         radial-gradient(
             circle at 15% 100%,
-            rgba(93,15,21,.27),
+            rgba(40, 22, 11, .32),
             transparent 42%
         ),
         linear-gradient(
-            125deg,
-            #922b28 0%,
-            #bd3931 47%,
-            #e27653 100%
+            120deg,
+            #38271c 0%,
+            #58351f 48%,
+            #a6531b 100%
         );
 
     color: #fff;
 
     box-shadow:
-        0 25px 55px rgba(157,48,40,.19),
-        inset 0 1px 0 rgba(255,255,255,.17);
+        0 25px 55px rgba(89, 53, 28, .20),
+        inset 0 1px 0 rgba(255, 255, 255, .17);
 
     animation: gestionEntrada .75s ease both;
 }
@@ -331,12 +175,12 @@
     top: -230px;
     right: 8%;
 
-    border: 1px solid rgba(255,255,255,.18);
+    border: 1px solid rgba(255, 255, 255, .15);
     border-radius: 50%;
 
     box-shadow:
-        0 0 0 35px rgba(255,255,255,.035),
-        0 0 0 75px rgba(255,255,255,.025);
+        0 0 0 35px rgba(255, 255, 255, .035),
+        0 0 0 75px rgba(255, 255, 255, .025);
 
     pointer-events: none;
 }
@@ -350,7 +194,7 @@
     background: linear-gradient(
         110deg,
         transparent 25%,
-        rgba(255,255,255,.09) 48%,
+        rgba(255, 255, 255, .09) 48%,
         transparent 70%
     );
 
@@ -368,14 +212,14 @@
     align-items: center;
     padding: 9px 16px;
 
-    border: 1px solid rgba(255,255,255,.25);
+    border: 1px solid rgba(255, 211, 166, .3);
     border-radius: 30px;
 
-    background: rgba(255,255,255,.12);
-    color: #fff;
+    background: rgba(255, 255, 255, .10);
+    color: #ffd3a6;
 
     font-size: 13px;
-    font-weight: 900;
+    font-weight: 850;
     letter-spacing: 2px;
 
     backdrop-filter: blur(12px);
@@ -386,16 +230,20 @@
     color: #fff;
 
     font-size: clamp(36px, 4vw, 50px);
-    font-weight: 950;
+    font-weight: 850;
     line-height: 1.12;
     letter-spacing: -1.8px;
+}
+
+#page-wrapper .hero-panel h2 span {
+    color: #ffb66f;
 }
 
 #page-wrapper .hero-panel p {
     max-width: 570px;
     margin: 0;
 
-    color: rgba(255,255,255,.91);
+    color: rgba(255, 255, 255, .82);
     font-size: 18px;
     line-height: 1.8;
     font-weight: 500;
@@ -406,25 +254,27 @@
     margin-top: 24px;
     padding: 0 26px !important;
 
-    border: 1px solid rgba(255,255,255,.7);
+    border: 1px solid #f39a48;
     border-radius: 15px !important;
 
-    background: #fff !important;
-    color: #b9362d !important;
+    background: #f39a48 !important;
+    color: #342216 !important;
 
     font-size: 16px !important;
-    font-weight: 900 !important;
+    font-weight: 850 !important;
 
-    box-shadow: 0 8px 22px rgba(60,20,15,.18);
+    box-shadow: 0 8px 22px rgba(40, 22, 11, .22);
 
     transition:
         transform .3s ease,
-        box-shadow .3s ease;
+        box-shadow .3s ease,
+        background .3s ease;
 }
 
 #page-wrapper .hero-panel .boton-principal:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 30px rgba(60,20,15,.26);
+    background: #ffb36b !important;
+    box-shadow: 0 14px 30px rgba(40, 22, 11, .30);
 }
 
 #page-wrapper .hero-decoracion {
@@ -438,7 +288,7 @@
 
 #page-wrapper .hero-circulo {
     position: absolute;
-    border: 1px solid rgba(255,255,255,.23);
+    border: 1px solid rgba(255, 255, 255, .20);
     border-radius: 50%;
     pointer-events: none;
 }
@@ -465,25 +315,26 @@
     min-width: 175px;
     padding: 24px 28px;
 
-    border: 1px solid rgba(255,255,255,.34);
+    border: 1px solid rgba(255, 255, 255, .28);
     border-radius: 23px;
 
     background: linear-gradient(
         145deg,
-        rgba(255,255,255,.22),
-        rgba(255,255,255,.09)
+        rgba(255, 255, 255, .18),
+        rgba(255, 255, 255, .08)
     );
 
     box-shadow:
-        0 20px 45px rgba(65,20,16,.17),
-        inset 0 1px 0 rgba(255,255,255,.25);
+        0 20px 45px rgba(45, 25, 12, .20),
+        inset 0 1px 0 rgba(255, 255, 255, .25);
 
     backdrop-filter: blur(14px);
     animation: flotar 4s ease-in-out infinite;
 }
 
 #page-wrapper .hero-mini-card span {
-    font-size: 14px;
+    color: rgba(255, 255, 255, .75);
+    font-size: 13px;
     font-weight: 750;
 }
 
@@ -491,18 +342,18 @@
     margin: 8px 0;
     color: #fff;
     font-size: 48px;
-    font-weight: 950;
+    font-weight: 850;
     line-height: 1;
 }
 
 #page-wrapper .hero-mini-card small {
-    color: rgba(255,255,255,.85);
+    color: #ffd6ae;
     font-size: 13px;
     font-weight: 650;
 }
 
 /* =========================================================
-   5. ESTADÍSTICAS
+4. ESTADÍSTICAS
 ========================================================= */
 
 #page-wrapper .estadisticas-grid {
@@ -526,7 +377,7 @@
     box-shadow: var(--gestion-sombra);
 
     transition:
-        transform .35s cubic-bezier(.2,.8,.2,1),
+        transform .35s cubic-bezier(.2, .8, .2, 1),
         box-shadow .35s ease,
         border-color .35s ease;
 
@@ -559,7 +410,7 @@
         90deg,
         transparent,
         var(--gestion-rojo),
-        #efad76,
+        #f39a48,
         transparent
     );
 
@@ -575,7 +426,7 @@
 
 #page-wrapper .stat-card:hover {
     transform: translateY(-8px);
-    border-color: rgba(201,64,53,.27);
+    border-color: rgba(230, 126, 34, .35);
     box-shadow: var(--gestion-sombra-hover);
 }
 
@@ -598,8 +449,8 @@
     height: 39px;
 
     border-radius: 13px;
-    background: rgba(201,64,53,.09);
-    color: var(--gestion-rojo);
+    background: #fff0df;
+    color: var(--gestion-rojo-oscuro);
 
     font-size: 13px;
 }
@@ -610,7 +461,7 @@
 
     color: var(--gestion-texto);
     font-size: clamp(34px, 3vw, 44px);
-    font-weight: 950;
+    font-weight: 850;
     letter-spacing: -1.5px;
     line-height: 1.15;
 
@@ -640,25 +491,25 @@
     height: 100%;
     border-radius: inherit;
 
-    background: linear-gradient(90deg, #bd382e, #ed8263);
+    background: linear-gradient(90deg, #c96816, #f39a48);
 
-    transition: width .9s cubic-bezier(.2,.8,.2,1);
+    transition: width .9s cubic-bezier(.2, .8, .2, 1);
 }
 
 #page-wrapper .stat-linea.pendiente span {
-    background: linear-gradient(90deg, #d64c42, #ef8a78);
+    background: linear-gradient(90deg, #d98218, #f4bf6d);
 }
 
 #page-wrapper .stat-linea.preparacion span {
-    background: linear-gradient(90deg, #d88a35, #f4bf6d);
+    background: linear-gradient(90deg, #3478c8, #6ea6e8);
 }
 
 #page-wrapper .stat-linea.ingresos span {
-    background: linear-gradient(90deg, #27865f, #66c99b);
+    background: linear-gradient(90deg, #168653, #57d69b);
 }
 
 /* =========================================================
-   6. GRÁFICAS
+5. GRÁFICAS
 ========================================================= */
 
 #page-wrapper .graficas-grid {
@@ -701,7 +552,7 @@
 #page-wrapper .seccion-cabecera > div > span {
     color: var(--gestion-rojo);
     font-size: 12px;
-    font-weight: 900;
+    font-weight: 850;
     letter-spacing: 1.8px;
 }
 
@@ -709,7 +560,7 @@
     margin: 7px 0 0;
     color: var(--gestion-texto);
     font-size: 23px;
-    font-weight: 900;
+    font-weight: 850;
     letter-spacing: -.5px;
 }
 
@@ -717,8 +568,8 @@
     padding: 8px 13px;
     border-radius: 10px;
 
-    background: rgba(201,64,53,.09);
-    color: var(--gestion-rojo);
+    background: #fff0df;
+    color: var(--gestion-rojo-oscuro);
 
     font-size: 13px;
     font-weight: 800;
@@ -749,7 +600,7 @@
 #page-wrapper .barra-valor {
     color: var(--gestion-texto);
     font-size: 16px;
-    font-weight: 900;
+    font-weight: 850;
 }
 
 #page-wrapper .barra-fondo {
@@ -760,7 +611,7 @@
     height: 125px;
 
     overflow: hidden;
-    border: 1px solid rgba(120,110,100,.07);
+    border: 1px solid rgba(120, 110, 100, .07);
     border-radius: 11px 11px 5px 5px;
 
     background: var(--gestion-superficie-2);
@@ -774,7 +625,7 @@
 
     border-radius: 10px 10px 3px 3px;
 
-    animation: crecerBarra .9s cubic-bezier(.2,.8,.2,1) both;
+    animation: crecerBarra .9s cubic-bezier(.2, .8, .2, 1) both;
 }
 
 #page-wrapper .barra::after {
@@ -785,7 +636,7 @@
     background: linear-gradient(
         110deg,
         transparent,
-        rgba(255,255,255,.35),
+        rgba(255, 255, 255, .35),
         transparent
     );
 
@@ -794,19 +645,19 @@
 }
 
 #page-wrapper .barra-roja {
-    background: linear-gradient(180deg, #ed8276, #bd382e);
+    background: linear-gradient(180deg, #f39a48, #c96816);
 }
 
 #page-wrapper .barra-naranja {
-    background: linear-gradient(180deg, #f3c16e, #d98934);
+    background: linear-gradient(180deg, #f4bf6d, #d98218);
 }
 
 #page-wrapper .barra-verde {
-    background: linear-gradient(180deg, #70cba1, #27865f);
+    background: linear-gradient(180deg, #57d69b, #168653);
 }
 
 #page-wrapper .barra-gris {
-    background: linear-gradient(180deg, #b8b8b8, #777);
+    background: linear-gradient(180deg, #b8aea4, #8c8075);
 }
 
 #page-wrapper .barra-columna > span {
@@ -839,13 +690,13 @@
 
 #page-wrapper .producto-barra-info b {
     margin-right: 7px;
-    color: var(--gestion-rojo);
+    color: var(--gestion-rojo-oscuro);
     font-size: 13px;
 }
 
 #page-wrapper .producto-barra-info strong {
     font-size: 16px;
-    font-weight: 900;
+    font-weight: 850;
 }
 
 #page-wrapper .linea-producto {
@@ -853,7 +704,7 @@
     overflow: hidden;
     border-radius: 20px;
     background: var(--gestion-borde);
-    box-shadow: inset 0 1px 2px rgba(0,0,0,.05);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .05);
 }
 
 #page-wrapper .linea-producto span {
@@ -863,7 +714,7 @@
     overflow: hidden;
 
     border-radius: inherit;
-    background: linear-gradient(90deg, #c94035, #ed9b6a);
+    background: linear-gradient(90deg, #c96816, #f39a48);
 
     animation: expandirLinea 1s ease both;
 }
@@ -876,7 +727,7 @@
     background: linear-gradient(
         100deg,
         transparent,
-        rgba(255,255,255,.28),
+        rgba(255, 255, 255, .28),
         transparent
     );
 
@@ -892,7 +743,7 @@
 }
 
 /* =========================================================
-   7. SECCIÓN DE PEDIDOS
+6. SECCIÓN DE PEDIDOS
 ========================================================= */
 
 #page-wrapper .pedidos-section {
@@ -920,7 +771,7 @@
 #page-wrapper .pedidos-cabecera > div > span {
     color: var(--gestion-rojo);
     font-size: 13px;
-    font-weight: 900;
+    font-weight: 850;
     letter-spacing: 2px;
 }
 
@@ -928,7 +779,7 @@
     margin: 8px 0 9px;
     color: var(--gestion-texto);
     font-size: 31px;
-    font-weight: 950;
+    font-weight: 850;
     letter-spacing: -.9px;
 }
 
@@ -939,11 +790,21 @@
     line-height: 1.6;
 }
 
+#page-wrapper .pedidos-controles-top {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
 #page-wrapper .actualizar-boton {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 9px;
+    flex-shrink: 0;
 
     min-height: 50px;
     padding: 0 22px;
@@ -951,15 +812,16 @@
     border: 0;
     border-radius: 14px;
 
-    background: linear-gradient(135deg, #c94035, #ae3029);
+    background: linear-gradient(135deg, #e67e22, #c96816);
     color: #fff;
 
     font-size: 15px;
-    font-weight: 850;
+    font-weight: 800;
+    white-space: nowrap;
 
     cursor: pointer;
 
-    box-shadow: 0 8px 18px rgba(201,64,53,.18);
+    box-shadow: 0 8px 18px rgba(201, 104, 22, .20);
 
     transition:
         transform .3s ease,
@@ -974,9 +836,9 @@
 }
 
 #page-wrapper .actualizar-boton:hover {
-    background: linear-gradient(135deg, #df5a4d, #b8322a);
+    background: linear-gradient(135deg, #f39a48, #c96816);
     transform: translateY(-3px);
-    box-shadow: 0 13px 25px rgba(201,64,53,.26);
+    box-shadow: 0 13px 25px rgba(201, 104, 22, .28);
 }
 
 #page-wrapper .actualizar-boton:active {
@@ -984,7 +846,7 @@
 }
 
 /* =========================================================
-   8. FILTROS DE PEDIDOS
+7. FILTROS DE PEDIDOS
 ========================================================= */
 
 #page-wrapper .filtros {
@@ -1038,37 +900,37 @@
     padding: 0 6px;
 
     border-radius: 8px;
-    background: rgba(120,110,100,.10);
+    background: rgba(116, 102, 91, .10);
     color: inherit;
 
     font-size: 12px;
-    font-weight: 900;
+    font-weight: 850;
 }
 
 #page-wrapper .filtro:hover {
     transform: translateY(-3px);
     border-color: var(--gestion-rojo);
-    color: var(--gestion-rojo);
-    box-shadow: 0 5px 13px rgba(201,64,53,.07);
+    color: var(--gestion-rojo-oscuro);
+    box-shadow: 0 5px 13px rgba(230, 126, 34, .10);
 }
 
 #page-wrapper .filtro.activo {
     border-color: transparent;
-    background: linear-gradient(135deg, #b9322b, #df6650);
+    background: linear-gradient(135deg, #c96816, #e67e22);
     color: #fff;
 
     box-shadow:
-        0 7px 17px rgba(201,64,53,.20),
-        inset 0 1px 0 rgba(255,255,255,.18);
+        0 7px 17px rgba(201, 104, 22, .22),
+        inset 0 1px 0 rgba(255, 255, 255, .18);
 }
 
 #page-wrapper .filtro.activo span {
-    background: rgba(255,255,255,.2);
+    background: rgba(255, 255, 255, .22);
     color: #fff;
 }
 
 /* =========================================================
-   9. TABLA DE PEDIDOS
+8. TABLA DE PEDIDOS
 ========================================================= */
 
 #page-wrapper .tabla-contenedor {
@@ -1080,7 +942,7 @@
 
     background: var(--gestion-superficie);
 
-    box-shadow: 0 7px 22px rgba(48,36,26,.035);
+    box-shadow: 0 7px 22px rgba(70, 48, 28, .035);
 }
 
 #page-wrapper .tabla-head,
@@ -1105,7 +967,7 @@
 
     color: var(--gestion-secundario);
     font-size: 13px;
-    font-weight: 900;
+    font-weight: 850;
     letter-spacing: .9px;
     text-transform: uppercase;
 }
@@ -1165,9 +1027,9 @@
 
 #page-wrapper .pedido-numero strong {
     display: block;
-    color: var(--gestion-rojo);
+    color: var(--gestion-rojo-oscuro);
     font-size: 19px;
-    font-weight: 950;
+    font-weight: 850;
 }
 
 #page-wrapper .pedido-numero small {
@@ -1194,13 +1056,13 @@
     height: 46px;
 
     border-radius: 15px;
-    background: linear-gradient(135deg, #c94035, #ed8969);
+    background: linear-gradient(135deg, #c96816, #f39a48);
     color: #fff;
 
     font-size: 19px;
-    font-weight: 900;
+    font-weight: 850;
 
-    box-shadow: 0 6px 13px rgba(201,64,53,.18);
+    box-shadow: 0 6px 13px rgba(201, 104, 22, .20);
 
     transition:
         transform .3s ease,
@@ -1209,7 +1071,7 @@
 
 #page-wrapper .pedido-fila:hover .cliente-avatar {
     transform: scale(1.07) rotate(-3deg);
-    box-shadow: 0 9px 18px rgba(201,64,53,.23);
+    box-shadow: 0 9px 18px rgba(201, 104, 22, .25);
 }
 
 #page-wrapper .cliente-info > div:last-child {
@@ -1222,7 +1084,7 @@
 
     color: var(--gestion-texto);
     font-size: 15px;
-    font-weight: 850;
+    font-weight: 800;
 }
 
 #page-wrapper .cliente-info small {
@@ -1254,8 +1116,8 @@
 
 #page-wrapper .producto-linea span {
     flex: 0 0 auto;
-    color: var(--gestion-rojo);
-    font-weight: 900;
+    color: var(--gestion-rojo-oscuro);
+    font-weight: 850;
 }
 
 #page-wrapper .producto-linea strong {
@@ -1267,7 +1129,7 @@
 #page-wrapper .total-info {
     color: var(--gestion-verde);
     font-size: 16px;
-    font-weight: 950;
+    font-weight: 850;
     overflow-wrap: anywhere;
 }
 
@@ -1288,11 +1150,11 @@
     padding: 8px 11px;
 
     border: 1px solid currentColor;
-    border-color: color-mix(in srgb, currentColor 15%, transparent);
+    border-color: color-mix(in srgb, currentColor 18%, transparent);
     border-radius: 10px;
 
     font-size: 12px;
-    font-weight: 850;
+    font-weight: 800;
     letter-spacing: .1px;
 }
 
@@ -1308,23 +1170,23 @@
 }
 
 #page-wrapper .estado-pendiente {
-    background: rgba(221,157,50,.13);
-    color: #b47a1d;
+    background: #fff7e4;
+    color: #9c6a13;
 }
 
 #page-wrapper .estado-en_preparacion {
-    background: rgba(71,127,189,.13);
-    color: #477fbd;
+    background: #edf5ff;
+    color: #316fb6;
 }
 
 #page-wrapper .estado-entregado {
-    background: rgba(41,150,109,.13);
-    color: #29966d;
+    background: #edfaf2;
+    color: #218052;
 }
 
 #page-wrapper .estado-cancelado {
-    background: rgba(130,130,130,.13);
-    color: #888;
+    background: #fff1f0;
+    color: #bd4848;
 }
 
 #page-wrapper .estado-columna select {
@@ -1351,7 +1213,7 @@
 
 #page-wrapper .estado-columna select:focus {
     border-color: var(--gestion-rojo);
-    box-shadow: 0 0 0 3px rgba(201,64,53,.10);
+    box-shadow: 0 0 0 3px rgba(230, 126, 34, .13);
 }
 
 #page-wrapper .estado-columna select:disabled {
@@ -1367,7 +1229,7 @@
 }
 
 /* =========================================================
-   10. ESTADOS VACÍOS, ERRORES Y CARGA
+9. ESTADOS VACÍOS, ERRORES Y CARGA
 ========================================================= */
 
 #page-wrapper .sin-pedidos {
@@ -1390,21 +1252,21 @@
     height: 78px;
     margin-bottom: 18px;
 
-    border: 1px solid rgba(201,64,53,.12);
+    border: 1px solid rgba(230, 126, 34, .18);
     border-radius: 25px;
 
-    background: rgba(201,64,53,.09);
-    color: var(--gestion-rojo);
+    background: #fff0df;
+    color: var(--gestion-rojo-oscuro);
 
     font-size: 26px;
-    font-weight: 950;
+    font-weight: 850;
 }
 
 #page-wrapper .sin-pedidos h3 {
     margin: 0 0 9px;
     color: var(--gestion-texto);
     font-size: 23px;
-    font-weight: 900;
+    font-weight: 850;
 }
 
 #page-wrapper .sin-pedidos p {
@@ -1417,16 +1279,17 @@
     margin: 20px 0;
     padding: 22px;
 
-    border: 1px solid rgba(201,64,53,.2);
+    border: 1px solid #f2d0ce;
     border-radius: 17px;
 
-    background: rgba(201,64,53,.07);
+    background: #fff1f0;
     color: var(--gestion-texto);
 
     animation: gestionEntrada .35s ease both;
 }
 
 #page-wrapper .mensaje-error strong {
+    color: #bd4848;
     font-size: 17px;
 }
 
@@ -1441,7 +1304,7 @@
     border: 0;
     border-radius: 11px;
 
-    background: var(--gestion-rojo);
+    background: #d64d4d;
     color: #fff;
 
     font-weight: 800;
@@ -1451,7 +1314,7 @@
 }
 
 #page-wrapper .mensaje-error button:hover {
-    background: var(--gestion-rojo-oscuro);
+    background: #bd4848;
     transform: translateY(-2px);
 }
 
@@ -1485,7 +1348,7 @@
 }
 
 /* =========================================================
-   11. NOTIFICACIONES
+10. NOTIFICACIONES
 ========================================================= */
 
 #page-wrapper .toast {
@@ -1497,23 +1360,22 @@
     max-width: min(420px, calc(100vw - 35px));
     padding: 17px 23px;
 
-    border: 1px solid rgba(255,255,255,.15);
+    border: 1px solid rgba(255, 255, 255, .15);
     border-radius: 16px;
 
-    background: #282421;
+    background: #38271c;
     color: #fff;
 
     font-size: 15px;
     font-weight: 750;
 
-    box-shadow: 0 15px 35px rgba(0,0,0,.2);
+    box-shadow: 0 15px 35px rgba(48, 37, 29, .24);
 
     animation: toastEntrada .35s ease both;
 }
 
 /* =========================================================
-   12. BOTÓN VOLVER ARRIBA
-   Flecha centrada mediante una única figura CSS.
+11. BOTÓN VOLVER ARRIBA
 ========================================================= */
 
 #page-wrapper .boton-arriba {
@@ -1529,30 +1391,28 @@
     height: 58px;
     padding: 0;
 
-    border: 1px solid rgba(255,255,255,.45);
+    border: 1px solid rgba(255, 255, 255, .45);
     border-radius: 20px;
 
-    background: linear-gradient(145deg, #df6655, #ad3029);
+    background: linear-gradient(145deg, #ed963f, #c96816);
     color: transparent;
 
     font-size: 0;
     line-height: 0;
 
     box-shadow:
-        0 10px 25px rgba(174,48,41,.27),
-        0 3px 8px rgba(0,0,0,.08),
-        inset 0 1px 0 rgba(255,255,255,.35);
+        0 10px 25px rgba(165, 87, 25, .28),
+        0 3px 8px rgba(0, 0, 0, .08),
+        inset 0 1px 0 rgba(255, 255, 255, .35);
 
     cursor: pointer;
 
     transition:
-        transform .35s cubic-bezier(.2,.8,.2,1),
+        transform .35s cubic-bezier(.2, .8, .2, 1),
         box-shadow .35s ease,
         border-radius .35s ease,
         background .35s ease;
 }
-
-/* Flecha completa: punta y cuerpo en una sola figura */
 
 #page-wrapper .boton-arriba::before {
     content: "";
@@ -1573,20 +1433,20 @@
         0% 39%
     );
 
-    filter: drop-shadow(0 2px 2px rgba(0,0,0,.15));
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .15));
 
-    transition: transform .35s cubic-bezier(.2,.8,.2,1);
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1);
 }
 
 #page-wrapper .boton-arriba:hover {
     transform: translateY(-6px) scale(1.04);
     border-radius: 50%;
 
-    background: linear-gradient(145deg, #ed7965, #bd3931);
+    background: linear-gradient(145deg, #f39a48, #c96816);
 
     box-shadow:
-        0 15px 32px rgba(174,48,41,.34),
-        0 0 0 6px rgba(201,64,53,.09);
+        0 15px 32px rgba(165, 87, 25, .36),
+        0 0 0 6px rgba(230, 126, 34, .12);
 }
 
 #page-wrapper .boton-arriba:hover::before {
@@ -1598,152 +1458,12 @@
 }
 
 #page-wrapper .boton-arriba:focus-visible {
-    outline: 3px solid rgba(201,64,53,.4);
+    outline: 3px solid rgba(230, 126, 34, .45);
     outline-offset: 5px;
 }
 
-#page-wrapper.tema-noche .boton-arriba {
-    border-color: rgba(255,255,255,.16);
-
-    background: linear-gradient(145deg, #e16b57, #a92f28);
-
-    box-shadow:
-        0 10px 26px rgba(0,0,0,.35),
-        inset 0 1px 0 rgba(255,255,255,.2);
-}
-
-#page-wrapper.tema-noche .boton-arriba:hover {
-    box-shadow:
-        0 15px 32px rgba(0,0,0,.4),
-        0 0 0 6px rgba(225,107,87,.12);
-}
-
 /* =========================================================
-   13. MODO NOCHE
-========================================================= */
-
-#page-wrapper.tema-noche {
-    --gestion-fondo: #151719;
-    --gestion-superficie: #202427;
-    --gestion-superficie-2: #292e32;
-    --gestion-texto: #f2f1ef;
-    --gestion-secundario: #b1b4b6;
-    --gestion-borde: #353b3f;
-
-    --gestion-sombra:
-        0 12px 35px rgba(0,0,0,.18);
-
-    --gestion-sombra-hover:
-        0 22px 48px rgba(0,0,0,.3);
-
-    background:
-        radial-gradient(
-            ellipse at 10% 0%,
-            rgba(91,57,51,.12),
-            transparent 36%
-        ),
-        #151719;
-}
-
-#page-wrapper.tema-noche .panel-subbar {
-    background: var(--gestion-superficie);
-    border-color: var(--gestion-borde);
-}
-
-#page-wrapper.tema-noche .buscador,
-#page-wrapper.tema-noche .filtro,
-#page-wrapper.tema-noche .estado-columna select {
-    background-color: var(--gestion-superficie-2);
-    color: var(--gestion-texto);
-    border-color: var(--gestion-borde);
-}
-
-#page-wrapper.tema-noche .buscador input {
-    color: var(--gestion-texto);
-}
-
-#page-wrapper.tema-noche .buscador:focus-within {
-    background: #30363a;
-    box-shadow: 0 0 0 4px rgba(201,64,53,.14);
-}
-
-#page-wrapper.tema-noche .stat-card,
-#page-wrapper.tema-noche .grafica-card,
-#page-wrapper.tema-noche .pedidos-section,
-#page-wrapper.tema-noche .tabla-contenedor {
-    border-color: rgba(255,255,255,.075);
-
-    box-shadow:
-        0 12px 32px rgba(0,0,0,.18),
-        inset 0 1px 0 rgba(255,255,255,.025);
-}
-
-#page-wrapper.tema-noche .stat-card:hover,
-#page-wrapper.tema-noche .grafica-card:hover {
-    border-color: rgba(231,113,91,.24);
-
-    box-shadow:
-        0 18px 40px rgba(0,0,0,.27),
-        0 0 20px rgba(201,64,53,.045);
-}
-
-#page-wrapper.tema-noche .tabla-head {
-    background: linear-gradient(120deg, #292e32, #252a2e);
-}
-
-#page-wrapper.tema-noche .pedido-fila {
-    border-color: rgba(255,255,255,.055);
-}
-
-#page-wrapper.tema-noche .pedido-fila:hover {
-    background: #292e32;
-}
-
-#page-wrapper.tema-noche .estado-pendiente {
-    background: rgba(221,157,50,.17);
-    color: #efbd69;
-}
-
-#page-wrapper.tema-noche .estado-en_preparacion {
-    background: rgba(71,127,189,.2);
-    color: #83b6ed;
-}
-
-#page-wrapper.tema-noche .estado-entregado {
-    background: rgba(41,150,109,.19);
-    color: #76d5a8;
-}
-
-#page-wrapper.tema-noche .estado-cancelado {
-    background: rgba(160,160,160,.15);
-    color: #c2c2c2;
-}
-
-#page-wrapper.tema-noche .stat-linea,
-#page-wrapper.tema-noche .linea-producto {
-    background: #393f43;
-}
-
-#page-wrapper.tema-noche .barra-fondo {
-    background: #303639;
-}
-
-#page-wrapper.tema-noche .filtro:not(.activo):hover {
-    background: #343a3e;
-}
-
-#page-wrapper.tema-noche .filtro.activo {
-    background: linear-gradient(135deg, #b9322b, #df6650);
-    color: #fff;
-    border-color: transparent;
-}
-
-#page-wrapper.tema-noche .productos-info {
-    color: var(--gestion-texto);
-}
-
-/* =========================================================
-   14. ANIMACIONES
+12. ANIMACIONES
 ========================================================= */
 
 @keyframes gestionEntrada {
@@ -1847,7 +1567,7 @@
 }
 
 /* =========================================================
-   15. TABLET
+13. TABLET
 ========================================================= */
 
 @media (max-width: 1100px) {
@@ -1884,16 +1604,12 @@
 }
 
 /* =========================================================
-   16. TABLET PEQUEÑA
+14. TABLET PEQUEÑA
 ========================================================= */
 
 @media (max-width: 850px) {
     #page-wrapper .main-content-gestion {
         padding: 26px 22px 60px !important;
-    }
-
-    #page-wrapper .subbar-container {
-        padding: 0 22px !important;
     }
 
     #page-wrapper .hero-panel {
@@ -1922,10 +1638,25 @@
     #page-wrapper .pedidos-section {
         padding: 25px;
     }
+
+    #page-wrapper .pedidos-cabecera {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #page-wrapper .pedidos-controles-top {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    #page-wrapper .buscador {
+        flex: 1;
+        width: auto;
+    }
 }
 
 /* =========================================================
-   17. MÓVILES
+15. MÓVILES
 ========================================================= */
 
 @media (max-width: 620px) {
@@ -1937,40 +1668,9 @@
         padding: 21px 14px 48px !important;
     }
 
-    #page-wrapper .subbar-container {
-        align-items: stretch !important;
-        padding: 0 15px !important;
-    }
-
-    #page-wrapper .subbar-titulo h1 {
-        font-size: 23px !important;
-    }
-
-    #page-wrapper .subbar-acciones {
-        width: 100%;
-        flex-wrap: wrap;
-    }
-
+    #page-wrapper .pedidos-controles-top,
     #page-wrapper .buscador {
-        flex: 1 1 100%;
         width: 100%;
-    }
-
-    #page-wrapper .tema-boton {
-        flex: 1;
-        min-width: 0;
-        min-height: 49px;
-        padding: 0 13px;
-    }
-
-    #page-wrapper .tema-boton::before {
-        width: 29px;
-        height: 29px;
-        flex-basis: 29px;
-    }
-
-    #page-wrapper .tema-boton::after {
-        font-size: 13px;
     }
 
     #page-wrapper .hero-panel {
@@ -1981,7 +1681,7 @@
         padding: 32px 25px;
 
         border-radius: 23px;
-        box-shadow: 0 15px 35px rgba(157,48,40,.17);
+        box-shadow: 0 15px 35px rgba(89, 53, 28, .18);
     }
 
     #page-wrapper .hero-panel h2 {
@@ -2147,7 +1847,7 @@
 }
 
 /* =========================================================
-   18. MÓVILES PEQUEÑOS
+16. MÓVILES PEQUEÑOS
 ========================================================= */
 
 @media (max-width: 390px) {
@@ -2166,25 +1866,16 @@
     #page-wrapper .filtro {
         flex-basis: 100%;
     }
-
-    #page-wrapper .tema-boton {
-        gap: 7px;
-        padding: 0 10px;
-    }
-
-    #page-wrapper .tema-boton::after {
-        font-size: 12px;
-    }
 }
 
 /* =========================================================
-   19. ACCESIBILIDAD Y MOVIMIENTO REDUCIDO
+17. ACCESIBILIDAD Y MOVIMIENTO REDUCIDO
 ========================================================= */
 
 #page-wrapper button:focus-visible,
 #page-wrapper select:focus-visible,
 #page-wrapper input:focus-visible {
-    outline: 3px solid rgba(201,64,53,.35);
+    outline: 3px solid rgba(230, 126, 34, .45);
     outline-offset: 3px;
 }
 

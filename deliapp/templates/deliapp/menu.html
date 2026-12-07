@@ -3,20 +3,29 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <!-- Configuración de codificación y adaptación a diferentes dispositivos -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Define el color de la barra del navegador -->
     <meta name="theme-color" content="#38251c">
 
+    <!-- Título que aparece en la pestaña del navegador -->
     <title>Nuestro Menú | Deli Arepas JD</title>
 
+    <!-- Conexión anticipada para mejorar la carga de las fuentes externas -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Importa las fuentes utilizadas en el diseño del menú -->
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@700;800;900&display=swap" rel="stylesheet">
 
+    <!-- Carga los estilos generales y los estilos específicos del menú -->
     <link rel="stylesheet" href="{% static 'deliapp/css/styles.css' %}">
     <link rel="stylesheet" href="{% static 'deliapp/css/menu.css' %}">
 </head>
 
+<!-- Configuración de la página y direcciones utilizadas por JavaScript -->
 <body
     class="menu-page"
     data-fallback-img="{% static 'deliapp/img/arepa3.jpg' %}"
@@ -26,16 +35,20 @@
     data-url-consultar-pedido="{% url 'consultar_pedido' %}"
 >
 
+    <!-- Incluye la barra de navegación del sitio web -->
     {% include 'deliapp/components/navbar.html' %}
 
-    <!-- Notificación flotante -->
+    <!-- NOTIFICACIÓN FLOTANTE -->
+    <!-- Muestra mensajes de información al usuario durante las acciones del menú -->
     <div class="menu-toast-notificacion" id="menuToast" role="status" aria-live="polite" hidden>
         <span class="toast-icono" aria-hidden="true">✓</span>
         <span id="menuToastText"></span>
     </div>
 
+    <!-- CONTENEDOR PRINCIPAL DEL MENÚ -->
     <main class="menu-container">
 
+        <!-- Encabezado con el título y descripción del menú -->
         <header class="menu-header">
             <h1>Nuestro Menú</h1>
             <p class="menu-subtitulo">
@@ -43,11 +56,15 @@
             </p>
         </header>
 
-        <!-- Buscador -->
+        <!-- BUSCADOR -->
+        <!-- Permite buscar productos por su nombre -->
         <div class="menu-toolbar">
             <div class="search-input-wrapper">
+
+                <!-- Icono decorativo del buscador -->
                 <span class="search-icon" aria-hidden="true">⌕</span>
 
+                <!-- Campo donde se escribe el nombre del producto -->
                 <input
                     type="search"
                     id="searchInput"
@@ -56,6 +73,7 @@
                     aria-label="Buscar productos"
                 >
 
+                <!-- Botón para borrar el texto ingresado en la búsqueda -->
                 <button
                     type="button"
                     class="btn-clear-search"
@@ -68,9 +86,11 @@
             </div>
         </div>
 
-        <!-- Categorías dinámicas -->
+        <!-- CATEGORÍAS DINÁMICAS -->
+        <!-- Recorre las categorías enviadas desde la vista de Django -->
         <div class="menu-categorias" id="menuCategorias">
             {% for categoria in categorias %}
+                <!-- Crea un botón para cada categoría y marca la primera como activa -->
                 <button
                     type="button"
                     class="cat-chip {% if forloop.first %}activo{% endif %}"
@@ -82,10 +102,12 @@
             {% endfor %}
         </div>
 
-        <!-- Productos -->
+        <!-- PRODUCTOS -->
+        <!-- Comprueba si existen productos disponibles para mostrar -->
         {% if productos %}
             <div class="menu-grid" id="menuGrid">
 
+                <!-- Recorre la lista de productos enviada desde Django -->
                 {% for prod in productos %}
                     <article
                         class="menu-card"
@@ -99,19 +121,26 @@
                         data-imagen="{% if prod.imagen_archivo %}{{ prod.imagen_archivo.url }}{% elif prod.imagen and prod.imagen != '/arepa3.jpg' %}{{ prod.imagen }}{% else %}{% static 'deliapp/img/arepa3.jpg' %}{% endif %}"
                     >
 
+                        <!-- IMAGEN DEL PRODUCTO -->
                         <div class="menu-card-imagen">
+
+                            <!-- Comprueba si el producto tiene una imagen cargada como archivo -->
                             {% if prod.imagen_archivo %}
                                 <img
                                     src="{{ prod.imagen_archivo.url }}"
                                     alt="{{ prod.nombre }}"
                                     loading="lazy"
                                 >
+
+                            <!-- Si no hay archivo, comprueba si existe una dirección de imagen -->
                             {% elif prod.imagen and prod.imagen != '/arepa3.jpg' %}
                                 <img
                                     src="{{ prod.imagen }}"
                                     alt="{{ prod.nombre }}"
                                     loading="lazy"
                                 >
+
+                            <!-- Si no hay imagen disponible, utiliza la imagen predeterminada -->
                             {% else %}
                                 <img
                                     src="{% static 'deliapp/img/arepa3.jpg' %}"
@@ -120,42 +149,54 @@
                                 >
                             {% endif %}
 
+                            <!-- Muestra el porcentaje de descuento cuando es mayor que cero -->
                             {% if prod.descuento > 0 %}
                                 <span class="menu-badge-descuento">
                                     -{{ prod.descuento }}%
                                 </span>
                             {% endif %}
 
+                            <!-- Indica cuando el producto no tiene unidades disponibles -->
                             {% if prod.stock <= 0 %}
                                 <span class="menu-badge-agotado">Agotado</span>
                             {% endif %}
                         </div>
 
+                        <!-- INFORMACIÓN DEL PRODUCTO -->
                         <div class="menu-card-info">
+
+                            <!-- Nombre del producto -->
                             <h3>{{ prod.nombre }}</h3>
 
+                            <!-- Descripción del producto o texto predeterminado -->
                             <p class="menu-card-descripcion">
                                 {{ prod.descripcion|default:"Arepa artesanal recién preparada." }}
                             </p>
 
+                            <!-- Precio y botón para agregar el producto al carrito -->
                             <div class="menu-card-footer">
                                 <div class="menu-card-precio">
+
+                                    <!-- Muestra el precio original cuando existe un descuento -->
                                     {% if prod.descuento > 0 %}
                                         <span class="precio-original">
                                             ${{ prod.precio|floatformat:0 }}
                                         </span>
                                     {% endif %}
 
+                                    <!-- Muestra el precio del producto -->
                                     <span class="precio-final" data-precio-display>
                                         ${{ prod.precio|floatformat:0 }}
                                     </span>
                                 </div>
 
+                                <!-- Botón para agregar el producto; se desactiva si no hay existencias -->
                                 <button
                                     type="button"
                                     class="btn-agregar"
                                     {% if prod.stock <= 0 %}disabled{% endif %}
                                 >
+                                    <!-- Cambia el texto del botón según la disponibilidad -->
                                     {% if prod.stock <= 0 %}
                                         Agotado
                                     {% else %}
@@ -169,9 +210,12 @@
 
             </div>
 
+            <!-- MENSAJE SIN RESULTADOS -->
+            <!-- Se muestra cuando la búsqueda o los filtros no encuentran productos -->
             <div class="menu-vacio" id="menuSinResultados" hidden>
                 <p>No encontramos productos con esa búsqueda.</p>
 
+                <!-- Botón para restablecer los filtros y mostrar todo el menú -->
                 <button
                     type="button"
                     class="btn-limpiar-filtros"
@@ -181,6 +225,7 @@
                 </button>
             </div>
 
+        <!-- MENSAJE CUANDO NO EXISTEN PRODUCTOS REGISTRADOS -->
         {% else %}
             <div class="menu-vacio">
                 <p>Aún no hay productos disponibles en el menú.</p>
@@ -189,7 +234,8 @@
 
     </main>
 
-    <!-- Botón flotante -->
+    <!-- BOTÓN FLOTANTE DEL CARRITO -->
+    <!-- Permite abrir el carrito desde cualquier parte de la página -->
     <button
         type="button"
         class="btn-cart-float"
@@ -198,10 +244,13 @@
         aria-controls="cartOverlay"
     >
         <span class="cart-icon" aria-hidden="true">🛒</span>
+
+        <!-- Muestra la cantidad de productos agregados al carrito -->
         <span class="cart-badge" id="cartBadge">0</span>
     </button>
 
-    <!-- Fondo del carrito -->
+    <!-- FONDO Y PANEL DEL CARRITO -->
+    <!-- Contiene la información del pedido y el proceso de compra -->
     <div class="cart-overlay" id="cartOverlay" hidden>
         <section
             class="cart-drawer"
@@ -210,9 +259,12 @@
             aria-labelledby="cartDrawerTitle"
         >
 
+            <!-- ENCABEZADO DEL CARRITO -->
             <div class="cart-header">
+                <!-- Muestra el título y la cantidad de productos del pedido -->
                 <h2 id="cartDrawerTitle">Tu Pedido (0)</h2>
 
+                <!-- Botón para cerrar el carrito -->
                 <button
                     type="button"
                     class="cart-close"
@@ -223,24 +275,32 @@
                 </button>
             </div>
 
-            <!-- Pedido exitoso -->
+            <!-- VISTA DE PEDIDO EXITOSO -->
+            <!-- Presenta la confirmación cuando el pedido se registra correctamente -->
             <div class="cart-empty-body" id="cartSuccessView" hidden>
+
+                <!-- Icono de confirmación -->
                 <span class="cart-empty-icon" aria-hidden="true">✓</span>
 
+                <!-- Mensaje de agradecimiento al cliente -->
                 <h3 id="successClienteTitle">¡Gracias por tu compra!</h3>
 
+                <!-- Identificador del pedido registrado -->
                 <p>
                     Tu pedido
                     <strong id="successPedidoId">#0</strong>
                     se registró correctamente.
                 </p>
 
+                <!-- Espacio para mostrar el método de pago utilizado -->
                 <p id="successMetodoText" class="success-metodo"></p>
 
+                <!-- Espacio para mostrar el total de la compra -->
                 <p id="successTotalText" class="success-total">
                     Total: $0
                 </p>
 
+                <!-- Botón para regresar al menú y continuar comprando -->
                 <button
                     type="button"
                     class="btn-limpiar-filtros"
@@ -250,12 +310,16 @@
                 </button>
             </div>
 
-            <!-- Carrito vacío -->
+            <!-- VISTA DEL CARRITO VACÍO -->
+            <!-- Se muestra cuando el cliente todavía no ha agregado productos -->
             <div class="cart-empty-body" id="cartEmptyView">
+
+                <!-- Icono del carrito -->
                 <span class="cart-empty-icon" aria-hidden="true">🛒</span>
 
                 <p>Tu carrito está vacío</p>
 
+                <!-- Botón para regresar a explorar los productos -->
                 <button
                     type="button"
                     class="btn-limpiar-filtros"
@@ -265,29 +329,45 @@
                 </button>
             </div>
 
-            <!-- Carrito con productos -->
+            <!-- VISTA DEL CARRITO CON PRODUCTOS -->
+            <!-- Contiene los productos seleccionados y las opciones para finalizar la compra -->
             <div id="cartActiveView" hidden>
+
+                <!-- Contenedor donde JavaScript muestra los productos agregados -->
                 <div class="cart-items-list" id="cartItemsList"></div>
 
+                <!-- RESUMEN Y FINALIZACIÓN DEL PEDIDO -->
                 <div class="cart-checkout-section">
+
+                    <!-- Muestra el resumen de los valores de la compra -->
                     <div class="cart-summary-breakdown">
+
+                        <!-- Cantidad de unidades y subtotal de los productos -->
                         <div class="cart-summary-line">
                             <span>Productos (<span id="cartTotalUnidades">0</span>)</span>
                             <span id="cartSubtotalItems">$0</span>
                         </div>
+
+                        <!-- Información sobre el costo del domicilio -->
                         <div class="cart-summary-line">
                             <span>Domicilio</span>
                             <span class="envio-gratis-tag">Gratis</span>
                         </div>
+
+                        <!-- Total que debe pagar el cliente -->
                         <div class="cart-summary-row">
                             <span>Total a pagar:</span>
                             <strong id="cartSubtotal">$0</strong>
                         </div>
                     </div>
 
+                    <!-- FORMULARIO DE CONFIRMACIÓN DEL PEDIDO -->
                     <form id="checkoutForm" class="cart-form-fields">
+
+                        <!-- Token de seguridad de Django para el envío de datos -->
                         {% csrf_token %}
 
+                        <!-- Campo para ingresar el nombre completo del cliente -->
                         <input
                             type="text"
                             id="nombreCliente"
@@ -299,6 +379,7 @@
                             required
                         >
 
+                        <!-- Campo para ingresar el teléfono o celular del cliente -->
                         <input
                             type="tel"
                             id="telefonoCliente"
@@ -309,6 +390,7 @@
                             required
                         >
 
+                        <!-- Campo para ingresar la dirección de entrega -->
                         <input
                             type="text"
                             id="direccionCliente"
@@ -319,11 +401,14 @@
                             required
                         >
 
-                        <!-- Selector de método de pago -->
+                        <!-- SELECTOR DEL MÉTODO DE PAGO -->
+                        <!-- Permite seleccionar cómo se realizará el pago del pedido -->
                         <div class="payment-method-group" role="radiogroup" aria-label="Método de pago">
                             <span class="payment-method-label">Método de pago *</span>
 
                             <div class="payment-options-grid">
+
+                                <!-- Opción para pagar en efectivo al recibir el pedido -->
                                 <label class="payment-option-card" id="labelPagoEfectivo">
                                     <input
                                         type="radio"
@@ -335,6 +420,7 @@
                                     <small class="payment-option-desc">Pagas al recibir tu pedido</small>
                                 </label>
 
+                                <!-- Opción para realizar el pago mediante una plataforma en línea -->
                                 <label class="payment-option-card" id="labelPagoOnline">
                                     <input
                                         type="radio"
@@ -347,6 +433,7 @@
                             </div>
                         </div>
 
+                        <!-- Botón para enviar y confirmar el pedido -->
                         <button
                             type="submit"
                             class="btn-confirmar-pedido"
@@ -356,6 +443,7 @@
                         </button>
                     </form>
 
+                    <!-- Botón para eliminar todos los productos del carrito -->
                     <button
                         type="button"
                         class="btn-vaciar"
@@ -369,10 +457,13 @@
         </section>
     </div>
 
+    <!-- Incluye el componente reutilizable del pie de página -->
     {% include 'deliapp/components/footer.html' %}
 
-    <!-- Widget oficial de Wompi -->
+    <!-- Carga el widget de Wompi para gestionar los pagos en línea -->
     <script src="https://checkout.wompi.co/widget.js" defer></script>
+
+    <!-- Carga el archivo JavaScript encargado de las funciones del menú y carrito -->
     <script src="{% static 'deliapp/js/menu.js' %}" defer></script>
 
 </body>

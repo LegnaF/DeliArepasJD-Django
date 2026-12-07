@@ -9,7 +9,9 @@ plantillas, inventario, pedidos, pagos, PQR y paneles de administración.
 # =========================================================
 # IMPORTACIONES
 # =========================================================
+import time
 
+from django.core.cache import cache
 import hashlib
 import json
 import re
@@ -1166,6 +1168,8 @@ def api_webhook_pago(request):
         )
 
 
+
+
 # =========================================================
 # GESTIÓN DE PQR
 # =========================================================
@@ -1174,21 +1178,15 @@ def api_webhook_pago(request):
 def gestion_pqr_page(request):
     """
     Muestra las solicitudes PQR registradas.
-
-    Calcula el total de solicitudes, las respondidas,
-    las pendientes y las recibidas durante los últimos siete días.
+    Permite consultar las pendientes, respondidas y recientes.
     """
 
-    # Obtener todas las PQR ordenadas de la más reciente a la más antigua.
     lista_pqrs = pqr.objects.all().order_by("-createdAt")
 
-    # Fecha de inicio del periodo de los últimos siete días.
     hace_siete_dias = timezone.now() - timedelta(days=7)
 
-    # Total de solicitudes registradas.
     total_count = lista_pqrs.count()
 
-    # Solicitudes que ya tienen respuesta.
     respondidas_count = lista_pqrs.filter(
         fecha_respuesta__isnull=False
     ).exclude(
@@ -1197,10 +1195,8 @@ def gestion_pqr_page(request):
         respuesta=""
     ).count()
 
-    # Solicitudes que todavía no tienen respuesta.
     pendientes_count = total_count - respondidas_count
 
-    # Solicitudes recibidas durante los últimos siete días.
     recientes_count = lista_pqrs.filter(
         createdAt__gte=hace_siete_dias
     ).count()
@@ -1218,6 +1214,238 @@ def gestion_pqr_page(request):
         "deliapp/gestion_pqr.html",
         contexto
     )
+
+
+# =========================================================
+# RESPONDER SOLICITUD PQR
+# =========================================================
+
+@solo_empleado_o_admin
+@require_POST
+def responder_pqr(request, id):
+    """
+    Permite que un empleado o administrador responda una PQR.
+
+    Guarda:
+    - La respuesta del equipo.
+    - El usuario responsable.
+    - La fecha y hora de respuesta.
+
+    Después intenta enviar la respuesta al correo
+    registrado en la cuenta vinculada a la solicitud.
+    """
+
+    solicitud = get_object_or_404(
+        pqr.objects.select_related("solicitante"),
+        id=id
+    )
+
+    # -----------------------------------------------------
+    # LEER LOS DATOS JSON
+    # -----------------------------------------------------
+
+    try:
+        data = _leer_json(request)
+
+    except ValueError as error:
+        return _respuesta_error(str(error))
+
+    respuesta = limpiar_texto(
+        data.get("respuesta", "")
+    )
+
+    # -----------------------------------------------------
+    # VALIDAR LA RESPUESTA
+    # -----------------------------------------------------
+
+    if not respuesta:
+        return _respuesta_error(
+            "Debes escribir una respuesta."
+        )
+
+    if len(respuesta) < 10:
+        return _respuesta_error(
+            "La respuesta debe tener mínimo 10 caracteres."
+        )
+
+    if len(respuesta) > 200:
+        return _respuesta_error(
+            "La respuesta no puede superar los 200 caracteres."
+        )
+
+    if contiene_caracteres_de_control(respuesta):
+        return _respuesta_error(
+            "La respuesta contiene caracteres no permitidos."
+        )
+
+    if not any(caracter.isalpha() for caracter in respuesta):
+        return _respuesta_error(
+            "La respuesta debe contener al menos una letra."
+        )
+
+    # -----------------------------------------------------
+    # GUARDAR LA RESPUESTA
+    # -----------------------------------------------------
+
+    solicitud.respuesta = respuesta
+    solicitud.respondido_por = request.user
+    solicitud.fecha_respuesta = timezone.now()
+
+    try:
+        solicitud.full_clean()
+
+        solicitud.save(
+            update_fields=[
+                "respuesta",
+                "respondido_por",
+                "fecha_respuesta",
+            ]
+        )
+
+    except ValidationError as error:
+        return _respuesta_error(
+            "; ".join(error.messages)
+        )
+
+    except Exception:
+        return _respuesta_error(
+            "No fue posible guardar la respuesta.",
+            status=500
+        )
+
+    # -----------------------------------------------------
+    # DATOS DEL RESPONSABLE
+    # -----------------------------------------------------
+
+    nombre_responsable = (
+        request.user.get_full_name().strip()
+        or request.user.username
+    )
+
+    fecha_formateada = timezone.localtime(
+        solicitud.fecha_respuesta
+    ).strftime("%d/%m/%Y %H:%M")
+
+    # -----------------------------------------------------
+    # ENVIAR CORREO AL CLIENTE
+    # -----------------------------------------------------
+
+    correo_enviado = False
+    motivo_correo = ""
+
+    if (
+        solicitud.solicitante
+        and solicitud.solicitante.email
+    ):
+
+        try:
+            enviar_correo_deli(
+                destinatario=solicitud.solicitante.email,
+
+                titulo=f"Respuesta a tu PQR #{solicitud.id}",
+
+                mensaje=(
+                    f"Hola {solicitud.nombre}, "
+                    "el equipo de Deli Arepas JD ha respondido "
+                    "tu solicitud."
+                ),
+
+                nombre=solicitud.nombre,
+
+                detalle=(
+                    f"Número de PQR: #{solicitud.id}\n\n"
+                    f"Tu mensaje: {solicitud.mensaje}\n\n"
+                    f"Respuesta del equipo: {solicitud.respuesta}\n\n"
+                    f"Respondido por: {nombre_responsable}\n"
+                    f"Fecha: {fecha_formateada}"
+                ),
+
+                nota=(
+                    "Gracias por comunicarte con Deli Arepas JD."
+                )
+            )
+
+            correo_enviado = True
+
+        except Exception:
+            motivo_correo = (
+                "La respuesta quedó guardada, pero no fue posible "
+                "enviar el correo al cliente."
+            )
+
+    else:
+        motivo_correo = (
+            "La solicitud no está vinculada a una cuenta con "
+            "correo registrado. La respuesta quedó guardada, "
+            "pero no se pudo enviar por correo."
+        )
+
+    # -----------------------------------------------------
+    # RESULTADO PARA JAVASCRIPT
+    # -----------------------------------------------------
+
+    if correo_enviado:
+        mensaje_resultado = (
+            "La respuesta fue registrada y enviada "
+            "al correo del cliente."
+        )
+    else:
+        mensaje_resultado = (
+            f"La respuesta fue registrada. {motivo_correo}"
+        )
+
+    return JsonResponse({
+        "status": "success",
+        "message": mensaje_resultado,
+        "correo_enviado": correo_enviado,
+        "respuesta": solicitud.respuesta,
+        "respondido_por": nombre_responsable,
+        "fecha_respuesta": fecha_formateada,
+    })
+
+
+# =========================================================
+# EDICIÓN DE PQR BLOQUEADA
+# =========================================================
+
+@solo_empleado_o_admin
+@require_POST
+def editar_pqr(request, id):
+    """
+    Impide modificar el mensaje original enviado por el cliente.
+    """
+
+    get_object_or_404(pqr, id=id)
+
+    return _respuesta_error(
+        "No puedes modificar la solicitud original del cliente. "
+        "Utiliza la sección de respuestas.",
+        status=405
+    )
+
+
+# =========================================================
+# ELIMINACIÓN DE PQR
+# =========================================================
+
+@solo_administrador
+@require_http_methods(["POST", "DELETE"])
+def eliminar_pqr(request, id):
+    """
+    Permite eliminar una solicitud PQR únicamente al administrador.
+    """
+
+    solicitud = get_object_or_404(
+        pqr,
+        id=id
+    )
+
+    solicitud.delete()
+
+    return JsonResponse({
+        "status": "success",
+        "message": "La solicitud fue eliminada correctamente.",
+    })
 
 
 @solo_empleado_o_admin
@@ -1657,6 +1885,13 @@ def api_usuarios(request):
         user_id = request.GET.get("id")
 
         if not user_id:
+            try:
+                body = _leer_json(request)
+                user_id = body.get("id")
+            except ValueError:
+                user_id = None
+
+        if not user_id:
             return _respuesta_error("ID de usuario requerido.")
 
         if str(request.user.id) == str(user_id):
@@ -1681,13 +1916,52 @@ def api_usuarios(request):
                 "No puedes eliminar al último administrador del sistema."
             )
 
-        usuario_obj.delete()
+        try:
+            from django.db import connection
+            from .models import usuario as UsuarioLegacy
 
-        return JsonResponse({
-            "ok": True,
-            "message": "Usuario eliminado correctamente."
-        })
+            correo_usuario = (usuario_obj.email or "").strip().lower()
 
+            with transaction.atomic():
+                # Si la tabla deliapp_pqr tiene columnas hacia auth_user, las desvincula primero;
+                # si alguna columna aún no existe en PostgreSQL, continúa sin romper la eliminación.
+                with connection.cursor() as cursor:
+                    cursor.execute(
+                        """
+                        SELECT column_name
+                        FROM information_schema.columns
+                        WHERE table_name = 'deliapp_pqr'
+                          AND column_name IN ('solicitante_id', 'respondido_por_id')
+                        """
+                    )
+                    columnas_pqr = {fila[0] for fila in cursor.fetchall()}
+
+                    if "solicitante_id" in columnas_pqr:
+                        cursor.execute(
+                            "UPDATE deliapp_pqr SET solicitante_id = NULL WHERE solicitante_id = %s",
+                            [usuario_obj.id],
+                        )
+                    if "respondido_por_id" in columnas_pqr:
+                        cursor.execute(
+                            "UPDATE deliapp_pqr SET respondido_por_id = NULL WHERE respondido_por_id = %s",
+                            [usuario_obj.id],
+                        )
+
+                usuario_obj.delete()
+
+                if correo_usuario:
+                    UsuarioLegacy.objects.filter(email__iexact=correo_usuario).delete()
+
+            return JsonResponse({
+                "ok": True,
+                "message": "Usuario eliminado correctamente."
+            })
+
+        except Exception as error:
+            return _respuesta_error(
+                f"No se pudo eliminar el usuario en la base de datos: {error}",
+                status=400,
+            )
 
 # =========================================================
 # CONSULTAR PEDIDO

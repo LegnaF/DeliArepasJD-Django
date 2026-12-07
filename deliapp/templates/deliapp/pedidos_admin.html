@@ -1,23 +1,24 @@
-
-{% load static %}
+{% load static %} <!-- Carga la etiqueta static para utilizar archivos CSS y JavaScript. -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestión de pedidos | Deli Arepas JD</title>
+    <meta charset="UTF-8"> <!-- Define la codificación de caracteres. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adapta la página a diferentes dispositivos. -->
+    <title>Gestión de pedidos | Deli Arepas JD</title> <!-- Define el título de la página. -->
 
+    <!-- Conecta las hojas de estilos del panel administrativo y la gestión de pedidos. -->
     <link rel="stylesheet" href="{% static 'deliapp/css/admin_dashboard.css' %}">
     <link rel="stylesheet" href="{% static 'deliapp/css/pedidos_admin.css' %}">
 </head>
 
-<body>
+<body> <!-- Inicia el contenido visible de la página. -->
 
+<!-- Contenedor general de la página de pedidos. -->
 <div class="orders-page">
 
-    <div class="orders-background-decoration"></div>
+    <div class="orders-background-decoration"></div> <!-- Elemento decorativo del fondo. -->
 
-    <!-- ENCABEZADO -->
+    <!-- ENCABEZADO: presenta el título y el enlace para regresar al panel. -->
     <header class="orders-header">
         <div class="orders-header-content">
             <div>
@@ -26,14 +27,16 @@
                     CENTRO DE OPERACIONES
                 </div>
 
-                <h1>Gestión de <span>pedidos</span></h1>
+                <h1>Gestión de <span>pedidos</span></h1> <!-- Título principal de la sección. -->
 
+                <!-- Descripción de las funciones de administración de pedidos. -->
                 <p>
                     Administra, supervisa y actualiza los pedidos de tus clientes
                     desde un solo lugar.
                 </p>
             </div>
 
+            <!-- Enlace para volver al panel administrativo. -->
             <a href="{% url 'admin_dashboard' %}" class="orders-back-button">
                 <span class="back-arrow">←</span>
                 Volver al panel
@@ -41,65 +44,70 @@
         </div>
     </header>
 
-    <!-- INDICADORES -->
+    <!-- INDICADORES: muestran el resumen de los pedidos según su estado. -->
     <section class="orders-stats">
 
+        <!-- Tarjeta con el total de pedidos registrados. -->
         <article class="order-stat-card stat-total">
             <div class="stat-top">
                 <span class="stat-label">Pedidos registrados</span>
                 <span class="stat-icon">01</span>
             </div>
-            <strong>{{ total_pedidos }}</strong>
+            <strong>{{ total_pedidos }}</strong> <!-- Muestra la cantidad total de pedidos. -->
             <span class="stat-description">Total histórico de pedidos</span>
             <div class="stat-decoration"></div>
         </article>
 
+        <!-- Tarjeta con la cantidad de pedidos pendientes. -->
         <article class="order-stat-card stat-pending">
             <div class="stat-top">
                 <span class="stat-label">Pendientes</span>
                 <span class="stat-icon">02</span>
             </div>
-            <strong>{{ pendientes }}</strong>
+            <strong>{{ pendientes }}</strong> <!-- Muestra el total de pedidos pendientes. -->
             <span class="stat-description">Esperando atención</span>
             <div class="stat-decoration"></div>
         </article>
 
+        <!-- Tarjeta con la cantidad de pedidos en preparación. -->
         <article class="order-stat-card stat-preparing">
             <div class="stat-top">
                 <span class="stat-label">En preparación</span>
                 <span class="stat-icon">03</span>
             </div>
-            <strong>{{ en_preparacion }}</strong>
+            <strong>{{ en_preparacion }}</strong> <!-- Muestra los pedidos que están en proceso. -->
             <span class="stat-description">Pedidos en proceso</span>
             <div class="stat-decoration"></div>
         </article>
 
+        <!-- Tarjeta con la cantidad de pedidos entregados. -->
         <article class="order-stat-card stat-completed">
             <div class="stat-top">
                 <span class="stat-label">Listos</span>
                 <span class="stat-icon">04</span>
             </div>
-            <strong>{{ entregados }}</strong>
+            <strong>{{ entregados }}</strong> <!-- Muestra el total de pedidos entregados. -->
             <span class="stat-description">Pedidos entregados</span>
             <div class="stat-decoration"></div>
         </article>
 
+        <!-- Tarjeta con la cantidad de pedidos cancelados. -->
         <article class="order-stat-card stat-cancelled">
             <div class="stat-top">
                 <span class="stat-label">Cancelados</span>
                 <span class="stat-icon">05</span>
             </div>
-            <strong>{{ cancelados }}</strong>
+            <strong>{{ cancelados }}</strong> <!-- Muestra el total de pedidos cancelados. -->
             <span class="stat-description">Pedidos cancelados</span>
             <div class="stat-decoration"></div>
         </article>
 
     </section>
 
-    <!-- CONTENIDO PRINCIPAL -->
+    <!-- CONTENIDO PRINCIPAL: contiene los filtros y el registro de pedidos. -->
     <main class="orders-main">
 
-        <section class="orders-toolbar">
+        <section class="orders-toolbar"> <!-- Barra de herramientas para consultar los pedidos. -->
 
             <div class="toolbar-heading">
                 <div>
@@ -108,15 +116,17 @@
                     <p>Consulta y gestiona cada solicitud de tus clientes.</p>
                 </div>
 
+                <!-- Muestra la cantidad de resultados encontrados. -->
                 <div class="orders-counter">
-                    <strong>{{ pedidos|length }}</strong>
+                    <strong>{{ pedidos|length }}</strong> <!-- Cuenta los pedidos recibidos en la plantilla. -->
                     <span>resultados</span>
                 </div>
             </div>
 
-            <!-- FILTROS -->
+            <!-- FILTROS: permite buscar pedidos y seleccionar su estado. -->
             <form method="GET" class="orders-filters" id="ordersFilterForm">
 
+                <!-- Campo para buscar por cliente, teléfono o número de pedido. -->
                 <div class="search-box">
                     <span class="search-symbol">⌕</span>
                     <input
@@ -127,17 +137,21 @@
                         placeholder="Buscar por cliente, teléfono o número..."
                         autocomplete="off"
                     >
+                    <!-- Botón para limpiar el campo de búsqueda. -->
                     <button type="button" id="clearSearch" aria-label="Limpiar búsqueda">
                         ×
                     </button>
                 </div>
 
+                <!-- Selector para filtrar los pedidos por estado. -->
                 <div class="filter-select-box">
                     <select name="estado" id="ordersStatusFilter">
                         <option value="">Todos los estados</option>
+                        <!-- Recorre los estados disponibles para crear las opciones del selector. -->
                         {% for valor, etiqueta in estados %}
                             <option value="{{ valor }}"
                                 {% if estado_filtro == valor %}selected{% endif %}>
+                                <!-- Muestra "Listo" cuando el estado del pedido es ENTREGADO. -->
                                 {% if valor == 'ENTREGADO' %}
                                     Listo
                                 {% else %}
@@ -148,10 +162,12 @@
                     </select>
                 </div>
 
+                <!-- Envía el formulario para aplicar los filtros seleccionados. -->
                 <button type="submit" class="filter-button">
                     Filtrar pedidos
                 </button>
 
+                <!-- Enlace para mostrar nuevamente todos los pedidos. -->
                 <a href="{% url 'pedidos_admin' %}" class="show-all-button">
                     Ver todo
                 </a>
@@ -160,7 +176,7 @@
 
         </section>
 
-        <!-- TABLA -->
+        <!-- TABLA: muestra el registro detallado de los pedidos. -->
         <section class="orders-table-card">
 
             <div class="table-heading">
@@ -169,16 +185,18 @@
                     <p>Información detallada de las solicitudes recibidas.</p>
                 </div>
 
+                <!-- Indicador visual del panel administrativo. -->
                 <span class="live-indicator">
                     <span></span>
                     Panel administrativo
                 </span>
             </div>
 
-            <div class="orders-table-scroll">
+            <div class="orders-table-scroll"> <!-- Contenedor que permite desplazar la tabla. -->
 
                 <table class="orders-table" id="ordersTable">
 
+                    <!-- Encabezados de las columnas de la tabla. -->
                     <thead>
                         <tr>
                             <th>Pedido</th>
@@ -193,10 +211,12 @@
 
                     <tbody id="ordersTableBody">
 
+                        <!-- Recorre los pedidos enviados desde la vista de Django. -->
                         {% for item in pedidos %}
 
                         <tr class="order-row">
 
+                            <!-- Muestra el identificador del pedido. -->
                             <td>
                                 <div class="order-id">
                                     <span class="order-id-symbol">#</span>
@@ -204,10 +224,11 @@
                                 </div>
                             </td>
 
+                            <!-- Muestra los datos principales del cliente. -->
                             <td>
                                 <div class="customer-cell">
                                     <div class="customer-avatar">
-                                        {{ item.cliente.nombre|first|upper }}
+                                        {{ item.cliente.nombre|first|upper }} <!-- Obtiene la primera letra del nombre en mayúscula. -->
                                     </div>
 
                                     <div>
@@ -217,6 +238,7 @@
                                 </div>
                             </td>
 
+                            <!-- Muestra la fecha y hora de creación del pedido. -->
                             <td>
                                 <div class="date-cell">
                                     <strong>{{ item.createdAt|date:"d/m/Y" }}</strong>
@@ -224,10 +246,12 @@
                                 </div>
                             </td>
 
+                            <!-- Muestra la cantidad de productos del pedido. -->
                             <td>
                                 <div class="products-cell">
                                     <strong>{{ item.detallepedido.all|length }}</strong>
                                     <span>
+                                        <!-- Ajusta el texto según la cantidad de productos. -->
                                         {% if item.detallepedido.all|length == 1 %}
                                             producto
                                         {% else %}
@@ -237,14 +261,17 @@
                                 </div>
                             </td>
 
+                            <!-- Muestra el valor total del pedido sin decimales. -->
                             <td>
                                 <strong class="order-total">
                                     ${{ item.total|floatformat:0 }}
                                 </strong>
                             </td>
 
+                            <!-- Muestra el estado actual del pedido. -->
                             <td>
                                 <span class="status-badge status-{{ item.estado|lower }}">
+                                    <!-- Reemplaza la etiqueta ENTREGADO por "Listo". -->
                                     {% if item.estado == 'ENTREGADO' %}
                                         Listo
                                     {% else %}
@@ -253,9 +280,11 @@
                                 </span>
                             </td>
 
+                            <!-- Contiene las acciones disponibles para cada pedido. -->
                             <td>
                                 <div class="order-actions">
 
+                                    <!-- Botón para editar el pedido seleccionado. -->
                                     <button
                                         type="button"
                                         class="action-button edit-order-button"
@@ -265,17 +294,20 @@
                                         Editar
                                     </button>
 
+                                    <!-- Elemento desplegable con los detalles del pedido. -->
                                     <details class="order-details">
                                         <summary title="Ver detalles">Ver</summary>
 
                                         <div class="order-details-popover">
                                             <h4>Detalle del pedido #{{ item.id }}</h4>
 
+                                            <!-- Muestra la dirección del cliente o un texto alternativo. -->
                                             <div class="detail-customer">
                                                 <span>Dirección</span>
                                                 <strong>{{ item.cliente.direccion|default:"No registrada" }}</strong>
                                             </div>
 
+                                            <!-- Recorre los productos incluidos en el pedido. -->
                                             <div class="detail-products">
                                                 {% for detalle in item.detallepedido.all %}
                                                     <div class="detail-product-row">
@@ -288,10 +320,12 @@
                                                         </strong>
                                                     </div>
                                                 {% empty %}
+                                                    <!-- Mensaje que aparece cuando no hay productos registrados. -->
                                                     <p>No hay productos registrados.</p>
                                                 {% endfor %}
                                             </div>
 
+                                            <!-- Muestra las observaciones cuando el pedido tiene alguna. -->
                                             {% if item.observaciones %}
                                                 <div class="detail-observations">
                                                     <span>Observaciones</span>
@@ -306,6 +340,7 @@
 
                         </tr>
 
+                        <!-- Muestra este contenido cuando no existen pedidos para recorrer. -->
                         {% empty %}
 
                         <tr>
@@ -329,6 +364,7 @@
 
             </div>
 
+            <!-- Pie de la tabla con información del sistema. -->
             <div class="table-footer">
                 <span>Información de pedidos de Deli Arepas JD</span>
                 <span>Gestión administrativa</span>
@@ -341,14 +377,16 @@
 </div>
 
 <!-- =====================================================
-     MODAL DE EDICIÓN
+     MODAL DE EDICIÓN: ventana para modificar un pedido.
 ===================================================== -->
 
+<!-- Capa que contiene la ventana modal. -->
 <div class="order-modal-overlay" id="orderModal" aria-hidden="true">
 
     <section class="order-modal" role="dialog" aria-modal="true"
              aria-labelledby="modalTitle">
 
+        <!-- ENCABEZADO DEL MODAL: muestra el título y el botón para cerrarlo. -->
         <header class="modal-header">
 
             <div>
@@ -357,13 +395,15 @@
                 <p>Actualiza los productos y la información del pedido.</p>
             </div>
 
+            <!-- Botón para cerrar la ventana de edición. -->
             <button type="button" class="modal-close" id="closeOrderModal"
                     aria-label="Cerrar modal">×</button>
 
         </header>
 
-        <div class="modal-body">
+        <div class="modal-body"> <!-- Contiene la información y los campos de edición. -->
 
+            <!-- Muestra el número del pedido y el nombre del cliente seleccionado. -->
             <div class="modal-order-reference">
                 <div>
                     <span>Número de pedido</span>
@@ -376,6 +416,7 @@
                 </div>
             </div>
 
+            <!-- SECCIÓN DE ESTADO: permite cambiar el estado del pedido. -->
             <div class="modal-section">
                 <div class="modal-section-heading">
                     <div>
@@ -384,6 +425,7 @@
                     </div>
                 </div>
 
+                <!-- Lista de estados disponibles para el pedido. -->
                 <select id="modalOrderStatus" class="modal-input">
                     <option value="PENDIENTE">Pendiente</option>
                     <option value="EN_PREPARACION">En preparación</option>
@@ -392,6 +434,7 @@
                 </select>
             </div>
 
+            <!-- SECCIÓN DE PRODUCTOS: permite administrar los productos del pedido. -->
             <div class="modal-section">
 
                 <div class="modal-section-heading">
@@ -400,12 +443,14 @@
                         <p>Modifica cantidades, precios y descuentos.</p>
                     </div>
 
+                    <!-- Botón para agregar un nuevo producto al pedido. -->
                     <button type="button" id="addOrderProduct"
                             class="add-product-button">
                         + Agregar producto
                     </button>
                 </div>
 
+                <!-- Contenedor donde JavaScript carga los productos para editarlos. -->
                 <div class="order-product-editor" id="orderProductEditor">
 
                     <div class="editor-empty">
@@ -416,6 +461,7 @@
 
             </div>
 
+            <!-- Panel que muestra el total calculado del pedido. -->
             <div class="order-total-panel">
 
                 <div>
@@ -429,16 +475,19 @@
 
         </div>
 
+        <!-- PIE DEL MODAL: contiene los mensajes y botones de acción. -->
         <footer class="modal-footer">
 
             <span id="modalFeedback" class="modal-feedback"></span>
 
             <div class="modal-footer-actions">
+                <!-- Botón para cancelar la edición del pedido. -->
                 <button type="button" class="modal-cancel-button"
                         id="cancelOrderEdit">
                     Cancelar
                 </button>
 
+                <!-- Botón para guardar los cambios realizados. -->
                 <button type="button" class="modal-save-button"
                         id="saveOrderChanges">
                     Guardar cambios
@@ -451,16 +500,18 @@
 
 </div>
 
-<!-- MENSAJE FLOTANTE -->
+<!-- MENSAJE FLOTANTE: contenedor para mostrar notificaciones al administrador. -->
 <div class="orders-toast" id="ordersToast" role="status"></div>
 
+<!-- Configuración global que utiliza JavaScript para comunicarse con Django. -->
 <script>
     window.ORDERS_ADMIN_CONFIG = {
-        editUrlTemplate: "{% url 'api_editar_pedido_admin' 0 %}",
-        csrfToken: "{{ csrf_token }}"
+        editUrlTemplate: "{% url 'api_editar_pedido_admin' 0 %}", // Genera la dirección de la ruta para editar pedidos.
+        csrfToken: "{{ csrf_token }}" // Proporciona el token de seguridad CSRF.
     };
 </script>
 
+<!-- Carga el archivo JavaScript que controla las funciones de gestión de pedidos. -->
 <script src="{% static 'deliapp/js/pedidos_admin.js' %}"></script>
 
 </body>

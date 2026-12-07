@@ -4,20 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f7f1e8">
+    <meta name="theme-color" content="#fbf7f0">
     <title>Panel de Control | Deli Arepas JD</title>
-
-    <script>
-        (() => {
-            try {
-                const tema = localStorage.getItem('deli-admin-tema');
-                document.documentElement.dataset.theme =
-                    tema === 'dark' ? 'dark' : 'light';
-            } catch (error) {
-                document.documentElement.dataset.theme = 'light';
-            }
-        })();
-    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,35 +53,6 @@
             </div>
 
             <div class="heading-actions">
-
-                <!-- INTERRUPTOR DE TEMA -->
-                <button
-                    type="button"
-                    class="admin-theme-toggle"
-                    id="adminThemeToggle"
-                    aria-label="Activar modo noche"
-                    aria-pressed="false"
-                >
-                    <span class="theme-toggle-icon">
-                        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
-                            <circle cx="12" cy="12" r="4"/>
-                            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
-                        </svg>
-
-                        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/>
-                        </svg>
-                    </span>
-
-                    <span class="theme-toggle-label" id="adminThemeLabel">
-                        Modo noche
-                    </span>
-
-                    <span class="theme-toggle-track">
-                        <span class="theme-toggle-thumb"></span>
-                    </span>
-                </button>
-
                 <div class="system-status">
                     <span class="status-dot"></span>
                     Sistema operativo
@@ -496,7 +455,7 @@
         {% include 'deliapp/components/footer.html' %}
     </footer>
 
-    <script src="{% static 'deliapp/js/admin_dashboard.js' %}" defer> </script>
+    <script src="{% static 'deliapp/js/admin_dashboard.js' %}" defer></script>
 
 </body>
 </html>

@@ -14,7 +14,7 @@
 <body>
 
     {% csrf_token %}
-
+    <div id="usuarios-page" class="usuarios-page" data-api-url="{% url 'api_usuarios' %}">
     <div id="usuarios-page" class="usuarios-page">
         {% include 'deliapp/components/navbar.html' %}
 

@@ -1,47 +1,57 @@
-
-{% load static %}
+{% load static %} <!-- Carga las rutas de los archivos estáticos de Django. -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f8f3ec">
+    <meta charset="UTF-8"> <!-- Define la codificación de caracteres. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adapta la página a diferentes dispositivos. -->
+    <meta name="theme-color" content="#f8f3ec"> <!-- Define el color del tema del navegador. -->
 
+    <!-- Muestra el título dinámico de la página. -->
     <title>{{ titulo }} | Deli Arepas JD</title>
 
+    <!-- Establece conexiones anticipadas con Google Fonts. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
+    <!-- Carga los estilos del formulario de administración de productos. -->
     <link rel="stylesheet" href="{% static 'deliapp/css/productos_admin.css' %}?v=20261118">
 </head>
 
 <body>
 
+    <!-- Contenedor principal del formulario. -->
     <main class="form-page">
 
+        <!-- Enlace para regresar al catálogo de productos. -->
         <a class="back-link" href="{% url 'productos_admin' %}">
             <span aria-hidden="true">←</span>
             Volver al catálogo
         </a>
 
+        <!-- Encabezado con el título y la descripción de la página. -->
         <header class="form-heading">
             <span class="eyebrow">DELI AREPAS JD · GESTIÓN DE PRODUCTOS</span>
 
+            <!-- Muestra el título recibido desde la vista de Django. -->
             <h1>{{ titulo }}</h1>
 
+            <!-- Presenta información sobre la administración de productos. -->
             <p>
                 {{ descripcion }}
                 Administra la información, el precio y la disponibilidad
                 de tus productos desde un solo lugar.
             </p>
 
+            <!-- Elemento decorativo del encabezado. -->
             <div class="form-heading-decoration" aria-hidden="true">
                 <span>JD</span>
             </div>
         </header>
 
+        <!-- Panel que contiene los campos del formulario. -->
         <section class="form-panel">
 
+            <!-- Introducción e indicación de los campos del formulario. -->
             <div class="form-intro">
                 <div>
                     <span class="form-overline">INFORMACIÓN DEL PRODUCTO</span>
@@ -49,20 +59,24 @@
                     <p>Completa los siguientes campos para mantener actualizado tu catálogo.</p>
                 </div>
 
+                <!-- Indica que el formulario contiene campos obligatorios. -->
                 <span class="form-required">
                     <span>*</span> Campos del formulario
                 </span>
             </div>
 
+            <!-- Formulario que permite enviar datos y archivos mediante POST. -->
             <form method="POST" enctype="multipart/form-data" novalidate>
-                {% csrf_token %}
+                {% csrf_token %} <!-- Protege el envío del formulario mediante el token de Django. -->
 
+                <!-- Comprueba si existen errores generales en el formulario. -->
                 {% if form.non_field_errors %}
                     <div class="form-errors">
                         {{ form.non_field_errors }}
                     </div>
                 {% endif %}
 
+                <!-- Primera sección: información general del producto. -->
                 <div class="form-section">
 
                     <div class="section-heading">
@@ -73,6 +87,7 @@
                         </div>
                     </div>
 
+                    <!-- Campo para ingresar el nombre de la arepa. -->
                     <div class="field">
                         <label for="{{ form.nombre.id_for_label }}">
                             Nombre de la arepa
@@ -82,6 +97,7 @@
                         {{ form.nombre.errors }}
                     </div>
 
+                    <!-- Campo para ingresar la descripción del producto. -->
                     <div class="field">
                         <label for="{{ form.descripcion.id_for_label }}">
                             Descripción
@@ -93,6 +109,7 @@
 
                 </div>
 
+                <!-- Segunda sección: precio y cantidad disponible. -->
                 <div class="form-section">
 
                     <div class="section-heading">
@@ -105,6 +122,7 @@
 
                     <div class="form-grid">
 
+                        <!-- Campo para establecer el precio en pesos colombianos. -->
                         <div class="field">
                             <label for="{{ form.precio.id_for_label }}">
                                 Precio (COP)
@@ -114,6 +132,7 @@
                             {{ form.precio.errors }}
                         </div>
 
+                        <!-- Campo para indicar las unidades disponibles. -->
                         <div class="field">
                             <label for="{{ form.stock.id_for_label }}">
                                 Unidades disponibles
@@ -123,6 +142,7 @@
                             {{ form.stock.errors }}
                         </div>
 
+                        <!-- Campo para establecer el porcentaje de descuento. -->
                         <div class="field">
                             <label for="{{ form.descuento.id_for_label }}">
                                 Descuento (%)
@@ -135,6 +155,7 @@
                     </div>
                 </div>
 
+                <!-- Tercera sección: imagen del producto. -->
                 <div class="form-section">
 
                     <div class="section-heading">
@@ -150,16 +171,20 @@
                             Imagen de la arepa
                         </label>
 
+                        <!-- Contenedor para seleccionar y visualizar la imagen. -->
                         <div class="image-upload">
 
+                            <!-- Muestra la imagen actual o una imagen predeterminada. -->
                             <div class="image-preview">
                                 {% if producto and producto.imagen_archivo %}
+                                    <!-- Carga la fotografía guardada del producto. -->
                                     <img
                                         id="image-preview"
                                         src="{{ producto.imagen_archivo.url }}"
                                         alt="Fotografía actual de {{ producto.nombre }}"
                                     >
                                 {% else %}
+                                    <!-- Muestra una imagen predeterminada si no existe una fotografía. -->
                                     <img
                                         id="image-preview"
                                         src="{% static 'deliapp/img/arepa3.jpg' %}"
@@ -171,15 +196,18 @@
                             <div class="upload-copy">
                                 <strong>Selecciona una fotografía</strong>
 
+                                <!-- Indica los formatos y el tamaño recomendado para la imagen. -->
                                 <span>
                                     Sube una imagen de tu producto en formato JPG,
                                     PNG o WEBP. Tamaño máximo recomendado: 5 MB.
                                 </span>
 
+                                <!-- Muestra el campo para seleccionar el archivo. -->
                                 <div class="upload-input">
                                     {{ form.imagen_archivo }}
                                 </div>
 
+                                <!-- Muestra los errores relacionados con la imagen. -->
                                 {{ form.imagen_archivo.errors }}
                             </div>
 
@@ -188,6 +216,7 @@
 
                 </div>
 
+                <!-- Cuarta sección: estado de disponibilidad del producto. -->
                 <div class="form-section availability-section">
 
                     <div class="section-heading">
@@ -198,6 +227,7 @@
                         </div>
                     </div>
 
+                    <!-- Permite activar o desactivar la disponibilidad de la arepa. -->
                     <label class="availability-check">
                         {{ form.activo }}
 
@@ -212,16 +242,20 @@
                         </span>
                     </label>
 
+                    <!-- Muestra los errores del campo de disponibilidad. -->
                     {{ form.activo.errors }}
 
                 </div>
 
+                <!-- Botones para cancelar o guardar los cambios del formulario. -->
                 <div class="form-actions">
 
+                    <!-- Regresa al catálogo sin enviar el formulario. -->
                     <a class="secondary-button" href="{% url 'productos_admin' %}">
                         Cancelar
                     </a>
 
+                    <!-- Envía el formulario y muestra el texto de acción dinámico. -->
                     <button class="primary-button" type="submit">
                         {{ accion }}
                         <span aria-hidden="true">→</span>
@@ -233,6 +267,7 @@
 
         </section>
 
+        <!-- Pie de página con el nombre y mensaje de la marca. -->
         <footer class="form-footer">
             <span>DELI AREPAS JD</span>
             <span>Calidad y tradición en cada arepa</span>
@@ -240,7 +275,8 @@
 
     </main>
 
-    <script src="{% static 'deliapp/js/producto_formulario.js'%} defer"></script>
+    <!-- Carga el JavaScript encargado de las funciones del formulario. -->
+    <script src="{% static 'deliapp/js/producto_formulario.js' %}" defer></script>
 
 
 </body>

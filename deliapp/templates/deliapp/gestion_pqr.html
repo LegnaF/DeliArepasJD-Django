@@ -2,517 +2,554 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+    <!-- Configuración de codificación y adaptación a dispositivos -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Color de la barra del navegador -->
+    <meta name="theme-color" content="#492b1d">
+
+    <!-- Título de la página -->
     <title>Gestión de PQRS | Deli Arepas JD</title>
 
+    <!-- Hojas de estilo generales y específicas del módulo -->
     <link rel="stylesheet" href="{% static 'deliapp/css/styles.css' %}">
     <link rel="stylesheet" href="{% static 'deliapp/css/pqr.css' %}">
 </head>
 
 <body>
 
-<div class="pqr-page">
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="pqr-page">
 
-    <header>
-        {% include 'deliapp/components/navbar.html' %}
-    </header>
+        <!-- BARRA DE NAVEGACIÓN -->
+        <header>
+            {% include 'deliapp/components/navbar.html' %}
+        </header>
 
-    <main class="pqr-main">
+        <main class="pqr-main">
 
-        <!-- ENCABEZADO -->
-        <section class="pqr-hero">
+            <!-- ENCABEZADO DEL MÓDULO -->
+            <section class="pqr-hero">
 
-            <div class="pqr-hero-content">
+                <div class="pqr-hero-content">
 
-                <div class="pqr-title-area">
+                    <div class="pqr-title-area">
 
-                    <span class="pqr-eyebrow">
-                        CENTRO DE ATENCIÓN AL CLIENTE
-                    </span>
+                        <span class="pqr-eyebrow">
+                            CENTRO DE ATENCIÓN AL CLIENTE
+                        </span>
 
-                    <h1>Gestión de PQRS</h1>
+                        <h1>Gestión de PQRS</h1>
 
-                    <p>
-                        Consulta las solicitudes recibidas y brinda respuestas
-                        oportunas a los clientes de Deli Arepas JD.
-                    </p>
+                        <p>
+                            Consulta las solicitudes recibidas y brinda respuestas
+                            oportunas a los clientes de Deli Arepas JD.
+                        </p>
+
+                    </div>
+
+                    <!-- BOTÓN PARA ACTUALIZAR LAS SOLICITUDES -->
+                    <button
+                        type="button"
+                        class="pqr-refresh-btn"
+                        id="btn-refresh-pqr"
+                        onclick="actualizarLista()"
+                    >
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20 11a8 8 0 0 0-14-5L3 9"/>
+                            <path d="M3 4v5h5"/>
+                            <path d="M4 13a8 8 0 0 0 14 5l3-3"/>
+                            <path d="M21 20v-5h-5"/>
+                        </svg>
+
+                        Actualizar solicitudes
+
+                    </button>
 
                 </div>
 
-                <button
-                    type="button"
-                    class="pqr-refresh-btn"
-                    id="btn-refresh-pqr"
-                    onclick="actualizarLista()"
-                >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M20 11a8 8 0 0 0-14-5L3 9"/>
-                        <path d="M3 4v5h5"/>
-                        <path d="M4 13a8 8 0 0 0 14 5l3-3"/>
-                        <path d="M21 20v-5h-5"/>
-                    </svg>
+            </section>
 
-                    Actualizar solicitudes
-                </button>
 
-            </div>
+            <!-- ESTADÍSTICAS GENERALES -->
+            <section class="pqr-stats">
 
-        </section>
+                <!-- TOTAL DE SOLICITUDES -->
+                <article class="pqr-stat-card">
 
-
-        <!-- ESTADÍSTICAS -->
-        <section class="pqr-stats">
-
-            <article class="pqr-stat-card">
-
-                <div class="pqr-stat-icon">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.7 8.7 0 0 1-3.4-.7L4 20l1.7-4.1A7.2 7.2 0 0 1 4 11.5 7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 8 7.5Z"/>
-                    </svg>
-                </div>
-
-                <div>
-                    <span class="pqr-stat-label">
-                        Solicitudes registradas
-                    </span>
-
-                    <strong id="stat-total-pqr">
-                        {{ total_count|default:0 }}
-                    </strong>
-                </div>
-
-            </article>
-
-
-            <article class="pqr-stat-card">
-
-                <div class="pqr-stat-icon pqr-icon-pending">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <circle cx="12" cy="12" r="9"/>
-                        <path d="M12 7v5l3 2"/>
-                    </svg>
-                </div>
-
-                <div>
-                    <span class="pqr-stat-label">
-                        Pendientes de respuesta
-                    </span>
-
-                    <strong id="stat-pendientes-pqr">
-                        {{ pendientes_count|default:0 }}
-                    </strong>
-                </div>
-
-            </article>
-
-
-            <article class="pqr-stat-card">
-
-                <div class="pqr-stat-icon pqr-icon-success">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="m5 12 4 4L19 6"/>
-                    </svg>
-                </div>
-
-                <div>
-                    <span class="pqr-stat-label">
-                        Solicitudes respondidas
-                    </span>
-
-                    <strong id="stat-respondidas-pqr">
-                        {{ respondidas_count|default:0 }}
-                    </strong>
-                </div>
-
-            </article>
-
-
-            <article class="pqr-stat-card">
-
-                <div class="pqr-stat-icon">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <rect x="3" y="4" width="18" height="17" rx="2"/>
-                        <path d="M16 2v4M8 2v4M3 10h18"/>
-                    </svg>
-                </div>
-
-                <div>
-                    <span class="pqr-stat-label">
-                        Recibidas últimos 7 días
-                    </span>
-
-                    <strong id="stat-recientes-pqr">
-                        {{ recientes_count|default:0 }}
-                    </strong>
-                </div>
-
-            </article>
-
-        </section>
-
-
-        <!-- MENSAJES DEL SISTEMA -->
-        <div
-            id="pqr-notification"
-            class="pqr-notification"
-            role="status"
-            aria-live="polite"
-            hidden
-        ></div>
-
-
-        <!-- LISTADO -->
-        <section class="pqr-list-section">
-
-            <div class="pqr-section-heading">
-
-                <div>
-                    <span class="pqr-section-label">
-                        ATENCIÓN Y SEGUIMIENTO
-                    </span>
-
-                    <h2>Solicitudes de los clientes</h2>
-
-                    <p>
-                        El mensaje original se conserva sin modificaciones.
-                        Puedes registrar una respuesta desde cada solicitud.
-                    </p>
-                </div>
-
-                <span class="pqr-total-badge">
-                    {{ total_count|default:0 }}
-                    registros
-                </span>
-
-            </div>
-
-
-            {% if pqrs %}
-
-                <div class="pqr-list">
-
-                    {% for item in pqrs %}
-
-                        <article
-                            class="pqr-card"
-                            id="pqr-card-{{ item.id }}"
-                        >
-
-                            <!-- CABECERA DE SOLICITUD -->
-                            <div class="pqr-card-header">
-
-                                <div class="pqr-card-identification">
-
-                                    <span class="pqr-id">
-                                        SOLICITUD #{{ item.id }}
-                                    </span>
-
-                                    <div class="pqr-client-info">
-
-                                        <div class="pqr-avatar">
-                                            {{ item.nombre|slice:":1"|upper }}
-                                        </div>
-
-                                        <div>
-                                            <h3>{{ item.nombre }}</h3>
-
-                                            <span>
-                                                {{ item.contacto }}
-                                            </span>
-                                        </div>
-
-                                    </div>
-
-                                </div>
-
-
-                                <div class="pqr-card-status">
-
-                                    {% if item.esta_respondida %}
-
-                                        <span class="pqr-status pqr-status-answered">
-                                            <span></span>
-                                            Respondida
-                                        </span>
-
-                                    {% else %}
-
-                                        <span class="pqr-status pqr-status-pending">
-                                            <span></span>
-                                            Pendiente de respuesta
-                                        </span>
-
-                                    {% endif %}
-
-                                    <span class="pqr-date">
-                                        {{ item.createdAt|date:"d/m/Y" }}
-                                        ·
-                                        {{ item.createdAt|date:"H:i" }}
-                                    </span>
-
-                                </div>
-
-                            </div>
-
-
-                            <!-- MENSAJE ORIGINAL -->
-                            <section class="pqr-original">
-
-                                <div class="pqr-content-heading">
-
-                                    <div>
-                                        <span class="pqr-section-label">
-                                            CLIENTE · SOLICITUD RECIBIDA
-                                        </span>
-
-                                        <h4>Mensaje original</h4>
-                                    </div>
-
-                                    <span class="pqr-readonly-label">
-                                        Solo lectura
-                                    </span>
-
-                                </div>
-
-                                <div class="pqr-original-message">
-                                    {{ item.mensaje }}
-                                </div>
-
-                            </section>
-
-
-                            <!-- RESPUESTA REGISTRADA -->
-                            {% if item.esta_respondida %}
-
-                                <section
-                                    class="pqr-saved-response"
-                                    id="pqr-saved-response-{{ item.id }}"
-                                >
-
-                                    <div class="pqr-content-heading">
-
-                                        <div>
-                                            <span class="pqr-section-label">
-                                                RESPUESTA REGISTRADA
-                                            </span>
-
-                                            <h4>Respuesta del equipo</h4>
-                                        </div>
-
-                                        <span class="pqr-status pqr-status-answered">
-                                            Registrada
-                                        </span>
-
-                                    </div>
-
-                                    <p class="pqr-response-text">
-                                        {{ item.respuesta }}
-                                    </p>
-
-                                    <div class="pqr-response-meta">
-
-                                        <span>
-                                            Respondido por:
-                                            <strong>
-                                                {% if item.respondido_por %}
-                                                    {{ item.respondido_por.get_full_name|default:item.respondido_por.username }}
-                                                {% else %}
-                                                    Usuario no disponible
-                                                {% endif %}
-                                            </strong>
-                                        </span>
-
-                                        {% if item.fecha_respuesta %}
-                                            <span>
-                                                Fecha:
-                                                <strong>
-                                                    {{ item.fecha_respuesta|date:"d/m/Y H:i" }}
-                                                </strong>
-                                            </span>
-                                        {% endif %}
-
-                                    </div>
-
-                                </section>
-
-                            {% endif %}
-
-
-                            <!-- FORMULARIO DE RESPUESTA -->
-                            <section class="pqr-answer-section">
-
-                                <div class="pqr-content-heading">
-
-                                    <div>
-                                        <span class="pqr-section-label">
-                                            RESPUESTA · MÁXIMO 1.000 CARACTERES
-                                        </span>
-
-                                        <h4>
-                                            {% if item.esta_respondida %}
-                                                Actualizar respuesta
-                                            {% else %}
-                                                Responder al cliente
-                                            {% endif %}
-                                        </h4>
-                                    </div>
-
-                                </div>
-
-
-                                <form
-                                    class="pqr-answer-form"
-                                    data-pqr-id="{{ item.id }}"
-                                    data-url="{% url 'responder_pqr' item.id %}"
-                                    onsubmit="enviarRespuesta(event, this)"
-                                >
-
-                                    {% csrf_token %}
-
-                                    <label
-                                        for="respuesta-{{ item.id }}"
-                                        class="pqr-answer-label"
-                                    >
-                                        Escribe una respuesta clara y respetuosa
-                                    </label>
-
-                                    <textarea
-                                        id="respuesta-{{ item.id }}"
-                                        class="pqr-answer-input"
-                                        name="respuesta"
-                                        rows="5"
-                                        minlength="10"
-                                        maxlength="1000"
-                                        required
-                                        placeholder="Escribe aquí la respuesta para el cliente..."
-                                        oninput="actualizarContador(this)"
-                                    >{% if item.esta_respondida %}{{ item.respuesta }}{% endif %}</textarea>
-
-
-                                    <div class="pqr-input-footer">
-
-                                        <span class="pqr-input-help">
-                                            Entre 10 y 1.000 caracteres.
-                                        </span>
-
-                                        <span
-                                            class="pqr-character-counter"
-                                            id="contador-{{ item.id }}"
-                                        >
-                                            {% if item.esta_respondida %}
-                                                {{ item.respuesta|length }}
-                                            {% else %}
-                                                0
-                                            {% endif %}
-                                            / 1000
-                                        </span>
-
-                                    </div>
-
-
-                                    <div class="pqr-answer-footer">
-
-                                        <p class="pqr-security-note">
-                                            La respuesta quedará registrada
-                                            con el usuario y la fecha de envío.
-                                        </p>
-
-                                        <button
-                                            type="submit"
-                                            class="pqr-submit-btn"
-                                        >
-
-                                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                                <path d="m22 2-7 20-4-9-9-4Z"/>
-                                                <path d="M22 2 11 13"/>
-                                            </svg>
-
-                                            <span>
-                                                {% if item.esta_respondida %}
-                                                    Actualizar respuesta
-                                                {% else %}
-                                                    Enviar respuesta
-                                                {% endif %}
-                                            </span>
-
-                                        </button>
-
-                                    </div>
-
-                                </form>
-
-                            </section>
-
-
-                            <!-- ELIMINACIÓN SOLO PARA ADMINISTRADOR -->
-                            {% if request.user.is_superuser %}
-
-                                <div class="pqr-admin-actions">
-
-                                    <button
-                                        type="button"
-                                        class="pqr-delete-btn"
-                                        onclick="eliminarPqr({{ item.id }})"
-                                    >
-                                        Eliminar solicitud
-                                    </button>
-
-                                </div>
-
-                            {% endif %}
-
-                        </article>
-
-                    {% endfor %}
-
-                </div>
-
-            {% else %}
-
-                <div class="pqr-empty">
-
-                    <div class="pqr-empty-icon">
+                    <div class="pqr-stat-icon">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.7 8.7 0 0 1-3.4-.7L4 20l1.7-4.1A7.2 7.2 0 0 1 4 11.5 7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 8 7.5Z"/>
                         </svg>
                     </div>
 
-                    <span class="pqr-eyebrow">
-                        SIN REGISTROS
+                    <div>
+                        <span class="pqr-stat-label">
+                            Solicitudes registradas
+                        </span>
+
+                        <strong id="stat-total-pqr">
+                            {{ total_count|default:0 }}
+                        </strong>
+                    </div>
+
+                </article>
+
+
+                <!-- SOLICITUDES PENDIENTES -->
+                <article class="pqr-stat-card">
+
+                    <div class="pqr-stat-icon pqr-icon-pending">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 7v5l3 2"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <span class="pqr-stat-label">
+                            Pendientes de respuesta
+                        </span>
+
+                        <strong id="stat-pendientes-pqr">
+                            {{ pendientes_count|default:0 }}
+                        </strong>
+                    </div>
+
+                </article>
+
+
+                <!-- SOLICITUDES RESPONDIDAS -->
+                <article class="pqr-stat-card">
+
+                    <div class="pqr-stat-icon pqr-icon-success">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m5 12 4 4L19 6"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <span class="pqr-stat-label">
+                            Solicitudes respondidas
+                        </span>
+
+                        <strong id="stat-respondidas-pqr">
+                            {{ respondidas_count|default:0 }}
+                        </strong>
+                    </div>
+
+                </article>
+
+
+                <!-- SOLICITUDES DE LOS ÚLTIMOS SIETE DÍAS -->
+                <article class="pqr-stat-card">
+
+                    <div class="pqr-stat-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="17" rx="2"/>
+                            <path d="M16 2v4M8 2v4M3 10h18"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <span class="pqr-stat-label">
+                            Recibidas últimos 7 días
+                        </span>
+
+                        <strong id="stat-recientes-pqr">
+                            {{ recientes_count|default:0 }}
+                        </strong>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- NOTIFICACIONES DE JAVASCRIPT -->
+            <div
+                id="pqr-notification"
+                class="pqr-notification"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></div>
+
+
+            <!-- LISTADO PRINCIPAL DE SOLICITUDES -->
+            <section class="pqr-list-section">
+
+                <div class="pqr-section-heading">
+
+                    <div>
+
+                        <span class="pqr-section-label">
+                            ATENCIÓN Y SEGUIMIENTO
+                        </span>
+
+                        <h2>Solicitudes de los clientes</h2>
+
+                        <p>
+                            El mensaje original se conserva sin modificaciones.
+                            Puedes registrar una respuesta desde cada solicitud.
+                        </p>
+
+                    </div>
+
+                    <span class="pqr-total-badge">
+                        {{ total_count|default:0 }} registros
                     </span>
-
-                    <h3>No hay solicitudes registradas</h3>
-
-                    <p>
-                        Cuando un cliente envíe una petición, queja,
-                        reclamo o sugerencia, aparecerá en esta sección.
-                    </p>
 
                 </div>
 
-            {% endif %}
 
-        </section>
+                <!-- COMPROBACIÓN DE SOLICITUDES -->
+                {% if pqrs %}
+
+                    <div class="pqr-list">
+
+                        {% for item in pqrs %}
+
+                            <article
+                                class="pqr-card"
+                                id="pqr-card-{{ item.id }}"
+                            >
+
+                                <!-- CABECERA DE LA SOLICITUD -->
+                                <div class="pqr-card-header">
+
+                                    <div class="pqr-card-identification">
+
+                                        <span class="pqr-id">
+                                            SOLICITUD #{{ item.id }}
+                                        </span>
+
+                                        <div class="pqr-client-info">
+
+                                            <div class="pqr-avatar">
+                                                {{ item.nombre|slice:":1"|upper }}
+                                            </div>
+
+                                            <div>
+
+                                                <h3>{{ item.nombre }}</h3>
+
+                                                <span>
+                                                    {{ item.contacto }}
+                                                </span>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
 
 
-        <div class="pqr-bottom-info">
-            <span class="pqr-bottom-dot"></span>
-            Gestión de solicitudes · Deli Arepas JD
-        </div>
+                                    <!-- ESTADO Y FECHA -->
+                                    <div class="pqr-card-status">
 
-    </main>
+                                        {% if item.esta_respondida %}
+
+                                            <span class="pqr-status pqr-status-answered">
+                                                <span></span>
+                                                Respondida
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="pqr-status pqr-status-pending">
+                                                <span></span>
+                                                Pendiente de respuesta
+                                            </span>
+
+                                        {% endif %}
+
+                                        <span class="pqr-date">
+                                            {{ item.createdAt|date:"d/m/Y" }}
+                                            ·
+                                            {{ item.createdAt|date:"H:i" }}
+                                        </span>
+
+                                    </div>
+
+                                </div>
 
 
-    <footer>
-        {% include 'deliapp/components/footer.html' %}
-    </footer>
+                                <!-- MENSAJE ORIGINAL DEL CLIENTE -->
+                                <section class="pqr-original">
 
-</div>
+                                    <div class="pqr-content-heading">
+
+                                        <div>
+
+                                            <span class="pqr-section-label">
+                                                CLIENTE · SOLICITUD RECIBIDA
+                                            </span>
+
+                                            <h4>Mensaje original</h4>
+
+                                        </div>
+
+                                        <span class="pqr-readonly-label">
+                                            Solo lectura
+                                        </span>
+
+                                    </div>
+
+                                    <div class="pqr-original-message">{{ item.mensaje }}</div>
+
+                                </section>
 
 
-<script src="{% static 'deliapp/js/gestion_pqr.js' %}" defer></script>
+                                <!-- RESPUESTA REGISTRADA -->
+                                {% if item.esta_respondida %}
+
+                                    <section
+                                        class="pqr-saved-response"
+                                        id="pqr-saved-response-{{ item.id }}"
+                                    >
+
+                                        <div class="pqr-content-heading">
+
+                                            <div>
+
+                                                <span class="pqr-section-label">
+                                                    RESPUESTA REGISTRADA
+                                                </span>
+
+                                                <h4>Respuesta del equipo</h4>
+
+                                            </div>
+
+                                            <span class="pqr-status pqr-status-answered">
+                                                Registrada
+                                            </span>
+
+                                        </div>
+
+                                        <p class="pqr-response-text">{{ item.respuesta }}</p>
+
+                                        <!-- INFORMACIÓN DE AUDITORÍA -->
+                                        <div class="pqr-response-meta">
+
+                                            <span>
+                                                Respondido por:
+
+                                                <strong>
+                                                    {% if item.respondido_por %}
+                                                        {{ item.respondido_por.get_full_name|default:item.respondido_por.username }}
+                                                    {% else %}
+                                                        Usuario no disponible
+                                                    {% endif %}
+                                                </strong>
+                                            </span>
+
+                                            {% if item.fecha_respuesta %}
+
+                                                <span>
+                                                    Fecha:
+
+                                                    <strong>
+                                                        {{ item.fecha_respuesta|date:"d/m/Y H:i" }}
+                                                    </strong>
+                                                </span>
+
+                                            {% endif %}
+
+                                        </div>
+
+                                    </section>
+
+                                {% endif %}
+
+
+                                <!-- FORMULARIO PARA RESPONDER -->
+                                <section class="pqr-answer-section">
+
+                                    <div class="pqr-content-heading">
+
+                                        <div>
+
+                                            <span class="pqr-section-label">
+                                                RESPUESTA · MÁXIMO 200 CARACTERES
+                                            </span>
+
+                                            <h4>
+                                                {% if item.esta_respondida %}
+                                                    Actualizar respuesta
+                                                {% else %}
+                                                    Responder al cliente
+                                                {% endif %}
+                                            </h4>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <form
+                                        class="pqr-answer-form"
+                                        data-pqr-id="{{ item.id }}"
+                                        data-url="{% url 'responder_pqr' item.id %}"
+                                        onsubmit="enviarRespuesta(event, this)"
+                                    >
+
+                                        {% csrf_token %}
+
+                                        <label
+                                            for="respuesta-{{ item.id }}"
+                                            class="pqr-answer-label"
+                                        >
+                                            Escribe una respuesta clara y respetuosa
+                                        </label>
+
+                                        <textarea
+                                            id="respuesta-{{ item.id }}"
+                                            class="pqr-answer-input"
+                                            name="respuesta"
+                                            rows="5"
+                                            minlength="10"
+                                            maxlength="200"
+                                            required
+                                            placeholder="Escribe aquí la respuesta para el cliente..."
+                                            oninput="actualizarContador(this)"
+                                        >{% if item.esta_respondida %}{{ item.respuesta }}{% endif %}</textarea>
+
+
+                                        <!-- CONTADOR DE CARACTERES -->
+                                        <div class="pqr-input-footer">
+
+                                            <span class="pqr-input-help">
+                                                Entre 10 y 200 caracteres.
+                                            </span>
+
+                                            <span
+                                                class="pqr-character-counter"
+                                                id="contador-{{ item.id }}"
+                                            >{% if item.esta_respondida %}{{ item.respuesta|length }}{% else %}0{% endif %} / 200</span>
+
+                                        </div>
+
+
+                                        <!-- BOTÓN DE ENVÍO -->
+                                        <div class="pqr-answer-footer">
+
+                                            <p class="pqr-security-note">
+                                                La respuesta quedará registrada
+                                                con el usuario y la fecha de envío.
+                                            </p>
+
+                                            <button
+                                                type="submit"
+                                                class="pqr-submit-btn"
+                                            >
+
+                                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path d="m22 2-7 20-4-9-9-4Z"/>
+                                                    <path d="M22 2 11 13"/>
+                                                </svg>
+
+                                                <span>
+                                                    {% if item.esta_respondida %}
+                                                        Actualizar respuesta
+                                                    {% else %}
+                                                        Enviar respuesta
+                                                    {% endif %}
+                                                </span>
+
+                                            </button>
+
+                                        </div>
+
+                                    </form>
+
+                                </section>
+
+
+                                <!-- ACCIONES EXCLUSIVAS DEL ADMINISTRADOR -->
+                                {% if request.user.is_superuser %}
+
+                                    <div class="pqr-admin-actions">
+
+                                        <button
+                                            type="button"
+                                            class="pqr-delete-btn"
+                                            data-url="{% url 'eliminar_pqr' item.id %}"
+                                            onclick="eliminarPqr({{ item.id }})"
+                                        >
+                                            Eliminar solicitud
+                                        </button>
+
+                                    </div>
+
+                                {% endif %}
+
+                            </article>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <!-- ESTADO VACÍO -->
+                    <div class="pqr-empty">
+
+                        <div class="pqr-empty-icon">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.7 8.7 0 0 1-3.4-.7L4 20l1.7-4.1A7.2 7.2 0 0 1 4 11.5 7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 8 7.5Z"/>
+                            </svg>
+
+                        </div>
+
+                        <span class="pqr-eyebrow">
+                            SIN REGISTROS
+                        </span>
+
+                        <h3>No hay solicitudes registradas</h3>
+
+                        <p>
+                            Cuando un cliente envíe una petición, queja,
+                            reclamo o sugerencia, aparecerá en esta sección.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- PIE INFORMATIVO DEL MÓDULO -->
+            <div class="pqr-bottom-info">
+
+                <span class="pqr-bottom-dot"></span>
+
+                Gestión de solicitudes · Deli Arepas JD
+
+            </div>
+
+        </main>
+
+
+        <!-- PIE DE PÁGINA GENERAL -->
+        <footer>
+            {% include 'deliapp/components/footer.html' %}
+        </footer>
+
+    </div>
+
+
+    <!-- JAVASCRIPT DEL MÓDULO PQRS -->
+    <script
+        src="{% static 'deliapp/js/gestion_pqr.js' %}"
+        defer
+    ></script>
+
 </body>
 </html>

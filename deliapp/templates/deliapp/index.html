@@ -4,22 +4,27 @@
 <html lang="es">
 
 <head>
+    <!-- Configuración de codificación y adaptación a diferentes dispositivos -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Define el color del navegador en dispositivos compatibles -->
     <meta name="theme-color" content="#492b1d">
 
+    <!-- Descripción de la página para los motores de búsqueda -->
     <meta name="description" content="Deli Arepas JD: disfruta el auténtico sabor colombiano con arepas artesanales, preparadas con maíz seleccionado y mucho sabor.">
 
+    <!-- Título que aparece en la pestaña del navegador -->
     <title>Deli Arepas JD | Artesanal y Delicioso</title>
 
-    <!-- Favicon -->
+    <!-- Favicon que identifica el sitio web en el navegador -->
     <link
         rel="icon"
         type="image/svg+xml"
         href="{% static 'deliapp/img/favicon.svg' %}?v=3"
     >
 
-    <!-- Hoja de estilos externa -->
+    <!-- Carga la hoja de estilos principal del proyecto -->
     <link
         rel="stylesheet"
         href="{% static 'deliapp/css/styles.css' %}"
@@ -30,39 +35,48 @@
 
     <!-- BARRA DE NAVEGACIÓN -->
     <header>
+        <!-- Inclusión del componente reutilizable de navegación -->
         {% include 'deliapp/components/navbar.html' %}
     </header>
 
     <main class="main">
 
         <!-- PORTADA PRINCIPAL -->
+        <!-- Sección inicial que presenta la identidad y los productos del negocio -->
         <section class="hero" id="inicio">
             <div class="glassCard">
 
+                <!-- Etiqueta que destaca la calidad de la materia prima -->
                 <span class="badge">
                     100% Maíz Seleccionado
                 </span>
 
+                <!-- Nombre principal del establecimiento -->
                 <h1 class="title">
                     DELI AREPAS
                 </h1>
 
+                <!-- Eslogan comercial de la empresa -->
                 <h2 class="subtitle">
                     Artesanal y Delicioso
                 </h2>
 
+                <!-- Descripción general de los productos ofrecidos -->
                 <p class="description">
                     Disfruta de la auténtica tradición colombiana con arepas doradas,
                     crujientes por fuera y generosamente rellenas por dentro.
                     Hechas a mano con amor y el mejor maíz.
                 </p>
 
+                <!-- Botones de navegación hacia otras secciones del sitio -->
                 <div class="heroButtons">
 
+                    <!-- Enlace que dirige al catálogo de productos -->
                     <a href="{% url 'menu' %}" class="btnPrimary">
                         Ver Productos
                     </a>
 
+                    <!-- Enlace interno que desplaza hacia la sección de historia -->
                     <a href="#nuestra-historia" class="btnSecondary">
                         Nuestra Historia
                     </a>
@@ -73,19 +87,23 @@
         </section>
 
         <!-- MISIÓN Y VISIÓN -->
+        <!-- Sección que presenta los principios y objetivos del negocio -->
         <section
             class="cimientosSection"
             id="nuestra-historia"
         >
 
+            <!-- Etiqueta descriptiva de la sección -->
             <div class="subtag">
                 Nuestros Cimientos
             </div>
 
+            <!-- Título principal de la sección -->
             <h2 class="sectionTitle">
                 Tradición y Compromiso
             </h2>
 
+            <!-- Contenedor que organiza las tarjetas informativas -->
             <div class="cardsGrid">
 
                 <!-- MISIÓN -->
@@ -93,16 +111,19 @@
 
                     <div class="cardHeader">
 
+                        <!-- Icono decorativo de la tarjeta -->
                         <div class="iconContainer" aria-hidden="true">
                             ◎
                         </div>
 
+                        <!-- Identificación de la misión empresarial -->
                         <h3 class="cardTitle">
                             Misión
                         </h3>
 
                     </div>
 
+                    <!-- Descripción del propósito y compromiso del negocio -->
                     <p class="cardText">
                         Ofrecer productos de excelente calidad, brindando a nuestros
                         clientes una experiencia deliciosa y un servicio confiable.
@@ -115,16 +136,19 @@
 
                     <div class="cardHeader">
 
+                        <!-- Icono decorativo de la tarjeta -->
                         <div class="iconContainer" aria-hidden="true">
                             👁
                         </div>
 
+                        <!-- Identificación de la visión empresarial -->
                         <h3 class="cardTitle">
                             Visión
                         </h3>
 
                     </div>
 
+                    <!-- Descripción de las metas y proyección futura de la empresa -->
                     <p class="cardText">
                         Ser reconocidos por nuestro sabor, calidad y excelente atención,
                         creciendo junto a nuestros clientes para llevar la arepa a nuevos
@@ -138,6 +162,7 @@
         </section>
 
         <!-- PETICIONES, QUEJAS Y RECLAMOS -->
+        <!-- Sección destinada a la comunicación entre los clientes y la empresa -->
         <section
             class="pqrSection"
             id="pqr"
@@ -148,14 +173,17 @@
                 <!-- INFORMACIÓN DE CONTACTO -->
                 <div class="pqrInfo">
 
+                    <!-- Identificación del módulo de atención al cliente -->
                     <div class="pqrTag">
                         Peticiones, Quejas y Reclamos
                     </div>
 
+                    <!-- Título de la sección de contacto -->
                     <h2 class="pqrTitle">
                         Contáctanos
                     </h2>
 
+                    <!-- Información sobre los canales de comunicación disponibles -->
                     <p class="pqrDesc">
                         Comunícate con nosotros para realizar tus pedidos, cotizar
                         eventos especiales o presentar cualquier petición, queja
@@ -163,6 +191,7 @@
                     </p>
 
                     <!-- TELÉFONO -->
+                    <!-- Presenta el número telefónico de atención al cliente -->
                     <div class="contactoItem">
 
                         <div class="contactoIcono" aria-hidden="true">
@@ -184,6 +213,7 @@
                     </div>
 
                     <!-- DIRECCIÓN -->
+                    <!-- Muestra la ubicación principal del establecimiento -->
                     <div class="contactoItem">
 
                         <div class="contactoIcono" aria-hidden="true">
@@ -207,6 +237,7 @@
                 </div>
 
                 <!-- FORMULARIO PQRS -->
+                <!-- Contenedor del formulario utilizado para recibir solicitudes -->
                 <div class="pqrCard">
 
                     <h3 class="formTitle">
@@ -214,9 +245,11 @@
                     </h3>
 
                     <!-- MENSAJES DE CONFIRMACIÓN O ERROR -->
+                    <!-- Verifica si Django tiene mensajes disponibles para mostrar -->
                     {% if messages %}
                         {% for message in messages %}
 
+                            <!-- Recorre los mensajes y asigna una clase según su categoría -->
                             <div
                                 class="alerta-pqr {% if message.tags == 'success' %}alerta-exito{% else %}alerta-error{% endif %}"
                                 role="alert"
@@ -227,17 +260,20 @@
                         {% endfor %}
                     {% endif %}
 
+                    <!-- Formulario que envía los datos mediante el método POST -->
                     <form
                         method="POST"
                         action="{% url 'inicio' %}#pqr"
                         class="pqrForm"
                     >
 
+                        <!-- Token de seguridad para validar las solicitudes del formulario -->
                         {% csrf_token %}
 
                         <!-- NOMBRE -->
                         <div class="formGroup">
 
+                            <!-- Etiqueta asociada al campo de nombre del formulario Django -->
                             <label
                                 class="formLabel"
                                 for="{{ form.nombre.id_for_label }}"
@@ -245,8 +281,10 @@
                                 Nombre Completo
                             </label>
 
+                            <!-- Renderiza el campo de nombre definido en el formulario -->
                             {{ form.nombre }}
 
+                            <!-- Comprueba si existen errores de validación en el campo -->
                             {% if form.nombre.errors %}
                                 <div class="formError" role="alert">
                                     {{ form.nombre.errors }}
@@ -258,6 +296,7 @@
                         <!-- CORREO O CELULAR -->
                         <div class="formGroup">
 
+                            <!-- Etiqueta del campo de información de contacto -->
                             <label
                                 class="formLabel"
                                 for="{{ form.contacto.id_for_label }}"
@@ -265,8 +304,10 @@
                                 Correo Electrónico o Celular
                             </label>
 
+                            <!-- Renderiza el campo de contacto definido en Django -->
                             {{ form.contacto }}
 
+                            <!-- Presenta los errores de validación del campo de contacto -->
                             {% if form.contacto.errors %}
                                 <div class="formError" role="alert">
                                     {{ form.contacto.errors }}
@@ -278,6 +319,7 @@
                         <!-- MENSAJE -->
                         <div class="formGroup">
 
+                            <!-- Etiqueta del campo donde el cliente escribe su solicitud -->
                             <label
                                 class="formLabel"
                                 for="{{ form.mensaje.id_for_label }}"
@@ -285,14 +327,17 @@
                                 ¿Cómo podemos ayudarte?
                             </label>
 
+                            <!-- Renderiza el área de texto definida en el formulario -->
                             {{ form.mensaje }}
 
+                            <!-- Muestra los errores generados durante la validación del mensaje -->
                             {% if form.mensaje.errors %}
                                 <div class="formError" role="alert">
                                     {{ form.mensaje.errors }}
                                 </div>
                             {% endif %}
 
+                            <!-- Información sobre la longitud permitida del mensaje -->
                             <small class="formHelp">
                                 Tu mensaje debe tener entre 10 y 200 caracteres.
                             </small>
@@ -300,6 +345,7 @@
                         </div>
 
                         <!-- BOTÓN -->
+                        <!-- Envía la información del formulario al servidor -->
                         <button
                             type="submit"
                             class="btnContactar"
@@ -317,6 +363,7 @@
 
     </main>
 
+    <!-- Inclusión del componente reutilizable del pie de página -->
     {% include 'deliapp/components/footer.html' %}
 
 </body>

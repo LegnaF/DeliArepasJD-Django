@@ -1,183 +1,673 @@
+
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
+    <!-- =====================================================
+         1. CONFIGURACIÓN GENERAL DEL DOCUMENTO
+    ====================================================== -->
+
+    <!-- Codificación de caracteres -->
     <meta charset="UTF-8">
+
+    <!-- Adaptación a dispositivos móviles -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Color de la barra del navegador -->
     <meta name="theme-color" content="#482817">
-    <meta name="description" content="Accede a tu cuenta de Deliarepas JD.">
 
-    <title>Iniciar sesión | Deliarepas JD</title>
+    <!-- Descripción de la página -->
+    <meta
+        name="description"
+        content="Accede a tu cuenta de Deli Arepas JD."
+    >
 
+    <!-- Título de la pestaña -->
+    <title>Iniciar sesión | Deli Arepas JD</title>
+
+
+    <!-- =====================================================
+         2. CARGA DE FUENTES TIPOGRÁFICAS
+    ====================================================== -->
+
+    <!-- Optimización de conexión con Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="{% static 'deliapp/css/login.css' %}">
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <!-- Fuentes utilizadas en el diseño -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================================
+         3. HOJA DE ESTILOS DEL INICIO DE SESIÓN
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="{% static 'deliapp/css/login.css' %}"
+    >
+
 </head>
+
+
 <body>
+
+<!-- =========================================================
+     4. CONTENEDOR PRINCIPAL DE AUTENTICACIÓN
+
+     Divide la pantalla en dos secciones:
+     - Presentación visual de Deli Arepas JD.
+     - Formulario de inicio de sesión.
+========================================================== -->
 
 <main class="authPage">
 
+
+    <!-- =====================================================
+         5. SECCIÓN VISUAL DE LA MARCA
+    ====================================================== -->
+
     <section class="authVisual">
+
+        <!-- Fondo decorativo -->
         <div class="visualBackground"></div>
+
+        <!-- Capa de contraste -->
         <div class="visualOverlay"></div>
 
-        <a href="{% url 'inicio' %}" class="visualLogo">
-            <img src="{% static 'deliapp/img/logo.jpeg' %}"
-                 alt="Logo Deliarepas JD"
-                 class="brandLogo">
-            <span class="logoFallback">JD</span>
 
-            <span class="brandName">
-                <strong>Deliarepas</strong>
-                <small>JD · SABOR AUTÉNTICO</small>
+        <!-- -------------------------------------------------
+             5.1 LOGOTIPO Y NOMBRE DEL NEGOCIO
+        -------------------------------------------------- -->
+
+        <a
+            href="{% url 'inicio' %}"
+            class="visualLogo"
+        >
+
+            <!-- Imagen oficial del negocio -->
+            <img
+                src="{% static 'deliapp/img/logo.jpeg' %}"
+                alt="Logo Deli Arepas JD"
+                class="brandLogo"
+            >
+
+            <!-- Identificador alternativo del logo -->
+            <span class="logoFallback">
+                JD
             </span>
+
+            <!-- Nombre y eslogan -->
+            <span class="brandName">
+
+                <strong>Deli Arepas</strong>
+
+                <small>
+                    JD · SABOR TRADICIONAL
+                </small>
+
+            </span>
+
         </a>
 
-        <div class="visualContent">
-            <span class="visualEyebrow">EL AUTÉNTICO SABOR DE CASA</span>
 
+        <!-- -------------------------------------------------
+             5.2 PRESENTACIÓN DEL NEGOCIO
+        -------------------------------------------------- -->
+
+        <div class="visualContent">
+
+            <!-- Frase destacada -->
+            <span class="visualEyebrow">
+                EL AUTÉNTICO SABOR DE CASA
+            </span>
+
+            <!-- Título principal -->
             <h1>
                 Una tradición
                 <span>que se disfruta.</span>
             </h1>
 
+            <!-- Descripción de la marca -->
             <p>
                 Cada arepa tiene una historia, cada preparación
                 tiene un toque especial. Bienvenido a nuestra
-                familia Deliarepas JD.
+                familia Deli Arepas JD.
             </p>
 
+
+            <!-- Elementos decorativos -->
             <div class="visualDecoration">
-                <span></span><span></span><span></span>
+
+                <span></span>
+                <span></span>
+                <span></span>
+
             </div>
 
+
+            <!-- Característica del negocio -->
             <div class="visualFeature">
-                <span class="featureIcon">JD</span>
+
+                <span class="featureIcon">
+                    JD
+                </span>
+
                 <div>
-                    <strong>Calidad y tradición</strong>
-                    <small>El sabor que nos representa.</small>
+
+                    <strong>
+                        Calidad y tradición
+                    </strong>
+
+                    <small>
+                        El sabor que nos representa.
+                    </small>
+
                 </div>
+
             </div>
+
         </div>
+
+
+        <!-- -------------------------------------------------
+             5.3 PIE DE LA SECCIÓN VISUAL
+        -------------------------------------------------- -->
 
         <div class="visualFooter">
-            <span>DELIAREPAS JD</span>
-            <span>Tradición y sabor en cada arepa</span>
+
+            <span>DELI AREPAS JD</span>
+
+            <span>
+                Tradición y sabor en cada arepa
+            </span>
+
         </div>
+
     </section>
 
+
+
+    <!-- =====================================================
+         6. SECCIÓN DEL FORMULARIO DE AUTENTICACIÓN
+    ====================================================== -->
+
     <section class="authFormSection">
+
         <div class="authFormContainer">
 
-            <a href="{% url 'inicio' %}" class="backLink">
-                <span>←</span> Volver al inicio
+
+            <!-- -------------------------------------------------
+                 6.1 ENLACE PARA REGRESAR AL INICIO
+            -------------------------------------------------- -->
+
+            <a
+                href="{% url 'inicio' %}"
+                class="backLink"
+            >
+
+                <span>←</span>
+
+                Volver al inicio
+
             </a>
 
+
+
+            <!-- -------------------------------------------------
+                 6.2 ENCABEZADO DEL FORMULARIO
+            -------------------------------------------------- -->
+
             <div class="formHeading">
-                <span class="formEyebrow">BIENVENIDO DE NUEVO</span>
-                <h2>Inicia sesión</h2>
-                <p>Ingresa tu correo electrónico y contraseña para acceder.</p>
+
+                <span class="formEyebrow">
+                    BIENVENIDO DE NUEVO
+                </span>
+
+                <h2>
+                    Inicia sesión
+                </h2>
+
+                <p>
+                    Ingresa tu correo electrónico y contraseña
+                    para acceder a tu cuenta.
+                </p>
+
             </div>
 
+
+
+            <!-- =================================================
+                 7. MENSAJES DEL SISTEMA DJANGO
+
+                 Muestra notificaciones de éxito, advertencia
+                 o error enviadas desde las vistas.
+            ================================================== -->
+
             {% if messages %}
+
                 <div class="messagesContainer">
+
                     {% for message in messages %}
-                        <div class="message message-{{ message.tags }}" role="alert">
+
+                        <div
+                            class="message message-{{ message.tags }}"
+                            role="alert"
+                        >
+
                             {{ message }}
+
                         </div>
+
                     {% endfor %}
+
                 </div>
+
             {% endif %}
 
-            <form method="POST"
-                  action="{{ request.get_full_path }}"
-                  class="authForm">
+
+
+            <!-- =================================================
+                 8. AVISO DE BLOQUEO TEMPORAL
+
+                 Se muestra cuando se alcanzan cinco intentos
+                 fallidos de autenticación.
+
+                 El servidor proporciona los segundos restantes.
+                 El contador se actualiza desde login.js.
+            ================================================== -->
+
+            {% if bloqueo_activo %}
+
+                <div
+                    class="loginLockNotice"
+                    id="loginLockNotice"
+                    role="alert"
+                    aria-live="assertive"
+                    data-segundos="{{ bloqueo_segundos }}"
+                >
+
+                    <div class="loginLockIcon" aria-hidden="true">
+                        🔒
+                    </div>
+
+                    <!-- Mensaje solicitado -->
+                    <strong>
+                        {{ mensaje_bloqueo }}
+                    </strong>
+
+
+                    <!-- Explicación del bloqueo -->
+                    <p>
+                        Por seguridad, el acceso está temporalmente
+                        suspendido.
+                    </p>
+
+
+                    <!-- Etiqueta del contador -->
+                    <span class="loginLockLabel">
+                        Tiempo restante
+                    </span>
+
+
+                    <!-- Contador regresivo -->
+                    <div
+                        class="loginLockTimer"
+                        id="contador-bloqueo"
+                    >
+                        15:00
+                    </div>
+
+
+                    <!-- Información adicional -->
+                    <small>
+                        Cuando el contador llegue a cero podrás
+                        volver a intentarlo.
+                    </small>
+
+                </div>
+
+            {% endif %}
+
+
+
+            <!-- =================================================
+                 9. FORMULARIO PRINCIPAL DE INICIO DE SESIÓN
+
+                 Envía las credenciales mediante POST.
+                 Django valida los datos en auth_views.py.
+            ================================================== -->
+
+            <form
+                method="POST"
+                action="{{ request.get_full_path }}"
+                class="authForm"
+                id="loginForm"
+            >
+
+                <!-- Protección contra solicitudes CSRF -->
                 {% csrf_token %}
 
+
+                <!-- -------------------------------------------------
+                     9.1 CONSERVAR EL DESTINO DE NAVEGACIÓN
+
+                     Permite regresar a la página que solicitó
+                     autenticación después de iniciar sesión.
+                -------------------------------------------------- -->
+
+                {% if next %}
+
+                    <input
+                        type="hidden"
+                        name="next"
+                        value="{{ next }}"
+                    >
+
+                {% endif %}
+
+
+
+                <!-- =================================================
+                     10. CAMPO DE CORREO ELECTRÓNICO
+                ================================================== -->
+
                 <div class="formGroup">
-                    <label for="email">Correo electrónico</label>
+
+                    <label for="email">
+                        Correo electrónico
+                    </label>
 
                     <div class="inputWrapper">
+
+
+                        <!-- Icono del correo -->
                         <span class="inputIcon">
+
                             <svg viewBox="0 0 24 24" fill="none">
-                                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+
+                                <rect
+                                    x="3"
+                                    y="5"
+                                    width="18"
+                                    height="14"
+                                    rx="2"
+                                ></rect>
+
                                 <path d="M3 7l9 6 9-6"></path>
+
                             </svg>
+
                         </span>
 
+
+                        <!-- Entrada del correo -->
                         <input
                             type="email"
                             id="email"
                             name="email"
                             placeholder="correo@ejemplo.com"
                             autocomplete="email"
+                            value="{{ email_bloqueado|default:'' }}"
+                            {% if bloqueo_activo %}disabled{% endif %}
                             required
-                            autofocus>
+                            autofocus
+                        >
+
                     </div>
+
                 </div>
 
+
+
+                <!-- =================================================
+                     11. CAMPO DE CONTRASEÑA
+                ================================================== -->
+
                 <div class="formGroup">
+
+
+                    <!-- Etiqueta y recuperación de contraseña -->
                     <div class="labelRow">
-                        <label for="password">Contraseña</label>
-                        <a href="{% url 'password_reset' %}" class="forgotLink">
+
+                        <label for="password">
+                            Contraseña
+                        </label>
+
+                        <a
+                            href="{% url 'password_reset' %}"
+                            class="forgotLink"
+                        >
                             ¿Olvidaste tu contraseña?
                         </a>
+
                     </div>
 
+
+                    <!-- Contenedor de la contraseña -->
                     <div class="passwordWrapper">
+
+
+                        <!-- Icono de seguridad -->
                         <span class="inputIcon">
+
                             <svg viewBox="0 0 24 24" fill="none">
-                                <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+
+                                <rect
+                                    x="4"
+                                    y="10"
+                                    width="16"
+                                    height="11"
+                                    rx="2"
+                                ></rect>
+
                                 <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+
                             </svg>
+
                         </span>
 
+
+                        <!-- Entrada de contraseña -->
                         <input
                             type="password"
                             id="password"
                             name="password"
                             placeholder="Escribe tu contraseña"
                             autocomplete="current-password"
-                            required>
+                            {% if bloqueo_activo %}disabled{% endif %}
+                            required
+                        >
 
+
+                        <!-- Botón para mostrar u ocultar contraseña -->
                         <button
                             type="button"
                             class="togglePassword"
                             data-target="password"
                             aria-label="Mostrar contraseña"
-                            aria-pressed="false">
-                        </button>
+                            aria-pressed="false"
+                            {% if bloqueo_activo %}disabled{% endif %}
+                        ></button>
+
                     </div>
+
                 </div>
 
-                <button type="submit" class="submitButton">
-                    <span>Ingresar a mi cuenta</span>
+
+
+                <!-- =================================================
+                     12. ERRORES DE VALIDACIÓN
+
+                     Presenta los errores devueltos por Django
+                     cuando las credenciales no son correctas.
+
+                     Se ocultan mientras existe un bloqueo activo.
+                ================================================== -->
+
+                {% if form.errors and not bloqueo_activo %}
+
+                    <div class="messagesContainer">
+
+
+                        <!-- Errores de campos individuales -->
+                        {% for field in form %}
+
+                            {% for error in field.errors %}
+
+                                <div
+                                    class="message message-error"
+                                    role="alert"
+                                >
+
+                                    {{ error }}
+
+                                </div>
+
+                            {% endfor %}
+
+                        {% endfor %}
+
+
+                        <!-- Errores generales del formulario -->
+                        {% for error in form.non_field_errors %}
+
+                            <div
+                                class="message message-error"
+                                role="alert"
+                            >
+
+                                {{ error }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+
+
+                <!-- =================================================
+                     13. BOTÓN DE AUTENTICACIÓN
+
+                     Se desactiva cuando el servidor informa
+                     que existe un bloqueo temporal.
+                ================================================== -->
+
+                <button
+                    type="submit"
+                    class="submitButton"
+                    {% if bloqueo_activo %}disabled{% endif %}
+                >
+
+                    <span>
+
+                        {% if bloqueo_activo %}
+
+                            Acceso temporalmente bloqueado
+
+                        {% else %}
+
+                            Ingresar a mi cuenta
+
+                        {% endif %}
+
+                    </span>
+
+
+                    <!-- Icono de acceso -->
                     <svg viewBox="0 0 24 24" fill="none">
+
                         <path d="M5 12h14M13 6l6 6-6 6"></path>
+
                     </svg>
+
                 </button>
+
             </form>
 
+
+
+            <!-- =================================================
+                 14. ENLACE PARA REGISTRAR UNA CUENTA
+            ================================================== -->
+
             <div class="registerPrompt">
-                <span>¿Todavía no tienes una cuenta?</span>
-                <a href="{% url 'register' %}">Crear una cuenta</a>
+
+                <span>
+                    ¿Todavía no tienes una cuenta?
+                </span>
+
+                <a href="{% url 'register' %}">
+                    Crear una cuenta
+                </a>
+
             </div>
 
+
+
+            <!-- =================================================
+                 15. PIE DE LA SECCIÓN DEL FORMULARIO
+            ================================================== -->
+
             <div class="formBottom">
+
                 <div class="bottomBrand">
-                    <span class="bottomBrandMark">JD</span>
-                    DELIAREPAS JD
+
+                    <span class="bottomBrandMark">
+                        JD
+                    </span>
+
+                    DELI AREPAS JD
+
                 </div>
-                <span>Calidad y tradición</span>
+
+                <span>
+                    Calidad y tradición
+                </span>
+
             </div>
 
         </div>
+
     </section>
 
 </main>
 
-<script src="{% static 'deliapp/js/login.js' %}" defer></script>
+
+
+<!-- =========================================================
+     16. ARCHIVO JAVASCRIPT EXTERNO
+
+     Toda la lógica del login se administra desde login.js:
+
+     - Mostrar y ocultar contraseña.
+     - Actualizar iconos.
+     - Detectar problemas con el logo.
+     - Controlar el contador del bloqueo.
+     - Desactivar el formulario mientras dure el bloqueo.
+
+     No se incluye JavaScript directamente en este HTML.
+========================================================== -->
+
+<script
+    src="{% static 'deliapp/js/login.js' %}"
+    defer
+></script>
+
+
 </body>
 </html>
