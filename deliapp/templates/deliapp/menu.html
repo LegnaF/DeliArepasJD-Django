@@ -367,15 +367,25 @@
                         <!-- Token de seguridad de Django para el envío de datos -->
                         {% csrf_token %}
 
-                        <!-- Campo para ingresar el nombre completo del cliente -->
+                        <!-- Campo para ingresar el nombre del cliente -->
                         <input
                             type="text"
                             id="nombreCliente"
                             name="nombre"
-                            placeholder="Nombre completo *"
-                            maxlength="150"
-                            autocomplete="name"
-                            value="{% if request.user.is_authenticated %}{{ request.user.get_full_name|default:request.user.username }}{% endif %}"
+                            placeholder="Nombre *"
+                            autocomplete="given-name"
+                            value="{% if request.user.is_authenticated %}{{ request.user.first_name|default:request.user.username }}{% endif %}"
+                            required
+                        >
+
+                        <!-- Campo para ingresar el apellido del cliente -->
+                        <input
+                            type="text"
+                            id="apellidoCliente"
+                            name="apellido"
+                            placeholder="Apellido *"
+                            autocomplete="family-name"
+                            value="{% if request.user.is_authenticated %}{{ request.user.last_name }}{% endif %}"
                             required
                         >
 
@@ -385,7 +395,6 @@
                             id="telefonoCliente"
                             name="telefono"
                             placeholder="Teléfono / celular *"
-                            maxlength="30"
                             autocomplete="tel"
                             required
                         >
@@ -396,7 +405,6 @@
                             id="direccionCliente"
                             name="direccion"
                             placeholder="Dirección de entrega *"
-                            maxlength="250"
                             autocomplete="street-address"
                             required
                         >

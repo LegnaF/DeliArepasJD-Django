@@ -1750,3 +1750,145 @@ button {
         transition-duration: .01ms !important;
     }
 }
+
+
+/* =====================================================
+   VISIBILIDAD DE CONTRASEÑAS
+   DELI AREPAS JD
+===================================================== */
+
+/* Ocultar el botón nativo de revelar contraseña en Edge / IE */
+.passwordWrapper input::-ms-reveal,
+.passwordWrapper input::-ms-clear {
+    display: none;
+}
+
+/* Contenedor del campo de contraseña */
+.passwordWrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+/* Espacio para el candado a la izquierda y el ojo a la derecha */
+.passwordWrapper input {
+    width: 100%;
+    padding-left: 55px;
+    padding-right: 54px;
+}
+
+/* Icono decorativo de seguridad (candado a la izquierda) */
+.passwordWrapper .inputIcon {
+    position: absolute;
+    left: 19px;
+    right: auto;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 21px;
+    height: 21px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+.passwordWrapper .inputIcon svg {
+    width: 100%;
+    height: 100%;
+
+    stroke: #9c8b7c;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Botón interactivo del ojo (único icono a la derecha) */
+.passwordWrapper .togglePassword {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 38px;
+    height: 38px;
+    padding: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 12px;
+
+    background: transparent;
+    color: #806b5b;
+
+    cursor: pointer;
+    z-index: 5;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Tamaño y apariencia de los iconos */
+.passwordWrapper .togglePassword svg {
+    display: block;
+    width: 21px;
+    height: 21px;
+
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    pointer-events: none;
+}
+
+/* Respeta el atributo hidden de los SVG */
+.passwordWrapper .togglePassword svg[hidden] {
+    display: none !important;
+}
+
+/* Efecto visual al pasar el cursor */
+.passwordWrapper .togglePassword:hover {
+    background: #fff1e3;
+    color: var(--orange-dark);
+}
+
+/* Efecto al presionar */
+.passwordWrapper .togglePassword:active {
+    transform: translateY(-50%) scale(0.92);
+}
+
+/* Indicador de navegación por teclado */
+.passwordWrapper .togglePassword:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+}
+
+/* Adaptación para dispositivos móviles */
+@media (max-width: 600px) {
+
+    .passwordWrapper .togglePassword {
+        width: 34px;
+        height: 34px;
+        right: 8px;
+    }
+
+    .passwordWrapper .inputIcon {
+        left: 16px;
+    }
+
+    .passwordWrapper input {
+        padding-left: 48px;
+        padding-right: 48px;
+    }
+
+}

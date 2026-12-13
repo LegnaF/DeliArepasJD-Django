@@ -17,6 +17,12 @@
     <!-- Título que aparece en la pestaña del navegador -->
     <title>Deli Arepas JD | Artesanal y Delicioso</title>
 
+    <!-- Carga la hoja de estilos principal del proyecto -->
+    <link
+        rel="stylesheet"
+        href="{% static 'deliapp/css/styles.css' %}"
+    >
+
     <!-- Favicon que identifica el sitio web en el navegador -->
     <link
         rel="icon"
@@ -24,26 +30,153 @@
         href="{% static 'deliapp/img/favicon.svg' %}?v=3"
     >
 
-    <!-- Carga la hoja de estilos principal del proyecto -->
-    <link
-        rel="stylesheet"
-        href="{% static 'deliapp/css/styles.css' %}"
-    >
 </head>
 
 <body>
 
-    <!-- BARRA DE NAVEGACIÓN -->
+    <!-- =====================================================
+         BARRA DE NAVEGACIÓN
+    ====================================================== -->
+
     <header>
+
         <!-- Inclusión del componente reutilizable de navegación -->
         {% include 'deliapp/components/navbar.html' %}
+
     </header>
+
+
+    <!-- =====================================================
+         NOTIFICACIONES GENERALES DE LA PÁGINA DE INICIO
+    ====================================================== -->
+
+    <!--
+        Este bloque presenta los mensajes generales del sistema,
+        como bienvenida, inicio de sesión y cierre de sesión.
+
+        Para aparecer aquí, cada mensaje debe tener la etiqueta
+        adicional "inicio" desde las vistas de Django.
+
+        Las notificaciones cuentan con:
+        - Contador de notificaciones activas.
+        - Tiempo restante de visualización.
+        - Barra de progreso.
+        - Desaparición automática.
+    -->
+
+    {% if messages %}
+
+        <div
+            class="notificaciones-inicio"
+            id="notificacionesInicio"
+            aria-live="polite"
+            aria-relevant="additions removals"
+        >
+
+            <!-- Encabezado y contador de notificaciones -->
+            <div class="notificaciones-encabezado">
+
+                <span class="notificaciones-titulo">
+                    Notificaciones
+                </span>
+
+                <span
+                    class="contador-notificaciones"
+                    id="contadorNotificaciones"
+                    aria-label="Cantidad de notificaciones activas"
+                >
+                    0
+                </span>
+
+            </div>
+
+
+            <!-- Recorrido de los mensajes almacenados por Django -->
+            {% for message in messages %}
+
+                <!-- Solamente se muestran aquí los mensajes generales -->
+                {% if "inicio" in message.extra_tags|default:"" %}
+
+                    <div
+                        class="notificacion-inicio
+                        {% if 'success' in message.tags %}
+                            notificacion-exito
+                        {% elif 'error' in message.tags %}
+                            notificacion-error
+                        {% else %}
+                            notificacion-info
+                        {% endif %}"
+                        role="status"
+                        data-duracion="7000"
+                    >
+
+                        <!-- Icono que representa el tipo de notificación -->
+                        <span
+                            class="notificacion-icono"
+                            aria-hidden="true"
+                        >
+
+                            {% if 'success' in message.tags %}
+                                ✓
+                            {% elif 'error' in message.tags %}
+                                !
+                            {% else %}
+                                i
+                            {% endif %}
+
+                        </span>
+
+
+                        <!-- Texto principal de la notificación -->
+                        <span class="notificacion-texto">
+                            {{ message }}
+                        </span>
+
+
+                        <!-- Contador regresivo de la notificación -->
+                        <span
+                            class="notificacion-tiempo"
+                            aria-hidden="true"
+                        >
+                            7 s
+                        </span>
+
+
+                        <!-- Barra visual que indica el tiempo restante -->
+                        <span
+                            class="notificacion-progreso"
+                            aria-hidden="true"
+                        ></span>
+
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         CONTENIDO PRINCIPAL DE LA PÁGINA
+    ====================================================== -->
 
     <main class="main">
 
-        <!-- PORTADA PRINCIPAL -->
-        <!-- Sección inicial que presenta la identidad y los productos del negocio -->
+
+        <!-- =====================================================
+             PORTADA PRINCIPAL
+        ====================================================== -->
+
+        <!--
+            Sección inicial que presenta la identidad,
+            los valores y los productos del negocio.
+        -->
+
         <section class="hero" id="inicio">
+
             <div class="glassCard">
 
                 <!-- Etiqueta que destaca la calidad de la materia prima -->
@@ -84,9 +217,14 @@
                 </div>
 
             </div>
+
         </section>
 
-        <!-- MISIÓN Y VISIÓN -->
+
+        <!-- =====================================================
+             MISIÓN Y VISIÓN
+        ====================================================== -->
+
         <!-- Sección que presenta los principios y objetivos del negocio -->
         <section
             class="cimientosSection"
@@ -105,6 +243,7 @@
 
             <!-- Contenedor que organiza las tarjetas informativas -->
             <div class="cardsGrid">
+
 
                 <!-- MISIÓN -->
                 <article class="infoCard">
@@ -130,6 +269,7 @@
                     </p>
 
                 </article>
+
 
                 <!-- VISIÓN -->
                 <article class="infoCard">
@@ -161,14 +301,23 @@
 
         </section>
 
-        <!-- PETICIONES, QUEJAS Y RECLAMOS -->
-        <!-- Sección destinada a la comunicación entre los clientes y la empresa -->
+
+        <!-- =====================================================
+             PETICIONES, QUEJAS Y RECLAMOS (PQR)
+        ====================================================== -->
+
+        <!--
+            Sección destinada a la comunicación entre
+            los clientes y la empresa.
+        -->
+
         <section
             class="pqrSection"
             id="pqr"
         >
 
             <div class="pqrContainer">
+
 
                 <!-- INFORMACIÓN DE CONTACTO -->
                 <div class="pqrInfo">
@@ -189,6 +338,7 @@
                         eventos especiales o presentar cualquier petición, queja
                         o reclamo relacionado con nuestros productos y servicios.
                     </p>
+
 
                     <!-- TELÉFONO -->
                     <!-- Presenta el número telefónico de atención al cliente -->
@@ -211,6 +361,7 @@
                         </div>
 
                     </div>
+
 
                     <!-- DIRECCIÓN -->
                     <!-- Muestra la ubicación principal del establecimiento -->
@@ -236,7 +387,11 @@
 
                 </div>
 
-                <!-- FORMULARIO PQRS -->
+
+                <!-- =====================================================
+                     FORMULARIO PQR
+                ====================================================== -->
+
                 <!-- Contenedor del formulario utilizado para recibir solicitudes -->
                 <div class="pqrCard">
 
@@ -244,23 +399,51 @@
                         Envíanos un mensaje
                     </h3>
 
-                    <!-- MENSAJES DE CONFIRMACIÓN O ERROR -->
-                    <!-- Verifica si Django tiene mensajes disponibles para mostrar -->
+
+                    <!--
+                        MENSAJES EXCLUSIVOS DE PQR
+
+                        Este apartado muestra los mensajes que NO tienen
+                        la etiqueta adicional "inicio".
+
+                        De esta manera, las notificaciones de bienvenida,
+                        inicio de sesión y cierre de sesión no aparecen
+                        dentro del formulario de atención al cliente.
+                    -->
+
                     {% if messages %}
+
                         {% for message in messages %}
 
-                            <!-- Recorre los mensajes y asigna una clase según su categoría -->
-                            <div
-                                class="alerta-pqr {% if message.tags == 'success' %}alerta-exito{% else %}alerta-error{% endif %}"
-                                role="alert"
-                            >
-                                {{ message }}
-                            </div>
+                            {% if "inicio" not in message.extra_tags|default:"" %}
+
+                                <!-- Mensaje de confirmación o error de PQR -->
+                                <div
+                                    class="alerta-pqr
+                                    {% if 'success' in message.tags %}
+                                        alerta-exito
+                                    {% else %}
+                                        alerta-error
+                                    {% endif %}"
+                                    role="alert"
+                                >
+
+                                    {{ message }}
+
+                                </div>
+
+                            {% endif %}
 
                         {% endfor %}
+
                     {% endif %}
 
-                    <!-- Formulario que envía los datos mediante el método POST -->
+
+                    <!--
+                        FORMULARIO QUE ENVÍA LOS DATOS MEDIANTE POST
+                        Y PROTEGE LA SOLICITUD CON EL TOKEN CSRF.
+                    -->
+
                     <form
                         method="POST"
                         action="{% url 'inicio' %}#pqr"
@@ -269,6 +452,7 @@
 
                         <!-- Token de seguridad para validar las solicitudes del formulario -->
                         {% csrf_token %}
+
 
                         <!-- NOMBRE -->
                         <div class="formGroup">
@@ -281,6 +465,7 @@
                                 Nombre Completo
                             </label>
 
+
                             <!-- Renderiza el campo de nombre definido en el formulario -->
                             {{ form.nombre }}
 
@@ -292,6 +477,7 @@
                             {% endif %}
 
                         </div>
+
 
                         <!-- CORREO O CELULAR -->
                         <div class="formGroup">
@@ -315,6 +501,7 @@
                             {% endif %}
 
                         </div>
+
 
                         <!-- MENSAJE -->
                         <div class="formGroup">
@@ -344,6 +531,7 @@
 
                         </div>
 
+
                         <!-- BOTÓN -->
                         <!-- Envía la información del formulario al servidor -->
                         <button
@@ -363,8 +551,28 @@
 
     </main>
 
+
+    <!-- =====================================================
+         PIE DE PÁGINA
+    ====================================================== -->
+
     <!-- Inclusión del componente reutilizable del pie de página -->
     {% include 'deliapp/components/footer.html' %}
+
+
+    <!-- =====================================================
+         JAVASCRIPT DE NOTIFICACIONES
+    ====================================================== -->
+
+    <!--
+        Controla el contador, la cuenta regresiva,
+        la barra de progreso y la desaparición automática.
+    -->
+
+    <script
+        src="{% static 'deliapp/js/notificaciones.js' %}"
+        defer
+    ></script>
 
 </body>
 </html>

@@ -1,19 +1,33 @@
+
 """
 MODELOS DE DATOS - DELI AREPAS JD
 Aplicación: deliapp
 
-Este archivo define las tablas, relaciones, campos y validaciones
-que utiliza el sistema para administrar clientes, productos,
-pedidos, usuarios y peticiones, quejas y reclamos (PQR).
+Este archivo define los modelos y validaciones principales:
+- Perfiles de usuarios.
+- Clientes.
+- Productos.
+- Pedidos.
+- Detalles de pedidos.
+- Usuarios históricos.
+- Peticiones, quejas y reclamos (PQR).
 
 IMPORTANTE:
-- Los validadores se ejecutan mediante full_clean(), ModelForm y save().
-- Ningún campo de nombre (clientes, usuarios, PQR ni productos) permite números.
-- Los límites de caracteres también se definen en los campos del modelo.
+- full_clean() ejecuta las validaciones de los modelos.
+- save() ejecuta full_clean() antes de guardar.
+- Las contraseñas originales se validan antes de generar su hash.
+- Nunca se debe guardar una contraseña en texto plano.
+- Nombre y apellido son campos independientes.
+- El hash de contraseña necesita espacio suficiente para almacenarse.
 """
+
+# ============================================================
+# 1. IMPORTACIONES
+# ============================================================
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
+
 from django.core.validators import (
     FileExtensionValidator,
     MinLengthValidator,
@@ -23,50 +37,50 @@ from django.core.validators import (
     RegexValidator,
     validate_email,
 )
+
 from django.db import models
 
 
 # ============================================================
-# 1. VALIDADORES GENERALES
+# 2. VALIDADORES GENERALES
 # ============================================================
 
-# Valida nombres personales.
 # Permite letras, tildes, ñ, espacios, apóstrofes y guiones.
-# Prohíbe terminantemente números y símbolos especiales.
+# No permite números ni símbolos especiales.
+
 VALIDAR_NOMBRE = RegexValidator(
     regex=r"^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:[ '\-][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*$",
     message=(
-        "Escribe un nombre válido. No se permiten números ni símbolos especiales; "
-        "solo letras, tildes, espacios, apóstrofes y guiones."
+        "Escribe un nombre o apellido válido. "
+        "Solo se permiten letras, tildes, espacios, "
+        "apóstrofes y guiones."
     )
 )
 
 
-# Valida nombres de productos.
-# Permite letras, tildes, espacios y signos comerciales básicos sin números.
+# Validador para nombres comerciales de productos.
 VALIDAR_NOMBRE_PRODUCTO = RegexValidator(
     regex=r"^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ '\-.,()]*$",
     message=(
-        "El nombre del producto no puede contener números ni caracteres no permitidos."
+        "El nombre del producto no puede contener números "
+        "ni caracteres no permitidos."
     )
 )
 
 
-def validar_sin_numeros(valor, mensaje="Este campo no permite números."):
-    """
-    Rechaza cualquier texto que contenga al menos un dígito numérico (0-9).
-    """
+def validar_sin_numeros(
+    valor,
+    mensaje="Este campo no permite números."
+):
+    """Comprueba que un texto no contenga números."""
+
     texto = str(valor or "")
+
     if any(caracter.isdigit() for caracter in texto):
         raise ValidationError(mensaje)
 
 
-# Valida teléfonos colombianos e internacionales.
-# Colombia:
-# - Móviles: 10 dígitos que comienzan por 3.
-# - Fijos: 10 dígitos con indicativo 60.
-# Internacional:
-# - Formato E.164, comenzando por + y con máximo 15 dígitos.
+# Teléfonos colombianos e internacionales.
 VALIDAR_TELEFONO = RegexValidator(
     regex=r"^(?:3[0-9]{9}|60[0-9]{8}|\+[1-9][0-9]{7,14})$",
     message=(
@@ -76,18 +90,17 @@ VALIDAR_TELEFONO = RegexValidator(
 )
 
 
-# Valida categorías del catálogo.
-# Permite letras, tildes, espacios y guiones (sin números).
+# Categorías de productos.
 VALIDAR_CATEGORIA = RegexValidator(
     regex=r"^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:[ '\-][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*$",
-    message="La categoría solo permite letras, tildes y espacios (sin números)."
+    message=(
+        "La categoría solo permite letras, tildes y espacios "
+        "(sin números)."
+    )
 )
 
 
-# Valida los valores monetarios del sistema.
-# Mínimo: $1.
-# Máximo: $99.999.999 (8 dígitos).
-# Los valores se manejan en pesos colombianos sin decimales.
+# Validación de precios en pesos colombianos.
 VALIDAR_PRECIO = [
     MinValueValidator(
         1,
@@ -100,29 +113,34 @@ VALIDAR_PRECIO = [
 ]
 
 
+# ============================================================
+# 3. VALIDACIÓN DE CORREO
+# ============================================================
 
 def validar_correo(valor):
     """
-    Valida que el correo electrónico:
+    Comprueba que el correo:
     - Sea obligatorio.
     - Tenga mínimo 8 caracteres.
-    - No supere los 30 caracteres.
-    - Tenga una estructura válida.
+    - No supere 50 caracteres.
+    - Tenga un formato válido.
     """
 
     correo = str(valor or "").strip()
 
     if not correo:
-        raise ValidationError("El correo electrónico es obligatorio.")
+        raise ValidationError(
+            "El correo electrónico es obligatorio."
+        )
 
     if len(correo) < 8:
         raise ValidationError(
             "El correo electrónico debe contener mínimo 8 caracteres."
         )
 
-    if len(correo) > 30:
+    if len(correo) > 50:
         raise ValidationError(
-            "El correo electrónico no puede superar los 30 caracteres."
+            "El correo electrónico no puede superar los 50 caracteres."
         )
 
     try:
@@ -131,28 +149,82 @@ def validar_correo(valor):
         raise ValidationError(
             "Ingresa un correo electrónico con un formato válido."
         )
-    
+
+
+# ============================================================
+# 4. VALIDACIÓN DE CONTRASEÑA ORIGINAL
+# ============================================================
+
+def validar_contrasena(valor):
+    """
+    Valida la contraseña original que escribe la persona.
+
+    Límites:
+    - Mínimo 3 caracteres.
+    - Máximo 30 caracteres.
+
+    IMPORTANTE:
+    Esta función valida la contraseña original.
+    No debe aplicarse al hash almacenado en la base de datos.
+    """
+
+    contrasena = str(valor or "")
+
+    if not contrasena:
+        raise ValidationError(
+            "La contraseña es obligatoria."
+        )
+
+    if len(contrasena) < 3:
+        raise ValidationError(
+            "La contraseña debe contener mínimo 3 caracteres."
+        )
+
+    if len(contrasena) > 30:
+        raise ValidationError(
+            "La contraseña no puede superar los 30 caracteres."
+        )
+
+
+# ============================================================
+# 5. VALIDACIÓN DE CONTACTO PQR
+# ============================================================
+
 def validar_contacto_pqr(valor):
     """
-    Permite utilizar un correo electrónico o un teléfono
-    como medio de contacto para registrar una PQR.
+    Permite:
+    - Correo electrónico de 8 a 30 caracteres.
+    - Teléfono colombiano o internacional válido.
     """
 
     contacto = str(valor or "").strip()
 
     if not contacto:
-        raise ValidationError("El contacto es obligatorio.")
+        raise ValidationError(
+            "El contacto es obligatorio."
+        )
 
     if "@" in contacto:
+        if len(contacto) > 30:
+            raise ValidationError(
+                "El correo de contacto no puede superar los 30 caracteres."
+            )
+
         validar_correo(contacto)
+
     else:
         VALIDAR_TELEFONO(contacto)
 
 
+# ============================================================
+# 6. VALIDACIÓN DE TEXTOS
+# ============================================================
+
 def validar_texto_sin_controles(valor):
     """
-    Evita caracteres de control invisibles que pueden
-    ocasionar problemas al procesar o mostrar textos.
+    Impide caracteres de control invisibles.
+
+    Permite saltos de línea, retornos de carro y tabulaciones.
     """
 
     if valor is None:
@@ -167,13 +239,12 @@ def validar_texto_sin_controles(valor):
         )
 
 
-def validar_tamano_imagen(archivo):
-    """
-    Comprueba que una imagen no supere los 5 MB.
+# ============================================================
+# 7. VALIDACIÓN DE IMÁGENES
+# ============================================================
 
-    Esta validación controla el tamaño del archivo.
-    La extensión permitida se comprueba por separado.
-    """
+def validar_tamano_imagen(archivo):
+    """Impide subir imágenes superiores a 5 MB."""
 
     limite_bytes = 5 * 1024 * 1024
 
@@ -184,13 +255,11 @@ def validar_tamano_imagen(archivo):
 
 
 # ============================================================
-# 2. ENUMERACIONES
+# 8. ENUMERACIONES Y ESTADOS
 # ============================================================
 
 class PedidoEstado(models.TextChoices):
-    """
-    Define los estados que puede tener un pedido.
-    """
+    """Estados permitidos para un pedido."""
 
     PENDIENTE = "PENDIENTE", "Pendiente"
     EN_PREPARACION = "EN_PREPARACION", "En preparación"
@@ -198,10 +267,15 @@ class PedidoEstado(models.TextChoices):
     CANCELADO = "CANCELADO", "Cancelado"
 
 
+class MetodoPago(models.TextChoices):
+    """Métodos de pago disponibles."""
+
+    EFECTIVO = "EFECTIVO", "Efectivo"
+    ONLINE = "ONLINE", "Wompi (En línea)"
+
+
 class UsuarioRol(models.TextChoices):
-    """
-    Define los roles del modelo histórico de usuarios.
-    """
+    """Roles del modelo histórico de usuarios."""
 
     ADMIN = "ADMIN", "Administrador"
     EMPLEADO = "EMPLEADO", "Empleado"
@@ -209,9 +283,7 @@ class UsuarioRol(models.TextChoices):
 
 
 class PerfilRol(models.TextChoices):
-    """
-    Define los roles de las cuentas asociadas a Django.
-    """
+    """Roles de las cuentas principales de Django."""
 
     ADMIN = "ADMIN", "Administrador"
     EMPLEADO = "EMPLEADO", "Empleado"
@@ -219,17 +291,15 @@ class PerfilRol(models.TextChoices):
 
 
 # ============================================================
-# 3. PERFIL DE USUARIO
+# 9. PERFIL DE USUARIO
 # ============================================================
 
 class PerfilUsuario(models.Model):
     """
-    Amplía la cuenta de Django con información del negocio.
+    Amplía la cuenta principal de Django.
 
-    Permite identificar si una cuenta corresponde a un
+    Cada cuenta puede tener un perfil con un rol:
     administrador, empleado o cliente.
-
-    La autenticación continúa siendo administrada por Django.
     """
 
     usuario = models.OneToOneField(
@@ -263,23 +333,37 @@ class PerfilUsuario(models.Model):
 
 
 # ============================================================
-# 4. CLIENTES
+# 10. CLIENTES
 # ============================================================
 
 class cliente(models.Model):
     """
-    Almacena la información personal y de contacto
-    de los clientes que realizan pedidos.
+    Almacena los datos de las personas que realizan pedidos.
+
+    Nombre y apellido se guardan por separado.
+    Ambos admiten entre 3 y 30 caracteres.
     """
 
     nombre = models.CharField(
-        max_length=50,
+        max_length=30,
         validators=[
-            MinLengthValidator(2),
+            MinLengthValidator(3),
             VALIDAR_NOMBRE
         ],
-        verbose_name="Nombre completo",
-        help_text="Nombre del cliente (sin números). Entre 2 y 50 caracteres."
+        verbose_name="Nombre",
+        help_text="Nombre del cliente. Entre 3 y 30 caracteres."
+    )
+
+    apellido = models.CharField(
+        max_length=30,
+        blank=True,
+        default="",
+        validators=[
+            MinLengthValidator(3),
+            VALIDAR_NOMBRE
+        ],
+        verbose_name="Apellido",
+        help_text="Apellido del cliente. Entre 3 y 30 caracteres."
     )
 
     telefono = models.CharField(
@@ -291,7 +375,9 @@ class cliente(models.Model):
 
     direccion = models.CharField(
         max_length=120,
-        validators=[MinLengthValidator(5)],
+        validators=[
+            MinLengthValidator(5)
+        ],
         verbose_name="Dirección de entrega",
         help_text="Dirección completa. Entre 5 y 120 caracteres."
     )
@@ -308,27 +394,49 @@ class cliente(models.Model):
         ordering = ["-createdAt"]
 
     def clean(self):
-        """
-        Limpia los espacios innecesarios y verifica
-        que los datos principales sean válidos y el nombre no tenga números.
-        """
+        """Normaliza y valida los datos del cliente."""
 
         super().clean()
 
         self.nombre = (self.nombre or "").strip()
+        self.apellido = (self.apellido or "").strip()
         self.telefono = (self.telefono or "").strip()
         self.direccion = (self.direccion or "").strip()
 
         errores = {}
 
+        # El nombre siempre es obligatorio.
         if not self.nombre:
-            errores["nombre"] = "El nombre es obligatorio."
+            errores["nombre"] = "El nombre del cliente es obligatorio."
+
+        elif len(self.nombre) < 3:
+            errores["nombre"] = "El nombre debe contener mínimo 3 caracteres."
+
+        elif len(self.nombre) > 30:
+            errores["nombre"] = "El nombre no puede superar los 30 caracteres."
+
         else:
             try:
-                validar_sin_numeros(self.nombre, "El nombre del cliente no puede contener números.")
                 VALIDAR_NOMBRE(self.nombre)
             except ValidationError as exc:
-                errores["nombre"] = exc.message
+                errores["nombre"] = exc.messages
+
+        # El apellido puede quedar vacío únicamente para
+        # conservar registros antiguos durante la transición.
+        if self.apellido:
+            if len(self.apellido) < 3:
+                errores["apellido"] = (
+                    "El apellido debe contener mínimo 3 caracteres."
+                )
+            elif len(self.apellido) > 30:
+                errores["apellido"] = (
+                    "El apellido no puede superar los 30 caracteres."
+                )
+            else:
+                try:
+                    VALIDAR_NOMBRE(self.apellido)
+                except ValidationError as exc:
+                    errores["apellido"] = exc.messages
 
         if not self.telefono:
             errores["telefono"] = "El teléfono es obligatorio."
@@ -340,24 +448,27 @@ class cliente(models.Model):
             raise ValidationError(errores)
 
     def save(self, *args, **kwargs):
+        """Valida los datos antes de guardar."""
+
         self.full_clean()
         return super().save(*args, **kwargs)
 
+    @property
+    def nombre_completo(self):
+        """Devuelve el nombre y apellido juntos."""
+
+        return f"{self.nombre} {self.apellido}".strip()
+
     def __str__(self):
-        return self.nombre
+        return self.nombre_completo
 
 
 # ============================================================
-# 5. PRODUCTOS
+# 11. PRODUCTOS
 # ============================================================
 
 class producto(models.Model):
-    """
-    Administra los productos disponibles en el catálogo.
-
-    Contiene información del producto, precio, inventario,
-    categoría, descuento e imágenes.
-    """
+    """Administra los productos disponibles en el catálogo."""
 
     nombre = models.CharField(
         max_length=50,
@@ -366,7 +477,7 @@ class producto(models.Model):
             VALIDAR_NOMBRE_PRODUCTO
         ],
         verbose_name="Nombre del producto",
-        help_text="Nombre comercial (sin números). Entre 3 y 50 caracteres."
+        help_text="Nombre comercial. Entre 3 y 50 caracteres."
     )
 
     descripcion = models.CharField(
@@ -378,7 +489,7 @@ class producto(models.Model):
             validar_texto_sin_controles
         ],
         verbose_name="Descripción",
-        help_text="Descripción opcional del producto. Máximo 200 caracteres."
+        help_text="Descripción opcional. Máximo 200 caracteres."
     )
 
     precio = models.DecimalField(
@@ -386,7 +497,7 @@ class producto(models.Model):
         decimal_places=0,
         validators=VALIDAR_PRECIO,
         verbose_name="Precio",
-        help_text="Precio entre $1 y $99.999.999 COP, sin decimales."
+        help_text="Precio entre $1 y $99.999.999 COP."
     )
 
     stock = models.IntegerField(
@@ -407,7 +518,7 @@ class producto(models.Model):
             VALIDAR_CATEGORIA
         ],
         verbose_name="Categoría",
-        help_text="Categoría del producto (sin números). Entre 3 y 50 caracteres."
+        help_text="Categoría del producto. Entre 3 y 50 caracteres."
     )
 
     imagen = models.CharField(
@@ -415,7 +526,7 @@ class producto(models.Model):
         default="/arepa3.jpg",
         blank=True,
         verbose_name="Ruta de imagen",
-        help_text="Ruta relativa de la imagen utilizada como alternativa."
+        help_text="Ruta relativa de la imagen alternativa."
     )
 
     imagen_archivo = models.ImageField(
@@ -445,7 +556,7 @@ class producto(models.Model):
     activo = models.BooleanField(
         default=True,
         verbose_name="Producto activo",
-        help_text="Determina si el producto aparece en el catálogo."
+        help_text="Determina si aparece en el catálogo."
     )
 
     createdAt = models.DateTimeField(
@@ -460,9 +571,7 @@ class producto(models.Model):
         ordering = ["nombre"]
 
     def clean(self):
-        """
-        Normaliza los textos del producto y valida que el nombre no contenga números.
-        """
+        """Limpia los textos y valida nombre y categoría."""
 
         super().clean()
 
@@ -475,22 +584,30 @@ class producto(models.Model):
 
         if self.nombre:
             try:
-                validar_sin_numeros(self.nombre, "El nombre del producto no puede contener números.")
                 VALIDAR_NOMBRE_PRODUCTO(self.nombre)
+                validar_sin_numeros(
+                    self.nombre,
+                    "El nombre del producto no puede contener números."
+                )
             except ValidationError as exc:
-                errores["nombre"] = exc.message
+                errores["nombre"] = exc.messages
 
         if self.categoria:
             try:
-                validar_sin_numeros(self.categoria, "La categoría no puede contener números.")
                 VALIDAR_CATEGORIA(self.categoria)
+                validar_sin_numeros(
+                    self.categoria,
+                    "La categoría no puede contener números."
+                )
             except ValidationError as exc:
-                errores["categoria"] = exc.message
+                errores["categoria"] = exc.messages
 
         if errores:
             raise ValidationError(errores)
 
     def save(self, *args, **kwargs):
+        """Valida el producto antes de guardarlo."""
+
         self.full_clean()
         return super().save(*args, **kwargs)
 
@@ -499,16 +616,11 @@ class producto(models.Model):
 
 
 # ============================================================
-# 6. PEDIDOS
+# 12. PEDIDOS
 # ============================================================
 
 class pedido(models.Model):
-    """
-    Registra las compras realizadas por los clientes.
-
-    Cada pedido pertenece a un cliente y contiene su estado,
-    valor total, observaciones y fecha de creación.
-    """
+    """Registra las compras realizadas por los clientes."""
 
     cliente = models.ForeignKey(
         cliente,
@@ -527,12 +639,20 @@ class pedido(models.Model):
         help_text="Situación actual del pedido."
     )
 
+    metodo_pago = models.CharField(
+        max_length=20,
+        choices=MetodoPago.choices,
+        default=MetodoPago.EFECTIVO,
+        verbose_name="Método de pago",
+        help_text="Modalidad de pago seleccionada."
+    )
+
     total = models.DecimalField(
         max_digits=8,
         decimal_places=0,
         validators=VALIDAR_PRECIO,
         verbose_name="Total del pedido",
-        help_text="Total entre $1 y $99.999.999 COP, sin decimales."
+        help_text="Total entre $1 y $99.999.999 COP."
     )
 
     observaciones = models.CharField(
@@ -559,28 +679,30 @@ class pedido(models.Model):
         ordering = ["-createdAt"]
 
     def clean(self):
-        """
-        Elimina espacios sobrantes de las observaciones.
-        """
+        """Elimina espacios sobrantes de las observaciones."""
 
         super().clean()
         self.observaciones = (self.observaciones or "").strip()
 
+    def save(self, *args, **kwargs):
+        """Valida el pedido antes de guardarlo."""
+
+        self.full_clean()
+        return super().save(*args, **kwargs)
+
     def __str__(self):
-        return f"Pedido #{self.id} - {self.cliente.nombre}"
+        return (
+            f"Pedido #{self.id} - "
+            f"{self.cliente.nombre_completo}"
+        )
 
 
 # ============================================================
-# 7. DETALLES DE PEDIDOS
+# 13. DETALLES DE PEDIDOS
 # ============================================================
 
 class detallepedido(models.Model):
-    """
-    Almacena los productos que forman parte de cada pedido.
-
-    Permite conocer el producto comprado, su cantidad
-    y el precio unitario aplicado en el momento de la compra.
-    """
+    """Almacena los productos que componen cada pedido."""
 
     pedido = models.ForeignKey(
         pedido,
@@ -614,7 +736,7 @@ class detallepedido(models.Model):
         decimal_places=0,
         validators=VALIDAR_PRECIO,
         verbose_name="Precio unitario",
-        help_text="Precio unitario entre $1 y $99.999.999 COP."
+        help_text="Precio unitario en pesos colombianos."
     )
 
     class Meta:
@@ -624,10 +746,7 @@ class detallepedido(models.Model):
 
     @property
     def subtotal(self):
-        """
-        Calcula el subtotal multiplicando el precio
-        unitario por la cantidad solicitada.
-        """
+        """Calcula el subtotal del detalle."""
 
         return self.precioUnit * self.cantidad
 
@@ -636,51 +755,62 @@ class detallepedido(models.Model):
 
 
 # ============================================================
-# 8. USUARIO HISTÓRICO
+# 14. USUARIO HISTÓRICO
 # ============================================================
 
 class usuario(models.Model):
     """
-    Conserva la tabla histórica de usuarios del proyecto.
+    Conserva la tabla histórica de usuarios.
 
-    La autenticación principal debe utilizar el sistema
-    de usuarios de Django.
+    La autenticación principal continúa utilizando Django.
 
-    El campo password debe almacenar un hash seguro,
-    nunca la contraseñ a original en texto plano.
+    IMPORTANTE:
+    password almacena un hash, no la contraseña original.
+    Por eso necesita una longitud de 128 caracteres.
     """
 
     nombre = models.CharField(
-        max_length=50,
+        max_length=30,
         validators=[
-            MinLengthValidator(2),
+            MinLengthValidator(3),
             VALIDAR_NOMBRE
         ],
-        verbose_name="Nombre completo",
-        help_text="Nombre de la persona (sin números). Entre 2 y 50 caracteres."
+        verbose_name="Nombre",
+        help_text="Nombre del usuario. Entre 3 y 30 caracteres."
     )
 
-    
-    email = models.EmailField(
+    apellido = models.CharField(
         max_length=30,
+        blank=True,
+        default="",
+        validators=[
+            MinLengthValidator(3),
+            VALIDAR_NOMBRE
+        ],
+        verbose_name="Apellido",
+        help_text="Apellido del usuario. Entre 3 y 30 caracteres."
+    )
+
+    email = models.EmailField(
+        max_length=50,
         unique=True,
         validators=[validar_correo],
         verbose_name="Correo electrónico",
-        help_text="Correo válido y único. Entre 8 y 30 caracteres.",
+        help_text="Correo válido y único. Entre 8 y 50 caracteres.",
         error_messages={
             "blank": "El correo electrónico es obligatorio.",
             "unique": "Este correo electrónico ya está registrado."
         }
     )
 
-
+    # No reducir a 30: este campo almacena el hash completo.
     password = models.CharField(
-        max_length=255,
+        max_length=128,
         blank=False,
         verbose_name="Contraseña almacenada",
         help_text=(
-            "Debe contener un hash seguro de la contraseña. "
-            "Nunca almacenar la contraseña original."
+            "Almacena el hash seguro de la contraseña. "
+            "Nunca debe guardar la contraseña original."
         )
     )
 
@@ -689,17 +819,20 @@ class usuario(models.Model):
         choices=UsuarioRol.choices,
         default=UsuarioRol.USUARIO,
         verbose_name="Rol",
-        help_text="Tipo de usuario registrado en el modelo histórico."
+        help_text="Tipo de usuario del modelo histórico."
     )
 
     intentosFallidos = models.IntegerField(
         default=0,
         validators=[
             MinValueValidator(0),
-            MaxValueValidator(1000)
+            MaxValueValidator(
+                5,
+                message="No se permiten más de 5 intentos fallidos."
+            )
         ],
         verbose_name="Intentos fallidos",
-        help_text="Número de intentos de acceso incorrectos."
+        help_text="Intentos de acceso incorrectos. Entre 0 y 5."
     )
 
     bloqueadoHasta = models.DateTimeField(
@@ -710,11 +843,17 @@ class usuario(models.Model):
     )
 
     resetCode = models.CharField(
-        max_length=255,
+        max_length=6,
         null=True,
         blank=True,
+        validators=[
+            RegexValidator(
+                regex=r"^[0-9]{6}$",
+                message="El código de recuperación debe contener 6 dígitos."
+            )
+        ],
         verbose_name="Código de recuperación",
-        help_text="Código utilizado para recuperar el acceso."
+        help_text="Código numérico de seis dígitos."
     )
 
     resetCodeExpires = models.DateTimeField(
@@ -735,26 +874,46 @@ class usuario(models.Model):
         verbose_name_plural = "Usuarios históricos"
 
     def clean(self):
-        """
-        Normaliza el nombre y el correo y comprueba
-        que los datos obligatorios estén diligenciados y sin números en el nombre.
-        """
+        """Normaliza y valida los datos del usuario histórico."""
 
         super().clean()
 
         self.nombre = (self.nombre or "").strip()
+        self.apellido = (self.apellido or "").strip()
         self.email = (self.email or "").strip().lower()
 
         errores = {}
 
         if not self.nombre:
-            errores["nombre"] = "El nombre es obligatorio."
+            errores["nombre"] = "El nombre del usuario es obligatorio."
+
+        elif len(self.nombre) < 3:
+            errores["nombre"] = "El nombre debe contener mínimo 3 caracteres."
+
+        elif len(self.nombre) > 30:
+            errores["nombre"] = "El nombre no puede superar los 30 caracteres."
+
         else:
             try:
-                validar_sin_numeros(self.nombre, "El nombre del usuario no puede contener números.")
                 VALIDAR_NOMBRE(self.nombre)
             except ValidationError as exc:
-                errores["nombre"] = exc.message
+                errores["nombre"] = exc.messages
+
+        # El apellido puede estar vacío en registros antiguos.
+        if self.apellido:
+            if len(self.apellido) < 3:
+                errores["apellido"] = (
+                    "El apellido debe contener mínimo 3 caracteres."
+                )
+            elif len(self.apellido) > 30:
+                errores["apellido"] = (
+                    "El apellido no puede superar los 30 caracteres."
+                )
+            else:
+                try:
+                    VALIDAR_NOMBRE(self.apellido)
+                except ValidationError as exc:
+                    errores["apellido"] = exc.messages
 
         if not self.email:
             errores["email"] = "El correo electrónico es obligatorio."
@@ -768,47 +927,70 @@ class usuario(models.Model):
             raise ValidationError(errores)
 
     def save(self, *args, **kwargs):
+        """Valida los datos antes de guardar."""
+
         self.full_clean()
         return super().save(*args, **kwargs)
+
+    @property
+    def nombre_completo(self):
+        """Devuelve nombre y apellido juntos."""
+
+        return f"{self.nombre} {self.apellido}".strip()
 
     def __str__(self):
         return self.email
 
 
 # ============================================================
-# 9. PETICIONES, QUEJAS Y RECLAMOS (PQR)
+# 15. PETICIONES, QUEJAS Y RECLAMOS (PQR)
 # ============================================================
 
 class pqr(models.Model):
     """
-    Registra las peticiones, quejas y reclamos de los clientes.
+    Registra las peticiones, quejas y reclamos.
 
-    Permite:
-    - Registrar la información de quien presenta la solicitud.
-    - Guardar el mensaje de la PQR.
-    - Asociar la solicitud con una cuenta de Django.
-    - Registrar la respuesta del administrador o empleado.
-    - Identificar quién respondió y cuándo lo hizo.
+    Almacena por separado:
+    - Nombre.
+    - Apellido.
+    - Contacto.
+    - Mensaje.
+    - Respuesta.
+    - Cuenta que presentó la solicitud.
+    - Responsable de responder.
     """
 
     nombre = models.CharField(
-        max_length=50,
+        max_length=30,
         validators=[
-            MinLengthValidator(2),
+            MinLengthValidator(3),
             VALIDAR_NOMBRE
         ],
-        verbose_name="Nombre del cliente",
-        help_text="Nombre de quien presenta la PQR (sin números). Entre 2 y 50 caracteres."
+        verbose_name="Nombre",
+        help_text="Nombre de quien presenta la PQR. Entre 3 y 30 caracteres."
     )
 
-    
+    apellido = models.CharField(
+        max_length=30,
+        blank=True,
+        default="",
+        validators=[
+            MinLengthValidator(3),
+            VALIDAR_NOMBRE
+        ],
+        verbose_name="Apellido",
+        help_text="Apellido de quien presenta la PQR. Entre 3 y 30 caracteres."
+    )
+
     contacto = models.CharField(
         max_length=30,
         validators=[validar_contacto_pqr],
         verbose_name="Correo o teléfono de contacto",
-        help_text="Ingresa un correo de 8 a 30 caracteres o un teléfono válido."
+        help_text=(
+            "Ingresa un correo de hasta 30 caracteres "
+            "o un teléfono válido."
+        )
     )
-
 
     mensaje = models.CharField(
         max_length=200,
@@ -877,59 +1059,70 @@ class pqr(models.Model):
         ordering = ["-createdAt"]
 
     def clean(self):
-        """
-        Normaliza los textos y verifica las reglas de la PQR.
-
-        La respuesta puede estar vacía porque una solicitud
-        recién creada todavía no ha sido atendida.
-        Si se escribe una respuesta, debe tener entre
-        10 y 200 caracteres.
-        """
+        """Normaliza y valida los datos de la PQR."""
 
         super().clean()
 
         self.nombre = (self.nombre or "").strip()
+        self.apellido = (self.apellido or "").strip()
         self.contacto = (self.contacto or "").strip()
         self.mensaje = (self.mensaje or "").strip()
         self.respuesta = (self.respuesta or "").strip()
 
         errores = {}
 
-        # Validación del nombre (obligatorio, longitud y sin números).
         if not self.nombre:
             errores["nombre"] = "El nombre es obligatorio."
-        elif len(self.nombre) < 2:
-            errores["nombre"] = (
-                "El nombre debe contener mínimo 2 caracteres."
-            )
-        elif len(self.nombre) > 50:
-            errores["nombre"] = (
-                "El nombre no puede superar los 50 caracteres."
-            )
+
+        elif len(self.nombre) < 3:
+            errores["nombre"] = "El nombre debe contener mínimo 3 caracteres."
+
+        elif len(self.nombre) > 30:
+            errores["nombre"] = "El nombre no puede superar los 30 caracteres."
+
         else:
             try:
-                validar_sin_numeros(self.nombre, "El nombre no puede contener números.")
                 VALIDAR_NOMBRE(self.nombre)
             except ValidationError as exc:
-                errores["nombre"] = exc.message
+                errores["nombre"] = exc.messages
 
-        # Validación del contacto.
+        # El apellido puede estar vacío en registros anteriores.
+        if self.apellido:
+            if len(self.apellido) < 3:
+                errores["apellido"] = (
+                    "El apellido debe contener mínimo 3 caracteres."
+                )
+            elif len(self.apellido) > 30:
+                errores["apellido"] = (
+                    "El apellido no puede superar los 30 caracteres."
+                )
+            else:
+                try:
+                    VALIDAR_NOMBRE(self.apellido)
+                except ValidationError as exc:
+                    errores["apellido"] = exc.messages
+
         if not self.contacto:
             errores["contacto"] = "El contacto es obligatorio."
+        else:
+            try:
+                validar_contacto_pqr(self.contacto)
+            except ValidationError as exc:
+                errores["contacto"] = exc.messages
 
-        # Validación del mensaje de la PQR.
         if not self.mensaje:
             errores["mensaje"] = "El mensaje es obligatorio."
+
         elif len(self.mensaje) < 10:
             errores["mensaje"] = (
                 "El mensaje debe contener mínimo 10 caracteres."
             )
+
         elif len(self.mensaje) > 200:
             errores["mensaje"] = (
                 "El mensaje no puede superar los 200 caracteres."
             )
 
-        # Validación condicional de la respuesta.
         if self.respuesta:
             if len(self.respuesta) < 10:
                 errores["respuesta"] = (
@@ -944,24 +1137,32 @@ class pqr(models.Model):
             raise ValidationError(errores)
 
     def save(self, *args, **kwargs):
+        """Ejecuta las validaciones antes de guardar la PQR."""
+
         self.full_clean()
         return super().save(*args, **kwargs)
 
-    def __str__(self):
-        return f"PQR de {self.nombre}"
+    @property
+    def nombre_completo(self):
+        """Devuelve nombre y apellido para su presentación."""
+
+        return f"{self.nombre} {self.apellido}".strip()
 
     @property
     def esta_respondida(self):
-        """
-        Indica si la PQR ya cuenta con una respuesta.
-        """
+        """Indica si la PQR tiene una respuesta escrita."""
 
         return bool(self.respuesta and self.respuesta.strip())
 
     @property
     def estado_respuesta(self):
-        """
-        Devuelve el estado de atención de la PQR.
-        """
+        """Devuelve el estado de respuesta de la PQR."""
 
-        return "Respondida" if self.esta_respondida else "Pendiente"
+        return (
+            "Respondida"
+            if self.esta_respondida
+            else "Pendiente"
+        )
+
+    def __str__(self):
+        return f"PQR de {self.nombre_completo}"

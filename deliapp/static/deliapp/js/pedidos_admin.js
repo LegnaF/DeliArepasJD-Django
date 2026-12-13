@@ -1,20 +1,33 @@
-
-/* =========================================================
-   DELI AREPAS JD
-   GESTIÓN DE PEDIDOS — INTERACCIONES
-========================================================= */
-
+/**
+ * ============================================================================
+ * DELI AREPAS JD - GESTIÓN ADMINISTRATIVA DE PEDIDOS
+ * ============================================================================
+ * Controla las interacciones del panel administrativo de pedidos:
+ * - Apertura, cierre y accesibilidad del modal de edición de pedidos.
+ * - Carga asíncrona del detalle de un pedido y catálogo disponible (GET).
+ * - Edición dinámica de líneas de producto (agregar, quitar, cantidades,
+ *   precios, descuentos) y recálculo automático de subtotales y total.
+ * - Validación integral y guardado mediante petición POST con token CSRF.
+ * - Filtrado instantáneo en cliente y sincronización por parámetros URL.
+ */
 document.addEventListener("DOMContentLoaded", () => {
     "use strict";
 
+    // ========================================================================
+    // 1. CONFIGURACIÓN GLOBAL Y REFERENCIAS AL DOM
+    // ========================================================================
+
+    /** Configuración inyectada desde la plantilla Django (`editUrlTemplate`, `csrfToken`) */
     const config = window.ORDERS_ADMIN_CONFIG || {};
 
+    // Controles del modal de edición
     const modal = document.getElementById("orderModal");
     const closeModalButton = document.getElementById("closeOrderModal");
     const cancelModalButton = document.getElementById("cancelOrderEdit");
     const saveButton = document.getElementById("saveOrderChanges");
     const addProductButton = document.getElementById("addOrderProduct");
 
+    // Campos y contenedores internos del modal
     const productEditor = document.getElementById("orderProductEditor");
     const modalOrderNumber = document.getElementById("modalOrderNumber");
     const modalCustomerName = document.getElementById("modalCustomerName");
@@ -23,16 +36,31 @@ document.addEventListener("DOMContentLoaded", () => {
     const modalFeedback = document.getElementById("modalFeedback");
     const toast = document.getElementById("ordersToast");
 
+    // Controles de búsqueda y filtrado de la tabla principal
     const searchInput = document.getElementById("ordersSearch");
     const clearSearch = document.getElementById("clearSearch");
     const statusFilter = document.getElementById("ordersStatusFilter");
     const filterForm = document.getElementById("ordersFilterForm");
     const tableBody = document.getElementById("ordersTableBody");
 
+    /** @type {string|number|null} ID del pedido abierto actualmente en el modal */
     let currentOrderId = null;
+
+    /** @type {Array<Object>} Catálogo de productos activos devuelto por el backend */
     let availableProducts = [];
+
+    /** @type {number|null} Identificador del temporizador activo del toast */
     let toastTimeout = null;
 
+    // ========================================================================
+    // 2. UTILIDADES DE FORMATO, SEGURIDAD Y NOTIFICACIONES
+    // ========================================================================
+
+    /**
+     * Formatea un valor numérico como moneda colombiana (COP) sin decimales.
+     * @param {number|string} value - Monto numérico a formatear.
+     * @returns {string} Cadena formateada (ej. "$ 24.000").
+     */
     const money = (value) => {
         return new Intl.NumberFormat("es-CO", {
             style: "currency",
@@ -41,6 +69,12 @@ document.addEventListener("DOMContentLoaded", () => {
         }).format(Number(value) || 0);
     };
 
+    /**
+     * Escapa caracteres especiales de HTML (`&`, `<`, `>`, `"`, `'`) para
+     * prevenir inyección de código (XSS) al construir plantillas con `innerHTML`.
+     * @param {*} value - Cadena a sanear.
+     * @returns {string} Texto seguro para insertar en HTML.
+     */
     const escapeHTML = (value) => {
         return String(value ?? "").replace(/[&<>"']/g, (character) => ({
             "&": "&amp;",
@@ -51,6 +85,10 @@ document.addEventListener("DOMContentLoaded", () => {
         })[character]);
     };
 
+    /**
+     * Muestra una notificación flotante temporal durante 3.4 segundos.
+     * @param {string} message - Texto informativo o de error a mostrar.
+     */
     function showToast(message) {
         toast.textContent = message;
         toast.classList.add("is-visible");
@@ -62,6 +100,17 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 3400);
     }
 
+    // ========================================================================
+    // 3. COMUNICACIÓN HTTP CON EL BACKEND DE DJANGO
+    // ========================================================================
+
+    /**
+     * Construye la URL de edición reemplazando el marcador `/0/editar/` de la
+     * plantilla de configuración por el identificador real del pedido.
+     * @param {number|string} orderId - ID del pedido a consultar o modificar.
+     * @returns {string} Ruta relativa completa hacia el endpoint de edición.
+     * @throws {Error} Si `config.editUrlTemplate` no fue definido en la vista.
+     */
     function getEditUrl(orderId) {
         if (!config.editUrlTemplate) {
             throw new Error("No está configurada la URL de edición.");
@@ -70,6 +119,16 @@ document.addEventListener("DOMContentLoaded", () => {
         return config.editUrlTemplate.replace(/\/0\/editar\/?$/, `/${orderId}/editar/`);
     }
 
+    /**
+     * Realiza peticiones AJAX (`GET` o `POST`) al endpoint de edición de pedidos,
+     * adjuntando cabeceras de Django (`X-Requested-With` y `X-CSRFToken`).
+     * @async
+     * @param {number|string} orderId - ID del pedido objetivo.
+     * @param {"GET"|"POST"} [method="GET"] - Método HTTP de la petición.
+     * @param {Object|null} [data=null] - Cuerpo JSON a enviar en peticiones POST.
+     * @returns {Promise<Object>} Respuesta JSON deserializada del servidor.
+     * @throws {Error} Si la respuesta no es JSON válido o el estado HTTP indica error.
+     */
     async function requestOrder(orderId, method = "GET", data = null) {
         const options = {
             method,
@@ -101,6 +160,14 @@ document.addEventListener("DOMContentLoaded", () => {
         return result;
     }
 
+    // ========================================================================
+    // 4. CONTROL DE APERTURA Y CIERRE DEL MODAL
+    // ========================================================================
+
+    /**
+     * Abre el modal de edición, actualiza atributos ARIA, bloquea el scroll del
+     * documento y mueve el foco al botón de cierre para accesibilidad.
+     */
     function openModal() {
         modal.classList.add("is-open");
         modal.setAttribute("aria-hidden", "false");
@@ -109,6 +176,9 @@ document.addEventListener("DOMContentLoaded", () => {
         setTimeout(() => closeModalButton.focus(), 100);
     }
 
+    /**
+     * Cierra el modal de edición, restaura el scroll y limpia `currentOrderId`.
+     */
     function closeModal() {
         modal.classList.remove("is-open");
         modal.setAttribute("aria-hidden", "true");
@@ -117,6 +187,15 @@ document.addEventListener("DOMContentLoaded", () => {
         currentOrderId = null;
     }
 
+    // ========================================================================
+    // 5. EDITOR DINÁMICO DE PRODUCTOS Y CÁLCULO DE TOTALES
+    // ========================================================================
+
+    /**
+     * Recorre todas las filas `.order-product-row` del editor, calcula el
+     * subtotal de cada línea aplicando su descuento porcentual y actualiza
+     * el total general del pedido en `modalOrderTotal`.
+     */
     function updateTotal() {
         let total = 0;
 
@@ -136,6 +215,12 @@ document.addEventListener("DOMContentLoaded", () => {
         modalOrderTotal.textContent = money(total);
     }
 
+    /**
+     * Crea e inserta una fila editable de producto dentro de `productEditor`.
+     * Precarga valores si se edita un detalle existente, autocompleta precio y
+     * descuento al cambiar de producto y enlaza eventos de cálculo y eliminación.
+     * @param {Object} [detail={}] - Datos iniciales (`producto_id`, `nombre`, `cantidad`, `precio`, `descuento`).
+     */
     function renderProductRow(detail = {}) {
         const row = document.createElement("div");
         row.className = "order-product-row";
@@ -157,6 +242,7 @@ document.addEventListener("DOMContentLoaded", () => {
             `;
         });
 
+        // Conserva productos históricos o inactivos que ya no figuren en el catálogo activo
         if (!selectedProduct && selectedId) {
             options += `
                 <option value="${escapeHTML(selectedId)}" selected>
@@ -205,6 +291,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const priceInput = row.querySelector(".product-price");
         const discountInput = row.querySelector(".product-discount");
 
+        // Autocompleta precio base y descuento al elegir un producto del desplegable
         select.addEventListener("change", () => {
             const product = availableProducts.find(
                 item => String(item.id) === select.value
@@ -218,10 +305,12 @@ document.addEventListener("DOMContentLoaded", () => {
             updateTotal();
         });
 
+        // Recalcula el total en tiempo real al modificar cantidad, precio o descuento
         row.querySelectorAll("input").forEach((input) => {
             input.addEventListener("input", updateTotal);
         });
 
+        // Elimina la fila y muestra mensaje vacío si no quedan más productos
         row.querySelector(".remove-product-button").addEventListener("click", () => {
             row.remove();
 
@@ -246,6 +335,16 @@ document.addEventListener("DOMContentLoaded", () => {
         updateTotal();
     }
 
+    // ========================================================================
+    // 6. CARGA Y GUARDADO DE PEDIDOS (CRUD EN MODAL)
+    // ========================================================================
+
+    /**
+     * Abre el modal en estado de carga, consulta los datos del pedido al servidor
+     * y renderiza la información del cliente, estado y líneas de producto.
+     * @async
+     * @param {number|string} orderId - ID del pedido a editar.
+     */
     async function loadOrder(orderId) {
         currentOrderId = orderId;
 
@@ -290,6 +389,12 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    /**
+     * Valida todas las filas del editor (productos seleccionados, cantidades enteras > 0,
+     * precios válidos, descuentos 0–100% y ausencia de duplicados) y envía los cambios
+     * mediante POST. Recarga la página tras guardar exitosamente.
+     * @async
+     */
     async function saveOrder() {
         if (!currentOrderId) return;
 
@@ -336,6 +441,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
 
+        // Impide registrar el mismo producto en dos filas distintas
         const ids = products.map(product => product.producto_id);
 
         if (new Set(ids).size !== ids.length) {
@@ -357,7 +463,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             closeModal();
 
-            // Refrescar la información para reflejar los cambios del servidor.
+            // Refrescar la información para reflejar los cambios del servidor
             window.location.reload();
 
         } catch (error) {
@@ -370,14 +476,18 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Abrir modal desde cada pedido.
+    // ========================================================================
+    // 7. EVENTOS DEL MODAL Y FILTRADO DE LA TABLA PRINCIPAL
+    // ========================================================================
+
+    // Enlaza los botones "Editar" de cada fila de pedido
     document.querySelectorAll(".edit-order-button").forEach((button) => {
         button.addEventListener("click", () => {
             loadOrder(button.dataset.orderId);
         });
     });
 
-    // Añadir productos.
+    // Añade una nueva fila vacía de producto en el editor
     addProductButton.addEventListener("click", () => {
         if (!availableProducts.length) {
             showToast("No hay productos disponibles para agregar.");
@@ -387,7 +497,7 @@ document.addEventListener("DOMContentLoaded", () => {
         renderProductRow();
     });
 
-    // Cerrar modal.
+    // Cierre del modal por botones, clic en el fondo oscuro o tecla Escape
     closeModalButton.addEventListener("click", closeModal);
     cancelModalButton.addEventListener("click", closeModal);
 
@@ -405,7 +515,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     saveButton.addEventListener("click", saveOrder);
 
-    // Búsqueda dinámica sobre los pedidos cargados en la tabla.
+    /**
+     * Filtra visualmente las filas `.order-row` de la tabla según el texto
+     * buscado (`searchInput`) y el estado seleccionado (`statusFilter`).
+     */
     function filterOrders() {
         const query = searchInput.value.trim().toLocaleLowerCase("es");
         const selectedStatus = statusFilter.value.toLowerCase();
@@ -433,6 +546,7 @@ document.addEventListener("DOMContentLoaded", () => {
         searchInput.focus();
     });
 
+    // Al enviar el formulario de filtro, actualiza los query params de la URL
     filterForm.addEventListener("submit", (event) => {
         event.preventDefault();
 
@@ -453,6 +567,6 @@ document.addEventListener("DOMContentLoaded", () => {
             : window.location.pathname;
     });
 
-    // Aplicar los filtros al cargar la página.
+    // Ejecutar filtrado inicial al cargar la vista
     filterOrders();
 });

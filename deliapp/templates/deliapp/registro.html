@@ -1,241 +1,489 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
+    <!-- Configuración general del documento -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#482817">
 
+    <!-- Título de la página -->
     <title>Crear cuenta | Deliarepas JD</title>
 
+    <!-- Fuentes tipográficas del proyecto -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="{% static 'deliapp/css/login.css' %}">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Hoja de estilos de autenticación -->
+    <link
+        rel="stylesheet"
+        href="{% static 'deliapp/css/login.css' %}"
+    >
+
 </head>
+
 <body>
 
-<main class="authPage">
+    <!-- =====================================================
+         CONTENEDOR PRINCIPAL DE AUTENTICACIÓN
+    ====================================================== -->
 
-    <section class="authVisual">
-        <div class="visualBackground"></div>
-        <div class="visualOverlay"></div>
+    <main class="authPage">
 
-        <a href="{% url 'inicio' %}" class="visualLogo">
-            <img src="{% static 'deliapp/img/logo.jpeg' %}"
-                 alt="Logo Deliarepas JD"
-                 class="brandLogo">
-            <span class="logoFallback">JD</span>
-            <span class="brandName">
-                <strong>Deliarepas</strong>
-                <small>JD · SABOR AUTÉNTICO</small>
-            </span>
-        </a>
 
-        <div class="visualContent">
-            <span class="visualEyebrow">UNA MESA PARA TODOS</span>
+        <!-- =====================================================
+             PANEL VISUAL Y PRESENTACIÓN DE LA MARCA
+        ====================================================== -->
 
-            <h1>
-                Tu próxima experiencia comienza
-                <span>aquí.</span>
-            </h1>
+        <section class="authVisual">
 
-            <p>
-                Forma parte de Deliarepas JD.
-                Queremos acompañarte con preparaciones
-                llenas de tradición y sabor.
-            </p>
+            <!-- Fondo decorativo -->
+            <div class="visualBackground"></div>
+            <div class="visualOverlay"></div>
 
-            <div class="visualDecoration">
-                <span></span><span></span><span></span>
-            </div>
 
-            <div class="visualFeature">
-                <span class="featureIcon">JD</span>
-                <div>
-                    <strong>Bienvenido a nuestra familia</strong>
-                    <small>Un lugar creado para disfrutar.</small>
-                </div>
-            </div>
-        </div>
+            <!-- LOGOTIPO Y NOMBRE DEL NEGOCIO -->
+            <a href="{% url 'inicio' %}" class="visualLogo">
 
-        <div class="visualFooter">
-            <span>DELIAREPAS JD</span>
-            <span>Tradición en cada preparación</span>
-        </div>
-    </section>
+                <img
+                    src="{% static 'deliapp/img/logo.jpeg' %}"
+                    alt="Logo Deliarepas JD"
+                    class="brandLogo"
+                >
 
-    <section class="authFormSection">
-        <div class="authFormContainer">
+                <span class="logoFallback">JD</span>
 
-            <a href="{% url 'login' %}" class="backLink">
-                <span>←</span> Volver a iniciar sesión
+                <span class="brandName">
+                    <strong>Deliarepas</strong>
+                    <small>JD · SABOR AUTÉNTICO</small>
+                </span>
+
             </a>
 
-            <div class="formHeading">
-                <span class="formEyebrow">ÚNETE A NOSOTROS</span>
-                <h2>Crea tu cuenta</h2>
-                <p>Completa tus datos para formar parte de Deliarepas JD.</p>
+
+            <!-- CONTENIDO INFORMATIVO DEL PANEL -->
+            <div class="visualContent">
+
+                <span class="visualEyebrow">
+                    UNA MESA PARA TODOS
+                </span>
+
+                <h1>
+                    Tu próxima experiencia comienza
+                    <span>aquí.</span>
+                </h1>
+
+                <p>
+                    Forma parte de Deliarepas JD.
+                    Queremos acompañarte con preparaciones
+                    llenas de tradición y sabor.
+                </p>
+
+
+                <!-- Elementos decorativos -->
+                <div class="visualDecoration">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+
+                <!-- Mensaje de bienvenida -->
+                <div class="visualFeature">
+
+                    <span class="featureIcon">JD</span>
+
+                    <div>
+                        <strong>Te damos la bienvenida</strong>
+                        <small>Un lugar creado para disfrutar.</small>
+                    </div>
+
+                </div>
+
             </div>
 
-            {% if messages %}
-                <div class="messagesContainer">
-                    {% for message in messages %}
-                        <div class="message message-{{ message.tags }}" role="alert">
-                            {{ message }}
-                        </div>
-                    {% endfor %}
+
+            <!-- PIE DEL PANEL VISUAL -->
+            <div class="visualFooter">
+
+                <span>DELIAREPAS JD</span>
+                <span>Tradición en cada preparación</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             SECCIÓN DEL FORMULARIO DE REGISTRO
+        ====================================================== -->
+
+        <section class="authFormSection">
+
+            <div class="authFormContainer">
+
+
+                <!-- ENLACE PARA REGRESAR AL INICIO DE SESIÓN -->
+                <a href="{% url 'login' %}" class="backLink">
+                    <span aria-hidden="true">←</span>
+                    Volver a iniciar sesión
+                </a>
+
+
+                <!-- ENCABEZADO DEL FORMULARIO -->
+                <div class="formHeading">
+
+                    <span class="formEyebrow">
+                        ÚNETE A NOSOTROS
+                    </span>
+
+                    <h2>Crea tu cuenta</h2>
+
+                    <p>
+                        Completa tus datos para formar parte de Deliarepas JD.
+                    </p>
+
                 </div>
-            {% endif %}
 
-            <form method="POST"
-                  action="{% url 'register' %}"
-                  class="authForm">
 
-                {% csrf_token %}
+                <!-- =================================================
+                     MENSAJES GENERALES DE DJANGO
+                ================================================== -->
 
-                {% if form.non_field_errors %}
-                    <div class="message message-error" role="alert">
-                        {{ form.non_field_errors }}
+                {% if messages %}
+
+                    <div class="messagesContainer">
+
+                        {% for message in messages %}
+
+                            <div
+                                class="message message-{{ message.tags }}"
+                                role="alert"
+                            >
+                                {{ message }}
+                            </div>
+
+                        {% endfor %}
+
                     </div>
+
                 {% endif %}
 
-                <!-- NOMBRE DE USUARIO -->
-                <div class="formGroup">
-                    <label for="{{ form.username.id_for_label }}">
-                        Nombre de usuario
-                    </label>
 
-                    {{ form.username }}
+                <!-- =================================================
+                     FORMULARIO DE REGISTRO
+                ================================================== -->
 
-                    {% if form.username.errors %}
-                        <div class="fieldHelp">
-                            {{ form.username.errors }}
+                <form
+                    method="POST"
+                    action="{% url 'register' %}"
+                    class="authForm"
+                >
+
+                    <!-- Protección CSRF de Django -->
+                    {% csrf_token %}
+
+
+                    <!-- ERRORES GENERALES DEL FORMULARIO -->
+                    {% if form.non_field_errors %}
+
+                        <div class="message message-error" role="alert">
+                            {{ form.non_field_errors }}
                         </div>
+
                     {% endif %}
 
-                    {% if form.username.help_text %}
-                        <div class="fieldHelp">
-                            {{ form.username.help_text|safe }}
-                        </div>
-                    {% endif %}
-                </div>
 
-                <!-- CORREO ELECTRÓNICO -->
-                <div class="formGroup">
-                    <label for="{{ form.email.id_for_label }}">
-                        Correo electrónico
-                    </label>
+                    <!-- =================================================
+                         NOMBRE
+                    ================================================== -->
 
-                    {{ form.email }}
+                    <div class="formGroup">
 
-                    {% if form.email.errors %}
-                        <div class="fieldHelp">
-                            {{ form.email.errors }}
-                        </div>
-                    {% endif %}
-                </div>
+                        <label for="{{ form.first_name.id_for_label }}">
+                            Nombre
+                        </label>
 
-                <!-- CONTRASEÑA -->
-                <div class="formGroup">
-                    <label for="{{ form.password1.id_for_label }}">
-                        Contraseña
-                    </label>
+                        {{ form.first_name }}
 
-                    <div class="passwordWrapper">
-                        {{ form.password1 }}
+                        {% if form.first_name.errors %}
+                            <div class="fieldHelp" role="alert">
+                                {{ form.first_name.errors }}
+                            </div>
+                        {% endif %}
 
-                        <span class="inputIcon">
-                            <svg viewBox="0 0 24 24" fill="none">
-                                <rect x="4" y="10" width="16" height="11" rx="2"></rect>
-                                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
-                            </svg>
-                        </span>
+                    </div>
 
-                        <button type="button"
+
+                    <!-- =================================================
+                         APELLIDO
+                    ================================================== -->
+
+                    <div class="formGroup">
+
+                        <label for="{{ form.last_name.id_for_label }}">
+                            Apellido
+                        </label>
+
+                        {{ form.last_name }}
+
+                        {% if form.last_name.errors %}
+                            <div class="fieldHelp" role="alert">
+                                {{ form.last_name.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- =================================================
+                         CORREO ELECTRÓNICO
+                    ================================================== -->
+
+                    <div class="formGroup">
+
+                        <label for="{{ form.email.id_for_label }}">
+                            Correo electrónico
+                        </label>
+
+                        <!-- Campo de correo generado por Django -->
+                        {{ form.email }}
+
+                        <!-- Errores de validación -->
+                        {% if form.email.errors %}
+
+                            <div class="fieldHelp" role="alert">
+                                {{ form.email.errors }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- =================================================
+                         CONTRASEÑA
+                    ================================================== -->
+
+                    <div class="formGroup">
+
+                        <label for="{{ form.password1.id_for_label }}">
+                            Contraseña
+                        </label>
+
+
+                        <!-- Contenedor del campo y el botón de visibilidad -->
+                        <div class="passwordWrapper">
+
+                            <!-- Campo de contraseña de Django -->
+                            {{ form.password1 }}
+
+
+                            <!-- Icono decorativo de seguridad -->
+                            <span class="inputIcon" aria-hidden="true">
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                >
+                                    <rect
+                                        x="4"
+                                        y="10"
+                                        width="16"
+                                        height="11"
+                                        rx="2"
+                                    ></rect>
+
+                                    <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+
+                                </svg>
+
+                            </span>
+
+
+                            <!-- Botón administrado por login.js -->
+                            <button
+                                type="button"
                                 class="togglePassword"
                                 data-target="{{ form.password1.id_for_label }}"
                                 aria-label="Mostrar contraseña"
-                                aria-pressed="false">
-                        </button>
+                                aria-pressed="false"
+                                title="Mostrar contraseña"
+                            ></button>
+
+                        </div>
+
+
+                        <!-- Errores de validación de la contraseña -->
+                        {% if form.password1.errors %}
+
+                            <div class="fieldHelp" role="alert">
+                                {{ form.password1.errors }}
+                            </div>
+
+                        {% endif %}
+
+
+                        <!-- Recomendaciones de seguridad de Django -->
+                        {% if form.password1.help_text %}
+
+                            <div class="fieldHelp">
+                                {{ form.password1.help_text|safe }}
+                            </div>
+
+                        {% endif %}
+
                     </div>
 
-                    {% if form.password1.errors %}
-                        <div class="fieldHelp">
-                            {{ form.password1.errors }}
-                        </div>
-                    {% endif %}
 
-                    {% if form.password1.help_text %}
-                        <div class="fieldHelp">
-                            {{ form.password1.help_text|safe }}
-                        </div>
-                    {% endif %}
-                </div>
+                    <!-- =================================================
+                         CONFIRMACIÓN DE CONTRASEÑA
+                    ================================================== -->
 
-                <!-- CONFIRMAR CONTRASEÑA -->
-                <div class="formGroup">
-                    <label for="{{ form.password2.id_for_label }}">
-                        Confirmar contraseña
-                    </label>
+                    <div class="formGroup">
 
-                    <div class="passwordWrapper">
-                        {{ form.password2 }}
+                        <label for="{{ form.password2.id_for_label }}">
+                            Confirmar contraseña
+                        </label>
 
-                        <span class="inputIcon">
-                            <svg viewBox="0 0 24 24" fill="none">
-                                <rect x="4" y="10" width="16" height="11" rx="2"></rect>
-                                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
-                            </svg>
-                        </span>
 
-                        <button type="button"
+                        <!-- Contenedor del campo y el botón de visibilidad -->
+                        <div class="passwordWrapper">
+
+                            <!-- Campo de confirmación generado por Django -->
+                            {{ form.password2 }}
+
+
+                            <!-- Icono decorativo de seguridad -->
+                            <span class="inputIcon" aria-hidden="true">
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                >
+                                    <rect
+                                        x="4"
+                                        y="10"
+                                        width="16"
+                                        height="11"
+                                        rx="2"
+                                    ></rect>
+
+                                    <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+
+                                </svg>
+
+                            </span>
+
+
+                            <!-- Botón administrado por login.js -->
+                            <button
+                                type="button"
                                 class="togglePassword"
                                 data-target="{{ form.password2.id_for_label }}"
                                 aria-label="Mostrar contraseña"
-                                aria-pressed="false">
-                        </button>
+                                aria-pressed="false"
+                                title="Mostrar contraseña"
+                            ></button>
+
+                        </div>
+
+
+                        <!-- Errores de confirmación de contraseña -->
+                        {% if form.password2.errors %}
+
+                            <div class="fieldHelp" role="alert">
+                                {{ form.password2.errors }}
+                            </div>
+
+                        {% endif %}
+
                     </div>
 
-                    {% if form.password2.errors %}
-                        <div class="fieldHelp">
-                            {{ form.password2.errors }}
-                        </div>
-                    {% endif %}
+
+                    <!-- =================================================
+                         BOTÓN PARA CREAR LA CUENTA
+                    ================================================== -->
+
+                    <button
+                        type="submit"
+                        class="submitButton"
+                    >
+
+                        <span>Crear mi cuenta</span>
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+                            <path d="M5 12h14M13 6l6 6-6 6"></path>
+                        </svg>
+
+                    </button>
+
+                </form>
+
+
+                <!-- =================================================
+                     ENLACE PARA USUARIOS REGISTRADOS
+                ================================================== -->
+
+                <div class="registerPrompt">
+
+                    <span>¿Ya tienes una cuenta?</span>
+
+                    <a href="{% url 'login' %}">
+                        Iniciar sesión
+                    </a>
+
                 </div>
 
-                <!-- BOTÓN DE REGISTRO -->
-                <button type="submit" class="submitButton">
-                    <span>Crear mi cuenta</span>
 
-                    <svg viewBox="0 0 24 24" fill="none">
-                        <path d="M5 12h14M13 6l6 6-6 6"></path>
-                    </svg>
-                </button>
+                <!-- =================================================
+                     PIE INFERIOR DE LA SECCIÓN DE AUTENTICACIÓN
+                ================================================== -->
 
-            </form>
+                <div class="formBottom">
 
-            <div class="registerPrompt">
-                <span>¿Ya tienes una cuenta?</span>
-                <a href="{% url 'login' %}">Iniciar sesión</a>
-            </div>
+                    <div class="bottomBrand">
 
-            <div class="formBottom">
-                <div class="bottomBrand">
-                    <span class="bottomBrandMark">JD</span>
-                    DELIAREPAS JD
+                        <span class="bottomBrandMark">
+                            JD
+                        </span>
+
+                        DELIAREPAS JD
+
+                    </div>
+
+                    <span>Calidad y tradición</span>
+
                 </div>
-                <span>Calidad y tradición</span>
+
             </div>
 
-        </div>
-    </section>
+        </section>
 
-</main>
+    </main>
 
-<script src="{% static 'deliapp/js/login.js' %}" defer></script>
+
+    <!-- =====================================================
+         ARCHIVO JAVASCRIPT EXTERNO
+    ====================================================== -->
+
+    <script
+        src="{% static 'deliapp/js/login.js' %}"
+        defer
+    ></script>
 
 </body>
 </html>

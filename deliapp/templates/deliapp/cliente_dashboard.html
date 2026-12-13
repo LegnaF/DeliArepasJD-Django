@@ -24,6 +24,9 @@
     <!-- Barra de navegación. -->
     {% include 'deliapp/components/navbar.html' %}
 
+    <!-- Token CSRF disponible para peticiones AJAX. -->
+    <form hidden>{% csrf_token %}</form>
+
     <main class="cliente-container">
 
         <!-- Encabezado del panel. -->
@@ -101,7 +104,7 @@
 
                     <!-- Recorrido de los pedidos del cliente. -->
                     {% for p in pedidos %}
-                        <article class="tarjeta-pedido-cliente">
+                        <article class="tarjeta-pedido-cliente" data-pedido-id="{{ p.id }}">
 
                             <!-- Identificación y estado del pedido. -->
                             <div class="tarjeta-cabecera">
@@ -111,7 +114,7 @@
                                 </div>
                                 <span class="badge-cliente estado-{{ p.estado }}">
                                     <span class="badge-dot"></span>
-                                    {{ p.get_estado_display }}
+                                    <span class="badge-texto">{{ p.get_estado_display }}</span>
                                 </span>
                             </div>
 
@@ -138,14 +141,28 @@
                                 </p>
                             {% endif %}
 
-                            <!-- Fecha e importe total. -->
+                            <!-- Fecha, acción de cancelar e importe total. -->
                             <div class="tarjeta-pie">
                                 <span class="fecha-pedido">
                                     Fecha: {{ p.createdAt|date:"d/m/Y H:i" }}
                                 </span>
-                                <span class="monto-total">
-                                    Total: ${{ p.total|floatformat:0 }}
-                                </span>
+
+                                <div class="pedido-pie-acciones">
+                                    {% if p.estado == "PENDIENTE" %}
+                                        <button
+                                            type="button"
+                                            class="btn-cancelar-pedido"
+                                            data-pedido-id="{{ p.id }}"
+                                            data-url="{% url 'api_cliente_cancelar_pedido' p.id %}"
+                                        >
+                                            Cancelar pedido
+                                        </button>
+                                    {% endif %}
+
+                                    <span class="monto-total">
+                                        Total: ${{ p.total|floatformat:0 }}
+                                    </span>
+                                </div>
                             </div>
                         </article>
                     {% endfor %}
@@ -172,8 +189,14 @@
 
     </main>
 
+    <!-- Notificación flotante. -->
+    <div id="clienteToast" class="cliente-toast" role="status" aria-live="polite" hidden></div>
+
     <!-- Pie de página. -->
     {% include 'deliapp/components/footer.html' %}
+
+    <!-- Archivo JavaScript externo. -->
+    <script src="{% static 'deliapp/js/cliente_dashboard.js' %}"></script>
 
 </body>
 </html>

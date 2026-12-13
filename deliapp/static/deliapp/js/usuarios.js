@@ -1,28 +1,52 @@
+/**
+ * ============================================================================
+ * MÓDULO DE GESTIÓN DE USUARIOS - DELI AREPAS JD
+ * ============================================================================
+ * Administra la interfaz de control de cuentas y roles (ADMIN, EMPLEADO, CLIENTE):
+ * - Alternancia y persistencia del tema visual Día / Noche en `localStorage`.
+ * - Consulta asíncrona de usuarios mediante API REST (GET).
+ * - Cálculo en tiempo real de métricas de resumen y filtrado por texto o rol.
+ * - Edición mediante modal interactivo con vista previa en vivo y petición PUT.
+ * - Eliminación confirmada de usuarios mediante petición DELETE con protección CSRF.
+ */
+
+// ============================================================================
+// 1. ESTADO GLOBAL E ICONOGRAFÍA SVG
+// ============================================================================
+
+/** @type {Array<Object>} Arreglo principal con los usuarios cargados en memoria */
 let usuarios = [];
+
+/** @type {boolean} Bandera de bloqueo para evitar cierres o envíos simultáneos al guardar */
 let guardando = false;
 
+/** @type {string} Icono SVG de sol (modo día) */
 const SVG_SOL = `
     <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
         <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
     </svg>`;
 
+/** @type {string} Icono SVG de luna (modo noche) */
 const SVG_LUNA = `
     <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M21 15.5A9 9 0 0 1 8.5 3a9 9 0 1 0 12.5 12.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
     </svg>`;
 
+/** @type {string} Icono SVG de lápiz para el botón editar */
 const SVG_EDIT = `
     <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 20h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
         <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
     </svg>`;
 
+/** @type {string} Icono SVG de papelera para el botón eliminar */
 const SVG_TRASH = `
     <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M4 7h16M10 11v6M14 11v6M6 7l1 14h10l1-14M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
     </svg>`;
 
+/** @type {string} Icono SVG de grupo de usuarios para el estado vacío de la tabla */
 const SVG_USERS = `
     <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
@@ -30,11 +54,21 @@ const SVG_USERS = `
         <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
     </svg>`;
 
+// ============================================================================
+// 2. CONFIGURACIÓN, UTILIDADES DE SEGURIDAD Y FORMATO
+// ============================================================================
+
+/**
+ * Obtiene la ruta del endpoint REST de usuarios desde el atributo `data-api-url`
+ * del contenedor `#usuarios-page`, o usa `/api/usuarios/` como respaldo.
+ * @returns {string} URL relativa de la API.
+ */
 function obtenerUrlApiUsuarios() {
     const page = document.getElementById("usuarios-page");
     return page?.dataset.apiUrl || "/api/usuarios/";
 }
 
+// Inicializa el tema guardado y dispara la carga inicial de usuarios al cargar el DOM
 document.addEventListener("DOMContentLoaded", () => {
     if (localStorage.getItem("admin-theme") === "dark") {
         aplicarTema(true);
@@ -42,6 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
     cargarUsuarios();
 });
 
+// Permite cerrar el modal de edición con la tecla Escape si no hay un guardado en curso
 document.addEventListener("keydown", (event) => {
     const overlay = document.getElementById("modal-editar-overlay");
     if (event.key === "Escape" && overlay && overlay.style.display === "flex" && !guardando) {
@@ -49,17 +84,33 @@ document.addEventListener("keydown", (event) => {
     }
 });
 
+/**
+ * Extrae el token CSRF inyectado por Django en el formulario de la página.
+ * @returns {string} Token CSRF activo o cadena vacía si no se encuentra.
+ */
 function obtenerCSRFToken() {
     const input = document.querySelector("[name=csrfmiddlewaretoken]");
     return input ? input.value : "";
 }
 
+/**
+ * Escapa caracteres HTML especiales utilizando un nodo DOM temporal para evitar
+ * inyección de código (XSS) al renderizar nombres o correos en `innerHTML`.
+ * @param {*} texto - Cadena a sanear.
+ * @returns {string} Cadena segura con entidades HTML escapadas.
+ */
 function escaparHTML(texto) {
     const div = document.createElement("div");
     div.textContent = texto ?? "";
     return div.innerHTML;
 }
 
+/**
+ * Genera las iniciales (1 o 2 letras en mayúscula) a partir del nombre del usuario
+ * para mostrarlas dentro del avatar circular.
+ * @param {string} nombre - Nombre completo del usuario.
+ * @returns {string} Iniciales (ej. "KP" para "Kristian Pinzon", "U" si está vacío).
+ */
 function obtenerIniciales(nombre) {
     const partes = String(nombre || "")
         .trim()
@@ -71,9 +122,15 @@ function obtenerIniciales(nombre) {
     return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
 }
 
-/* ==========================================
-    TEMA DÍA / NOCHE
-    ========================================== */
+// ============================================================================
+// 3. CONTROL DE TEMA VISUAL (MODO DÍA / MODO NOCHE)
+// ============================================================================
+
+/**
+ * Aplica las clases CSS correspondientes al tema claro u oscuro, actualiza el
+ * icono, la etiqueta y el `aria-label` del botón, y guarda la preferencia en `localStorage`.
+ * @param {boolean} esOscuro - `true` para activar modo noche, `false` para modo día.
+ */
 function aplicarTema(esOscuro) {
     const page = document.getElementById("usuarios-page");
     const btn = document.getElementById("btn-theme-toggle");
@@ -92,14 +149,24 @@ function aplicarTema(esOscuro) {
     localStorage.setItem("admin-theme", esOscuro ? "dark" : "light");
 }
 
+/**
+ * Invierte el estado actual del tema visual leyendo si `#usuarios-page`
+ * posee la clase `.tema-oscuro`.
+ */
 function alternarTema() {
     const page = document.getElementById("usuarios-page");
     aplicarTema(!page.classList.contains("tema-oscuro"));
 }
 
-/* ==========================================
-    CARGAR Y RENDERIZAR USUARIOS
-    ========================================== */
+// ============================================================================
+// 4. CARGA DE DATOS, ESTADÍSTICAS Y RENDERIZADO DE TABLA
+// ============================================================================
+
+/**
+ * Consulta la API de usuarios (`GET`), gestiona los estados visuales de carga y
+ * error, valida que la respuesta sea JSON y actualiza las métricas y la tabla.
+ * @async
+ */
 async function cargarUsuarios() {
     const btnRecargar = document.getElementById("btn-recargar");
     const iconRecargar = document.getElementById("recargar-icon");
@@ -112,6 +179,7 @@ async function cargarUsuarios() {
     iconRecargar.classList.add("spin");
     errorBox.style.display = "none";
 
+    // Muestra el indicador de carga inicial solo si aún no hay registros en pantalla
     if (usuarios.length === 0) {
         loadingBox.style.display = "flex";
         contenidoBox.style.display = "none";
@@ -153,6 +221,10 @@ async function cargarUsuarios() {
     }
 }
 
+/**
+ * Recalcula los contadores superiores de usuarios totales y desglosados por rol
+ * (`ADMIN`, `EMPLEADO` y `CLIENTE`).
+ */
 function actualizarEstadisticas() {
     document.getElementById("stat-total").textContent = usuarios.length;
     document.getElementById("stat-admins").textContent = usuarios.filter(u => u.rol === "ADMIN").length;
@@ -160,6 +232,11 @@ function actualizarEstadisticas() {
     document.getElementById("stat-clientes").textContent = usuarios.filter(u => u.rol === "CLIENTE").length;
 }
 
+/**
+ * Filtra el arreglo `usuarios` según el término de búsqueda (nombre o email) y el
+ * selector de rol, actualiza los contadores de resultados y renderiza las filas
+ * en `#usuarios-tbody` (o un estado vacío si no hay coincidencias).
+ */
 function renderizarTabla() {
     const termino = document.getElementById("input-busqueda").value.trim().toLowerCase();
     const filtroRol = document.getElementById("filtro-rol").value;
@@ -182,6 +259,7 @@ function renderizarTabla() {
 
     const tbody = document.getElementById("usuarios-tbody");
 
+    // Estado vacío cuando no hay registros o ningún usuario cumple el filtro
     if (filtrados.length === 0) {
         const tituloVacio = usuarios.length === 0
             ? "No hay usuarios registrados"
@@ -204,6 +282,7 @@ function renderizarTabla() {
         return;
     }
 
+    // Construcción de filas con animación escalonada (--row-delay)
     tbody.innerHTML = filtrados.map((usr, index) => {
         const nombreSeguro = escaparHTML(usr.nombre);
         const emailSeguro = escaparHTML(usr.email);
@@ -258,15 +337,25 @@ function renderizarTabla() {
     }).join("");
 }
 
+/**
+ * Restablece el campo de búsqueda y el filtro de rol a sus valores por defecto
+ * y vuelve a renderizar la tabla completa.
+ */
 function limpiarFiltros() {
     document.getElementById("input-busqueda").value = "";
     document.getElementById("filtro-rol").value = "TODOS";
     renderizarTabla();
 }
 
-/* ==========================================
-    MODAL DE EDICIÓN
-    ========================================== */
+// ============================================================================
+// 5. MODAL DE EDICIÓN DE USUARIO
+// ============================================================================
+
+/**
+ * Busca un usuario por su ID, precarga sus datos en el formulario del modal,
+ * actualiza la tarjeta de vista previa y muestra el overlay.
+ * @param {number} id - Identificador único del usuario a editar.
+ */
 function abrirModalEditar(id) {
     const usr = usuarios.find(u => u.id === id);
     if (!usr) return;
@@ -280,6 +369,10 @@ function abrirModalEditar(id) {
     document.getElementById("modal-editar-overlay").style.display = "flex";
 }
 
+/**
+ * Sincroniza en tiempo real el avatar, el nombre y el correo mostrados en la
+ * tarjeta de vista previa superior del modal mientras el administrador escribe.
+ */
 function actualizarPreviewModal() {
     const nombre = document.getElementById("nombre-usuario").value || "Usuario";
     const email = document.getElementById("email-usuario").value || "";
@@ -289,17 +382,32 @@ function actualizarPreviewModal() {
     document.getElementById("modal-preview-email").textContent = email;
 }
 
+/**
+ * Oculta el modal de edición siempre que no exista una operación de guardado activa.
+ */
 function cerrarModal() {
     if (guardando) return;
     document.getElementById("modal-editar-overlay").style.display = "none";
 }
 
+/**
+ * Cierra el modal únicamente cuando el usuario hace clic directamente sobre el
+ * fondo oscuro exterior (`event.target === event.currentTarget`).
+ * @param {MouseEvent} event - Evento de clic en el overlay.
+ */
 function cerrarModalAfuera(event) {
     if (event.target === event.currentTarget && !guardando) {
         cerrarModal();
     }
 }
 
+/**
+ * Envía los datos editados del usuario al backend mediante una petición `PUT`,
+ * bloquea los botones durante la operación, actualiza el arreglo local `usuarios`
+ * y refresca las estadísticas y la tabla sin recargar la página.
+ * @async
+ * @param {SubmitEvent} event - Evento de envío del formulario del modal.
+ */
 async function guardarEdicion(event) {
     event.preventDefault();
     if (guardando) return;
@@ -338,6 +446,7 @@ async function guardarEdicion(event) {
             throw new Error(data?.error || "Error al actualizar la información");
         }
 
+        // Actualiza el registro en memoria y sincroniza la UI
         usuarios = usuarios.map(usr =>
             usr.id === id ? { ...usr, nombre, email, rol } : usr
         );
@@ -357,9 +466,17 @@ async function guardarEdicion(event) {
     }
 }
 
-/* ==========================================
-    ELIMINAR USUARIO
-    ========================================== */
+// ============================================================================
+// 6. ELIMINACIÓN DE USUARIO
+// ============================================================================
+
+/**
+ * Solicita confirmación al administrador y envía una petición `DELETE` al backend
+ * enviando el `id` tanto por parámetro de consulta (`?id=`) como en el cuerpo JSON.
+ * Si tiene éxito, remueve el usuario de la lista en memoria y actualiza la vista.
+ * @async
+ * @param {number} id - Identificador único del usuario a eliminar.
+ */
 async function eliminarUsuario(id) {
     if (!confirm("¿Estás seguro de que deseas eliminar este usuario?")) {
         return;
@@ -396,6 +513,7 @@ async function eliminarUsuario(id) {
             throw new Error(data?.error || "No se pudo eliminar el usuario");
         }
 
+        // Elimina el usuario del arreglo local y refresca contadores y tabla
         usuarios = usuarios.filter(usr => usr.id !== id);
         actualizarEstadisticas();
         renderizarTabla();

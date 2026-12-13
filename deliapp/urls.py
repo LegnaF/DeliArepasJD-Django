@@ -1,4 +1,3 @@
-
 from django.contrib.auth import views as django_auth_views
 from django.urls import path
 
@@ -239,6 +238,12 @@ urlpatterns = [
         'cliente/',
         views.cliente_dashboard,
         name='cliente'
+    ),
+
+    path(
+        'api/cliente/pedidos/<int:pedido_id>/cancelar/',
+        views.api_cliente_cancelar_pedido,
+        name='api_cliente_cancelar_pedido'
     ),
 
     # =====================================================

@@ -509,12 +509,74 @@ body.cliente-layout {
     font-weight: 600;
 }
 
+.pedido-pie-acciones {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn-cancelar-pedido {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 0 14px;
+    border: 1px solid #f2d0ce;
+    border-radius: 999px;
+    color: #bd4848;
+    background: var(--cl-red-soft);
+    font-family: inherit;
+    font-size: .78rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: var(--cl-transition);
+}
+
+.btn-cancelar-pedido:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: var(--cl-red);
+    color: #fff;
+    background: var(--cl-red);
+    box-shadow: 0 6px 16px rgba(214, 77, 77, .22);
+}
+
+.btn-cancelar-pedido:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
 .monto-total {
     color: var(--cl-orange-dark);
     font-family: "Manrope", "DM Sans", sans-serif;
     font-size: 1.25rem;
     font-weight: 800;
     letter-spacing: -.03em;
+}
+
+/* ==========================================================
+   NOTIFICACIÓN FLOTANTE (TOAST)
+   ========================================================== */
+
+.cliente-toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1000;
+    max-width: 360px;
+    padding: 13px 18px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 14px;
+    color: #fff;
+    background: var(--cl-text);
+    box-shadow: 0 14px 30px rgba(48, 37, 29, .24);
+    font-size: .88rem;
+    font-weight: 700;
+    animation: clFadeUp .25s ease both;
+}
+
+.cliente-toast.is-error {
+    background: var(--cl-red);
 }
 
 /* ==========================================================
@@ -654,5 +716,17 @@ body.cliente-layout {
     .tarjeta-pie {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .pedido-pie-acciones {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .cliente-toast {
+        right: 14px;
+        bottom: 14px;
+        left: 14px;
+        max-width: none;
     }
 }

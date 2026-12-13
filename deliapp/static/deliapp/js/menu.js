@@ -1,30 +1,57 @@
-
+/**
+- ============================================================================
+- MÓDULO DE MENÚ, CARRITO DE COMPRAS Y CHECKOUT (WOMPI / EFECTIVO)
+- ============================================================================
+- Gestiona la experiencia completa de compra del cliente en el catálogo:
+- - Filtrado en tiempo real por categoría y búsqueda sin distinción de tildes.
+- - Cálculo dinámico de precios con descuento y formato en pesos colombianos.
+- - Persistencia segura del carrito en `localStorage` con control de stock.
+- - Drawer lateral interactivo (abrir, cerrar, modificar cantidades, vaciar).
+- - Validación de límites mínimos y máximos en los campos del cliente.
+- - Envío de pedidos a la API de Django con protección CSRF y pasarela Wompi.
+ */
 document.addEventListener("DOMContentLoaded", () => {
     "use strict";
 
     // =========================================================
-    // 1. CONFIGURACIÓN GENERAL
+    // 1. CONFIGURACIÓN GENERAL Y ENDPOINTS
     // =========================================================
 
+    /** Atributos `data-*` inyectados en el <body> por la plantilla Django */
     const pageConfig = document.body?.dataset || {};
 
+    /** Clave única utilizada para persistir el carrito en localStorage */
     const STORAGE_KEY = "deliarepas_carrito_django";
 
+    /** Ruta de imagen de respaldo cuando falla la carga o no existe fotografía */
     const FALLBACK_IMG =
         pageConfig.fallbackImg || "/static/deliapp/img/arepa3.jpg";
 
+    /** Endpoint REST para registrar un nuevo pedido en Django */
     const URL_PEDIDOS =
         pageConfig.urlPedidos || "/api/pedidos/";
 
+    /** Endpoint REST para generar los parámetros de firma de Wompi */
     const URL_INICIAR_PAGO =
         pageConfig.urlIniciarPago || "/api/pagos/iniciar/";
 
+    /** Vista de retorno tras finalizar una transacción en el widget de Wompi */
     const URL_RETORNO_PAGO =
         pageConfig.urlRetornoPago || "/pagos/retorno/";
 
+    /** Vista de consulta de estado de pedido si el pago no se confirma de inmediato */
     const URL_CONSULTAR_PEDIDO =
         pageConfig.urlConsultarPedido || "/consultar-pedido/";
 
+    /** Límites de longitud para los campos del cliente */
+    const LIMITES_CAMPOS = {
+        nombre: { min: 3, max: 25 },
+        apellido: { min: 3, max: 25 },
+        telefono: { min: 7, max: 16 },
+        direccion: { min: 5, max: 120 }
+    };
+
+    /** Formateador numérico para moneda colombiana (COP) sin decimales */
     const dineroCOP = new Intl.NumberFormat("es-CO", {
         style: "currency",
         currency: "COP",
@@ -32,84 +59,55 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // =========================================================
-    // 2. ELEMENTOS DEL DOM
+    // 2. REFERENCIAS A ELEMENTOS DEL DOM Y ESTADO REACTIVO
     // =========================================================
 
-    const cards = [
-        ...document.querySelectorAll(".menu-card")
-    ];
-
+    const cards = [...document.querySelectorAll(".menu-card")];
     const searchInput = document.getElementById("searchInput");
     const btnClearSearch = document.getElementById("btnClearSearch");
-
-    const catButtons = [
-        ...document.querySelectorAll(".cat-chip")
-    ];
-
-    const menuSinResultados =
-        document.getElementById("menuSinResultados");
-
-    const btnResetFiltros =
-        document.getElementById("btnResetFiltros");
+    const catButtons = [...document.querySelectorAll(".cat-chip")];
+    const menuSinResultados = document.getElementById("menuSinResultados");
+    const btnResetFiltros = document.getElementById("btnResetFiltros");
 
     const toastEl = document.getElementById("menuToast");
     const toastText = document.getElementById("menuToastText");
 
-    const btnAbrirCarrito =
-        document.getElementById("btnAbrirCarrito");
+    const btnAbrirCarrito = document.getElementById("btnAbrirCarrito");
+    const btnCerrarCarrito = document.getElementById("btnCerrarCarrito");
+    const cartOverlay = document.getElementById("cartOverlay");
+    const cartBadge = document.getElementById("cartBadge");
+    const cartDrawerTitle = document.getElementById("cartDrawerTitle");
 
-    const btnCerrarCarrito =
-        document.getElementById("btnCerrarCarrito");
+    const cartEmptyView = document.getElementById("cartEmptyView");
+    const cartActiveView = document.getElementById("cartActiveView");
+    const cartSuccessView = document.getElementById("cartSuccessView");
+    const cartItemsList = document.getElementById("cartItemsList");
 
-    const cartOverlay =
-        document.getElementById("cartOverlay");
+    const cartSubtotal = document.getElementById("cartSubtotal");
+    const cartSubtotalItems = document.getElementById("cartSubtotalItems");
+    const cartTotalUnidades = document.getElementById("cartTotalUnidades");
 
-    const cartBadge =
-        document.getElementById("cartBadge");
+    const checkoutForm = document.getElementById("checkoutForm");
+    const nombreInput = document.getElementById("nombreCliente");
+    const apellidoInput = document.getElementById("apellidoCliente");
+    const telefonoInput = document.getElementById("telefonoCliente");
+    const direccionInput = document.getElementById("direccionCliente");
 
-    const cartDrawerTitle =
-        document.getElementById("cartDrawerTitle");
+    const btnConfirmarPedido = document.getElementById("btnConfirmarPedido");
+    const btnVaciarCarrito = document.getElementById("btnVaciarCarrito");
+    const radiosMetodoPago = [...document.querySelectorAll('input[name="metodoPago"]')];
 
-    const cartEmptyView =
-        document.getElementById("cartEmptyView");
-
-    const cartActiveView =
-        document.getElementById("cartActiveView");
-
-    const cartSuccessView =
-        document.getElementById("cartSuccessView");
-
-    const cartItemsList =
-        document.getElementById("cartItemsList");
-
-    const cartSubtotal =
-        document.getElementById("cartSubtotal");
-
-    const cartSubtotalItems =
-        document.getElementById("cartSubtotalItems");
-
-    const cartTotalUnidades =
-        document.getElementById("cartTotalUnidades");
-
-    const checkoutForm =
-        document.getElementById("checkoutForm");
-
-    const btnConfirmarPedido =
-        document.getElementById("btnConfirmarPedido");
-
-    const btnVaciarCarrito =
-        document.getElementById("btnVaciarCarrito");
-
-    const radiosMetodoPago = [
-        ...document.querySelectorAll('input[name="metodoPago"]')
-    ];
-
+    /** @type {string} Categoría seleccionada actualmente en los filtros */
     let categoriaActiva = "Todos";
+
+    /** @type {number|null} Identificador del temporizador activo del toast */
     let toastTimer = null;
+
+    /** @type {boolean} Bandera de bloqueo para evitar doble envío de pedido */
     let procesandoPedido = false;
 
     // =========================================================
-    // 3. UTILIDADES
+    // 3. UTILIDADES GENERALES, SEGURIDAD HTTP Y DOM
     // =========================================================
 
     function numeroSeguro(valor, minimo = 0) {
@@ -222,7 +220,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // =========================================================
-    // 4. ALMACENAMIENTO DEL CARRITO
+    // 4. PERSISTENCIA DEL CARRITO EN LOCALSTORAGE
     // =========================================================
 
     function cargarCarrito() {
@@ -258,13 +256,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 .map(item => ({
                     id: Number(item.id),
                     nombre: escaparTexto(item.nombre, "Producto"),
-                    precioUnitario: numeroSeguro(
-                        item.precioUnitario
-                    ),
-                    imagen: escaparTexto(
-                        item.imagen,
-                        FALLBACK_IMG
-                    ),
+                    precioUnitario: numeroSeguro(item.precioUnitario),
+                    imagen: escaparTexto(item.imagen, FALLBACK_IMG),
                     stock: numeroSeguro(item.stock),
                     cantidad: Number(item.cantidad)
                 }));
@@ -316,31 +309,22 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // =========================================================
-    // 5. PRECIOS Y DESCUENTOS
+    // 5. CÁLCULO DE PRECIOS Y DESCUENTOS
     // =========================================================
 
     function calcularPrecioFinal(precio, descuento) {
         const valor = numeroSeguro(precio);
+        const porcentaje = Math.min(100, numeroSeguro(descuento));
 
-        const porcentaje = Math.min(
-            100,
-            numeroSeguro(descuento)
-        );
-
-        return Math.round(
-            valor * (1 - porcentaje / 100)
-        );
+        return Math.round(valor * (1 - porcentaje / 100));
     }
 
     // =========================================================
-    // 6. MÉTODOS DE PAGO
+    // 6. SELECCIÓN Y UI DE MÉTODOS DE PAGO
     // =========================================================
 
     function obtenerMetodoPagoSeleccionado() {
-        const seleccionado = radiosMetodoPago.find(
-            radio => radio.checked
-        );
-
+        const seleccionado = radiosMetodoPago.find(radio => radio.checked);
         return seleccionado?.value || "EFECTIVO";
     }
 
@@ -348,16 +332,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const metodo = obtenerMetodoPagoSeleccionado();
 
         document.getElementById("labelPagoEfectivo")
-            ?.classList.toggle(
-                "seleccionado",
-                metodo === "EFECTIVO"
-            );
+            ?.classList.toggle("seleccionado", metodo === "EFECTIVO");
 
         document.getElementById("labelPagoOnline")
-            ?.classList.toggle(
-                "seleccionado",
-                metodo === "ONLINE"
-            );
+            ?.classList.toggle("seleccionado", metodo === "ONLINE");
 
         if (btnConfirmarPedido && !procesandoPedido) {
             btnConfirmarPedido.textContent =
@@ -368,14 +346,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     radiosMetodoPago.forEach(radio => {
-        radio.addEventListener(
-            "change",
-            actualizarBotonPago
-        );
+        radio.addEventListener("change", actualizarBotonPago);
     });
 
     // =========================================================
-    // 7. AGREGAR PRODUCTOS AL CARRITO
+    // 7. GESTIÓN DE ÍTEMS EN EL CARRITO
     // =========================================================
 
     function agregarProducto(producto) {
@@ -393,15 +368,11 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const existente = carrito.find(
-            item => item.id === producto.id
-        );
+        const existente = carrito.find(item => item.id === producto.id);
 
         if (existente) {
             if (existente.cantidad >= producto.stock) {
-                mostrarToast(
-                    "Ya alcanzaste el máximo disponible."
-                );
+                mostrarToast("Ya alcanzaste el máximo disponible.");
                 return;
             }
 
@@ -414,25 +385,15 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         guardarCarrito();
-
-        mostrarToast(
-            `${producto.nombre} añadido al carrito.`
-        );
+        mostrarToast(`${producto.nombre} añadido al carrito.`);
     }
 
-    // =========================================================
-    // 8. CANTIDADES Y ELIMINACIÓN
-    // =========================================================
-
     function cambiarCantidad(id, cambio) {
-        const producto = carrito.find(
-            item => item.id === id
-        );
+        const producto = carrito.find(item => item.id === id);
 
         if (!producto) return;
 
-        const nuevaCantidad =
-            producto.cantidad + cambio;
+        const nuevaCantidad = producto.cantidad + cambio;
 
         if (nuevaCantidad <= 0) {
             eliminarProducto(id);
@@ -440,87 +401,57 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (nuevaCantidad > producto.stock) {
-            mostrarToast(
-                "No hay más unidades disponibles."
-            );
+            mostrarToast("No hay más unidades disponibles.");
             return;
         }
 
         producto.cantidad = nuevaCantidad;
-
         guardarCarrito();
     }
 
     function eliminarProducto(id) {
-        carrito = carrito.filter(
-            item => item.id !== id
-        );
-
+        carrito = carrito.filter(item => item.id !== id);
         guardarCarrito();
-
         mostrarToast("Producto eliminado del carrito.");
     }
 
     // =========================================================
-    // 9. MOSTRAR PRECIOS Y BOTONES EN EL MENÚ
+    // 8. INICIALIZACIÓN DE TARJETAS DEL CATÁLOGO
     // =========================================================
 
     cards.forEach(card => {
         const precio = numeroSeguro(card.dataset.precio);
-        const descuento = numeroSeguro(
-            card.dataset.descuento
-        );
-
-        const precioFinal = calcularPrecioFinal(
-            precio,
-            descuento
-        );
+        const descuento = numeroSeguro(card.dataset.descuento);
+        const precioFinal = calcularPrecioFinal(precio, descuento);
 
         card.dataset.precioFinal = String(precioFinal);
 
-        const display = card.querySelector(
-            "[data-precio-display]"
-        );
-
-        const original = card.querySelector(
-            ".precio-original"
-        );
+        const display = card.querySelector("[data-precio-display]");
+        const original = card.querySelector(".precio-original");
 
         if (display) {
-            display.textContent =
-                dineroCOP.format(precioFinal);
+            display.textContent = dineroCOP.format(precioFinal);
         }
 
         if (original) {
-            original.textContent =
-                dineroCOP.format(precio);
+            original.textContent = dineroCOP.format(precio);
         }
 
-        const btnAgregar = card.querySelector(
-            ".btn-agregar"
-        );
+        const btnAgregar = card.querySelector(".btn-agregar");
 
         btnAgregar?.addEventListener("click", () => {
             agregarProducto({
                 id: Number(card.dataset.id),
-                nombre: escaparTexto(
-                    card.dataset.nombre,
-                    "Producto"
-                ),
+                nombre: escaparTexto(card.dataset.nombre, "Producto"),
                 precioUnitario: precioFinal,
-                imagen: escaparTexto(
-                    card.dataset.imagen,
-                    FALLBACK_IMG
-                ),
-                stock: numeroSeguro(
-                    card.dataset.stock
-                )
+                imagen: escaparTexto(card.dataset.imagen, FALLBACK_IMG),
+                stock: numeroSeguro(card.dataset.stock)
             });
         });
     });
 
     // =========================================================
-    // 10. RENDERIZAR EL CARRITO
+    // 9. RENDERIZADO DEL PANEL LATERAL DEL CARRITO
     // =========================================================
 
     function renderCarrito() {
@@ -530,63 +461,28 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         const subtotal = carrito.reduce(
-            (total, item) =>
-                total +
-                item.precioUnitario * item.cantidad,
+            (total, item) => total + item.precioUnitario * item.cantidad,
             0
         );
 
-        if (cartBadge) {
-            cartBadge.textContent = String(totalItems);
-        }
-
-        if (cartDrawerTitle) {
-            cartDrawerTitle.textContent =
-                `Tu Pedido (${totalItems})`;
-        }
-
-        if (cartSubtotal) {
-            cartSubtotal.textContent =
-                dineroCOP.format(subtotal);
-        }
-
-        if (cartSubtotalItems) {
-            cartSubtotalItems.textContent =
-                dineroCOP.format(subtotal);
-        }
-
-        if (cartTotalUnidades) {
-            cartTotalUnidades.textContent =
-                String(totalItems);
-        }
-
-        if (cartSuccessView) {
-            cartSuccessView.hidden = true;
-        }
+        if (cartBadge) cartBadge.textContent = String(totalItems);
+        if (cartDrawerTitle) cartDrawerTitle.textContent = `Tu Pedido (${totalItems})`;
+        if (cartSubtotal) cartSubtotal.textContent = dineroCOP.format(subtotal);
+        if (cartSubtotalItems) cartSubtotalItems.textContent = dineroCOP.format(subtotal);
+        if (cartTotalUnidades) cartTotalUnidades.textContent = String(totalItems);
+        if (cartSuccessView) cartSuccessView.hidden = true;
 
         if (carrito.length === 0) {
-            if (cartEmptyView) {
-                cartEmptyView.hidden = false;
-            }
-
-            if (cartActiveView) {
-                cartActiveView.hidden = true;
-            }
+            if (cartEmptyView) cartEmptyView.hidden = false;
+            if (cartActiveView) cartActiveView.hidden = true;
 
             cartItemsList?.replaceChildren();
-
             actualizarBotonPago();
-
             return;
         }
 
-        if (cartEmptyView) {
-            cartEmptyView.hidden = true;
-        }
-
-        if (cartActiveView) {
-            cartActiveView.hidden = false;
-        }
+        if (cartEmptyView) cartEmptyView.hidden = true;
+        if (cartActiveView) cartActiveView.hidden = false;
 
         if (!cartItemsList) {
             actualizarBotonPago();
@@ -599,9 +495,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const fila = document.createElement("div");
             fila.className = "cart-item";
 
-            // Imagen del producto
             const imagen = document.createElement("img");
-
             imagen.className = "cart-item-img";
             imagen.src = item.imagen || FALLBACK_IMG;
             imagen.alt = item.nombre;
@@ -612,107 +506,43 @@ document.addEventListener("DOMContentLoaded", () => {
                 imagen.src = FALLBACK_IMG;
             };
 
-            // Información del producto
             const detalles = document.createElement("div");
-
             detalles.className = "cart-item-details";
 
-            const nombre = crearTexto(
-                "h4",
-                "",
-                item.nombre
-            );
-
+            const nombre = crearTexto("h4", "", item.nombre);
             const precio = crearTexto(
                 "span",
                 "cart-item-price",
-                dineroCOP.format(
-                    item.precioUnitario * item.cantidad
-                )
+                dineroCOP.format(item.precioUnitario * item.cantidad)
             );
 
-            // Controles de cantidad
             const controles = document.createElement("div");
-
             controles.className = "cart-item-controls";
 
-            const menos = crearTexto(
-                "button",
-                "",
-                "−"
-            );
-
+            const menos = crearTexto("button", "", "−");
             menos.type = "button";
+            menos.setAttribute("aria-label", `Disminuir cantidad de ${item.nombre}`);
 
-            menos.setAttribute(
-                "aria-label",
-                `Disminuir cantidad de ${item.nombre}`
-            );
+            const cantidad = crearTexto("span", "", String(item.cantidad));
 
-            const cantidad = crearTexto(
-                "span",
-                "",
-                String(item.cantidad)
-            );
-
-            const mas = crearTexto(
-                "button",
-                "",
-                "+"
-            );
-
+            const mas = crearTexto("button", "", "+");
             mas.type = "button";
+            mas.setAttribute("aria-label", `Aumentar cantidad de ${item.nombre}`);
 
-            mas.setAttribute(
-                "aria-label",
-                `Aumentar cantidad de ${item.nombre}`
-            );
+            menos.addEventListener("click", () => cambiarCantidad(item.id, -1));
+            mas.addEventListener("click", () => cambiarCantidad(item.id, 1));
 
-            menos.addEventListener("click", () => {
-                cambiarCantidad(item.id, -1);
-            });
+            controles.append(menos, cantidad, mas);
+            detalles.append(nombre, precio, controles);
 
-            mas.addEventListener("click", () => {
-                cambiarCantidad(item.id, 1);
-            });
-
-            controles.append(
-                menos,
-                cantidad,
-                mas
-            );
-
-            detalles.append(
-                nombre,
-                precio,
-                controles
-            );
-
-            // Botón eliminar
-            const eliminar = crearTexto(
-                "button",
-                "cart-remove-btn",
-                "×"
-            );
-
+            const eliminar = crearTexto("button", "cart-remove-btn", "×");
             eliminar.type = "button";
             eliminar.title = "Eliminar producto";
+            eliminar.setAttribute("aria-label", `Eliminar ${item.nombre}`);
 
-            eliminar.setAttribute(
-                "aria-label",
-                `Eliminar ${item.nombre}`
-            );
+            eliminar.addEventListener("click", () => eliminarProducto(item.id));
 
-            eliminar.addEventListener("click", () => {
-                eliminarProducto(item.id);
-            });
-
-            fila.append(
-                imagen,
-                detalles,
-                eliminar
-            );
-
+            fila.append(imagen, detalles, eliminar);
             cartItemsList.appendChild(fila);
         });
 
@@ -720,47 +550,30 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // =========================================================
-    // 11. BÚSQUEDA Y FILTROS
+    // 10. BÚSQUEDA Y FILTRADO DEL MENÚ
     // =========================================================
 
     function filtrarMenu() {
-        const texto = normalizarTexto(
-            searchInput?.value || ""
-        );
-
+        const texto = normalizarTexto(searchInput?.value || "");
         let visibles = 0;
 
         cards.forEach(card => {
-            const nombre = normalizarTexto(
-                card.dataset.nombre
-            );
-
-            const descripcion = normalizarTexto(
-                card.dataset.descripcion
-            );
-
-            const categoria = normalizarTexto(
-                card.dataset.categoria || "Arepas"
-            );
+            const nombre = normalizarTexto(card.dataset.nombre);
+            const descripcion = normalizarTexto(card.dataset.descripcion);
+            const categoria = normalizarTexto(card.dataset.categoria || "Arepas");
 
             const coincideCategoria =
                 categoriaActiva === "Todos" ||
-                categoria === normalizarTexto(
-                    categoriaActiva
-                );
+                categoria === normalizarTexto(categoriaActiva);
 
             const coincideTexto =
                 nombre.includes(texto) ||
                 descripcion.includes(texto);
 
-            const mostrar =
-                coincideCategoria && coincideTexto;
-
+            const mostrar = coincideCategoria && coincideTexto;
             card.hidden = !mostrar;
 
-            if (mostrar) {
-                visibles++;
-            }
+            if (mostrar) visibles++;
         });
 
         if (btnClearSearch) {
@@ -772,18 +585,12 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    searchInput?.addEventListener(
-        "input",
-        filtrarMenu
-    );
+    searchInput?.addEventListener("input", filtrarMenu);
 
     btnClearSearch?.addEventListener("click", () => {
         if (!searchInput) return;
-
         searchInput.value = "";
-
         filtrarMenu();
-
         searchInput.focus();
     });
 
@@ -791,57 +598,32 @@ document.addEventListener("DOMContentLoaded", () => {
         button.addEventListener("click", () => {
             catButtons.forEach(item => {
                 item.classList.remove("activo");
-
-                item.setAttribute(
-                    "aria-pressed",
-                    "false"
-                );
+                item.setAttribute("aria-pressed", "false");
             });
 
             button.classList.add("activo");
+            button.setAttribute("aria-pressed", "true");
 
-            button.setAttribute(
-                "aria-pressed",
-                "true"
-            );
-
-            categoriaActiva =
-                button.dataset.categoria || "Todos";
-
+            categoriaActiva = button.dataset.categoria || "Todos";
             filtrarMenu();
         });
     });
 
-    btnResetFiltros?.addEventListener(
-        "click",
-        () => {
-            if (searchInput) {
-                searchInput.value = "";
-            }
+    btnResetFiltros?.addEventListener("click", () => {
+        if (searchInput) searchInput.value = "";
+        categoriaActiva = "Todos";
 
-            categoriaActiva = "Todos";
+        catButtons.forEach(button => {
+            const activo = button.dataset.categoria === "Todos";
+            button.classList.toggle("activo", activo);
+            button.setAttribute("aria-pressed", String(activo));
+        });
 
-            catButtons.forEach(button => {
-                const activo =
-                    button.dataset.categoria === "Todos";
-
-                button.classList.toggle(
-                    "activo",
-                    activo
-                );
-
-                button.setAttribute(
-                    "aria-pressed",
-                    String(activo)
-                );
-            });
-
-            filtrarMenu();
-        }
-    );
+        filtrarMenu();
+    });
 
     // =========================================================
-    // 12. ABRIR Y CERRAR CARRITO
+    // 11. APERTURA, CIERRE Y VACIADO DEL CARRITO
     // =========================================================
 
     function abrirCarrito() {
@@ -851,10 +633,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         cartOverlay.hidden = false;
         cartOverlay.style.display = "flex";
-
-        document.body.classList.add(
-            "carrito-abierto"
-        );
+        document.body.classList.add("carrito-abierto");
 
         btnCerrarCarrito?.focus();
     }
@@ -863,135 +642,133 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!cartOverlay) return;
 
         ocultarCarrito();
-
         btnAbrirCarrito?.focus();
     }
 
-    btnAbrirCarrito?.addEventListener(
-        "click",
-        abrirCarrito
-    );
+    btnAbrirCarrito?.addEventListener("click", abrirCarrito);
+    btnCerrarCarrito?.addEventListener("click", cerrarCarrito);
+    document.getElementById("btnExplorarMenu")?.addEventListener("click", cerrarCarrito);
+    document.getElementById("btnContinuarComprando")?.addEventListener("click", cerrarCarrito);
 
-    btnCerrarCarrito?.addEventListener(
-        "click",
-        cerrarCarrito
-    );
+    cartOverlay?.addEventListener("click", event => {
+        if (event.target === cartOverlay) cerrarCarrito();
+    });
 
-    document.getElementById("btnExplorarMenu")
-        ?.addEventListener(
-            "click",
-            cerrarCarrito
-        );
-
-    document.getElementById("btnContinuarComprando")
-        ?.addEventListener(
-            "click",
-            cerrarCarrito
-        );
-
-    cartOverlay?.addEventListener(
-        "click",
-        event => {
-            if (event.target === cartOverlay) {
-                cerrarCarrito();
-            }
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && cartOverlay && !cartOverlay.hidden) {
+            cerrarCarrito();
         }
-    );
+    });
 
-    document.addEventListener(
-        "keydown",
-        event => {
-            if (
-                event.key === "Escape" &&
-                cartOverlay &&
-                !cartOverlay.hidden
-            ) {
-                cerrarCarrito();
-            }
-        }
-    );
+    btnVaciarCarrito?.addEventListener("click", () => {
+        if (carrito.length === 0) return;
+
+        carrito = [];
+        guardarCarrito();
+        mostrarToast("Se vació tu carrito.");
+    });
 
     // =========================================================
-    // 13. VACIAR CARRITO
+    // 12. CONFIGURACIÓN Y VALIDACIÓN DE CAMPOS DEL CLIENTE
     // =========================================================
 
-    btnVaciarCarrito?.addEventListener(
-        "click",
-        () => {
-            if (carrito.length === 0) {
-                return;
+    /**
+     * Aplica dinámicamente los atributos `minLength` y `maxLength` desde JS,
+     * recorta valores iniciales largos y bloquea excedentes en tiempo real.
+     */
+    function configurarLimitesCampos() {
+        const configuracion = [
+            { input: nombreInput, limites: LIMITES_CAMPOS.nombre, soloLetras: true },
+            { input: apellidoInput, limites: LIMITES_CAMPOS.apellido, soloLetras: true },
+            { input: telefonoInput, limites: LIMITES_CAMPOS.telefono, soloLetras: false },
+            { input: direccionInput, limites: LIMITES_CAMPOS.direccion, soloLetras: false }
+        ];
+
+        configuracion.forEach(({ input, limites, soloLetras }) => {
+            if (!input) return;
+
+            input.minLength = limites.min;
+            input.maxLength = limites.max;
+
+            if (input.value.length > limites.max) {
+                input.value = input.value.slice(0, limites.max);
             }
 
-            carrito = [];
+            input.addEventListener("input", () => {
+                if (soloLetras) {
+                    input.value = input.value.replace(
+                        /[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ '\-]/g,
+                        ""
+                    );
+                }
 
-            guardarCarrito();
+                if (input.value.length > limites.max) {
+                    input.value = input.value.slice(0, limites.max);
+                }
+            });
+        });
+    }
 
-            mostrarToast("Se vació tu carrito.");
-        }
-    );
-
-    // =========================================================
-    // 14. VALIDAR DATOS DEL CLIENTE
-    // =========================================================
-
+    /**
+     * Lee y valida los campos de entrega del formulario de checkout.
+     * @returns {{nombre: string, apellido: string, telefono: string, direccion: string}}
+     */
     function obtenerDatosCliente() {
-        const nombreInput =
-            document.getElementById("nombreCliente");
-
-        const telefonoInput =
-            document.getElementById("telefonoCliente");
-
-        const direccionInput =
-            document.getElementById("direccionCliente");
-
-        if (
-            !nombreInput ||
-            !telefonoInput ||
-            !direccionInput
-        ) {
-            throw new Error(
-                "No se encontraron todos los campos del pedido."
-            );
+        if (!nombreInput || !apellidoInput || !telefonoInput || !direccionInput) {
+            throw new Error("No se encontraron todos los campos del pedido.");
         }
 
         const nombre = nombreInput.value.trim();
+        const apellido = apellidoInput.value.trim();
         const telefono = telefonoInput.value.trim();
         const direccion = direccionInput.value.trim();
 
-        if (!nombre || !telefono || !direccion) {
+        if (!nombre || !apellido || !telefono || !direccion) {
+            throw new Error("Completa todos los datos obligatorios.");
+        }
+
+        if (
+            nombre.length < LIMITES_CAMPOS.nombre.min ||
+            nombre.length > LIMITES_CAMPOS.nombre.max
+        ) {
+            nombreInput.focus();
             throw new Error(
-                "Completa todos los datos obligatorios."
+                `El nombre debe tener entre ${LIMITES_CAMPOS.nombre.min} y ${LIMITES_CAMPOS.nombre.max} caracteres.`
             );
         }
 
-        if (nombre.length < 3) {
+        if (
+            apellido.length < LIMITES_CAMPOS.apellido.min ||
+            apellido.length > LIMITES_CAMPOS.apellido.max
+        ) {
+            apellidoInput.focus();
             throw new Error(
-                "El nombre debe tener al menos 3 caracteres."
+                `El apellido debe tener entre ${LIMITES_CAMPOS.apellido.min} y ${LIMITES_CAMPOS.apellido.max} caracteres.`
             );
         }
 
-        if (telefono.length < 7) {
+        if (
+            telefono.length < LIMITES_CAMPOS.telefono.min ||
+            telefono.length > LIMITES_CAMPOS.telefono.max
+        ) {
+            telefonoInput.focus();
             throw new Error(
-                "Verifica que el número de teléfono sea correcto."
+                `El teléfono debe tener entre ${LIMITES_CAMPOS.telefono.min} y ${LIMITES_CAMPOS.telefono.max} caracteres.`
             );
         }
 
-        if (direccion.length < 5) {
+        if (
+            direccion.length < LIMITES_CAMPOS.direccion.min ||
+            direccion.length > LIMITES_CAMPOS.direccion.max
+        ) {
+            direccionInput.focus();
             throw new Error(
-                "Escribe una dirección más completa."
+                `La dirección debe tener entre ${LIMITES_CAMPOS.direccion.min} y ${LIMITES_CAMPOS.direccion.max} caracteres.`
             );
         }
 
-        return {
-            nombre,
-            telefono,
-            direccion
-        };
+        return { nombre, apellido, telefono, direccion };
     }
-
-    // =========================================================
-    // 15. CREAR PEDIDO EN EL SERVIDOR
-    // =========================================================
 
     async function enviarPedido(payload, csrfToken) {
         const respuesta = await fetch(URL_PEDIDOS, {
@@ -1020,26 +797,15 @@ document.addEventListener("DOMContentLoaded", () => {
         return datos;
     }
 
-    // =========================================================
-    // 16. INICIAR PAGO CON WOMPI
-    // =========================================================
-
     async function iniciarPago(pedido, csrfToken) {
-        const respuesta = await fetch(
-            URL_INICIAR_PAGO,
-            {
-                method: "POST",
-                credentials: "same-origin",
-                headers: obtenerCabeceras(csrfToken),
-                body: JSON.stringify({
-                    pedidoId: pedido.id
-                })
-            }
-        );
+        const respuesta = await fetch(URL_INICIAR_PAGO, {
+            method: "POST",
+            credentials: "same-origin",
+            headers: obtenerCabeceras(csrfToken),
+            body: JSON.stringify({ pedidoId: pedido.id })
+        });
 
-        const datosPago = await leerRespuestaAPI(
-            respuesta
-        );
+        const datosPago = await leerRespuestaAPI(respuesta);
 
         if (!respuesta.ok || !datosPago.ok) {
             throw new Error(
@@ -1064,7 +830,8 @@ document.addEventListener("DOMContentLoaded", () => {
         ];
 
         const faltantes = camposNecesarios.filter(
-            campo => datosPago[campo] === undefined ||
+            campo =>
+                datosPago[campo] === undefined ||
                 datosPago[campo] === null ||
                 datosPago[campo] === ""
         );
@@ -1075,9 +842,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         }
 
-        const telefonoLimpio = String(
-            datosPago.customer_phone || ""
-        )
+        const telefonoLimpio = String(datosPago.customer_phone || "")
             .replace(/\D/g, "")
             .replace(/^57/, "");
 
@@ -1086,11 +851,9 @@ document.addEventListener("DOMContentLoaded", () => {
             amountInCents: datosPago.amount_in_cents,
             reference: datosPago.reference,
             publicKey: datosPago.public_key,
-
             signature: {
                 integrity: datosPago.signature_integrity
             },
-
             customerData: {
                 fullName: datosPago.customer_name || "",
                 phoneNumber: telefonoLimpio,
@@ -1111,12 +874,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 window.location.href =
                     `${URL_RETORNO_PAGO}?${parametros.toString()}`;
-
                 return;
             }
 
-            // Si el cliente cierra o cancela el widget,
-            // no se vacía el carrito automáticamente.
             mostrarToast(
                 "El pago no fue confirmado. Puedes consultar el estado de tu pedido."
             );
@@ -1125,193 +885,127 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // =========================================================
-    // 17. MOSTRAR CONFIRMACIÓN DE PEDIDO EN EFECTIVO
-    // =========================================================
-
     function mostrarPedidoConfirmado(datos, nombre) {
         limpiarCarritoGuardado();
-
         checkoutForm?.reset();
 
-        if (cartBadge) {
-            cartBadge.textContent = "0";
-        }
+        if (cartBadge) cartBadge.textContent = "0";
+        if (cartDrawerTitle) cartDrawerTitle.textContent = "¡Pedido confirmado!";
 
-        if (cartDrawerTitle) {
-            cartDrawerTitle.textContent =
-                "¡Pedido confirmado!";
-        }
-
-        const successClienteTitle =
-            document.getElementById("successClienteTitle");
-
-        const successPedidoId =
-            document.getElementById("successPedidoId");
-
-        const successMetodoText =
-            document.getElementById("successMetodoText");
-
-        const successTotalText =
-            document.getElementById("successTotalText");
+        const successClienteTitle = document.getElementById("successClienteTitle");
+        const successPedidoId = document.getElementById("successPedidoId");
+        const successMetodoText = document.getElementById("successMetodoText");
+        const successTotalText = document.getElementById("successTotalText");
 
         if (successClienteTitle) {
-            successClienteTitle.textContent =
-                `¡Gracias por tu compra, ${nombre}!`;
+            successClienteTitle.textContent = `¡Gracias por tu compra, ${nombre}!`;
         }
-
         if (successPedidoId) {
-            successPedidoId.textContent =
-                `#${datos.id}`;
+            successPedidoId.textContent = `#${datos.id}`;
         }
-
         if (successMetodoText) {
             successMetodoText.textContent =
                 "Método seleccionado: Pago en efectivo contra entrega";
         }
-
         if (successTotalText) {
             successTotalText.textContent =
-                `Total: ${dineroCOP.format(
-                    numeroSeguro(datos.total)
-                )}`;
+                `Total: ${dineroCOP.format(numeroSeguro(datos.total))}`;
         }
 
-        if (cartEmptyView) {
-            cartEmptyView.hidden = true;
-        }
-
-        if (cartActiveView) {
-            cartActiveView.hidden = true;
-        }
-
-        if (cartSuccessView) {
-            cartSuccessView.hidden = false;
-        }
+        if (cartEmptyView) cartEmptyView.hidden = true;
+        if (cartActiveView) cartActiveView.hidden = true;
+        if (cartSuccessView) cartSuccessView.hidden = false;
     }
 
-    // =========================================================
-    // 18. PROCESAR FORMULARIO DE COMPRA
-    // =========================================================
+    checkoutForm?.addEventListener("submit", async event => {
+        event.preventDefault();
 
-    checkoutForm?.addEventListener(
-        "submit",
-        async event => {
-            event.preventDefault();
+        if (procesandoPedido) return;
 
-            if (procesandoPedido) {
-                return;
-            }
-
-            if (carrito.length === 0) {
-                mostrarToast(
-                    "Agrega productos antes de confirmar."
-                );
-                return;
-            }
-
-            try {
-                const cliente = obtenerDatosCliente();
-
-                const csrfToken = obtenerCSRFToken();
-
-                if (!csrfToken) {
-                    throw new Error(
-                        "No se pudo validar el formulario. Recarga la página."
-                    );
-                }
-
-                const metodoPago =
-                    obtenerMetodoPagoSeleccionado();
-
-                if (
-                    metodoPago !== "EFECTIVO" &&
-                    metodoPago !== "ONLINE"
-                ) {
-                    throw new Error(
-                        "Selecciona un método de pago válido."
-                    );
-                }
-
-                const payloadPedido = {
-                    clienteNombre: cliente.nombre,
-                    telefono: cliente.telefono,
-                    direccion: cliente.direccion,
-                    metodoPago: metodoPago,
-
-                    items: carrito.map(item => ({
-                        productoId: item.id,
-                        cantidad: item.cantidad
-                    }))
-                };
-
-                procesandoPedido = true;
-
-                if (btnConfirmarPedido) {
-                    btnConfirmarPedido.disabled = true;
-
-                    btnConfirmarPedido.textContent =
-                        metodoPago === "ONLINE"
-                            ? "Conectando con pasarela..."
-                            : "Procesando pedido...";
-                }
-
-                const datos = await enviarPedido(
-                    payloadPedido,
-                    csrfToken
-                );
-
-                if (metodoPago === "ONLINE") {
-                    try {
-                        await iniciarPago(
-                            datos,
-                            csrfToken
-                        );
-                    } catch (errorPago) {
-                        throw new Error(
-                            `El pedido #${datos.id} fue registrado, pero no se pudo iniciar el pago: ${errorPago.message} Consulta su estado antes de volver a realizar la compra.`
-                        );
-                    }
-
-                    return;
-                }
-
-                mostrarPedidoConfirmado(
-                    datos,
-                    cliente.nombre
-                );
-
-            } catch (error) {
-                console.error(
-                    "Error al procesar el pedido:",
-                    error
-                );
-
-                mostrarToast(
-                    error.message ||
-                    "Ocurrió un error al procesar tu pedido."
-                );
-
-            } finally {
-                procesandoPedido = false;
-
-                if (btnConfirmarPedido) {
-                    btnConfirmarPedido.disabled = false;
-                }
-
-                actualizarBotonPago();
-            }
+        if (carrito.length === 0) {
+            mostrarToast("Agrega productos antes de confirmar.");
+            return;
         }
-    );
+
+        try {
+            const cliente = obtenerDatosCliente();
+            const csrfToken = obtenerCSRFToken();
+
+            if (!csrfToken) {
+                throw new Error(
+                    "No se pudo validar el formulario. Recarga la página."
+                );
+            }
+
+            const metodoPago = obtenerMetodoPagoSeleccionado();
+
+            if (metodoPago !== "EFECTIVO" && metodoPago !== "ONLINE") {
+                throw new Error("Selecciona un método de pago válido.");
+            }
+
+            const payloadPedido = {
+                clienteNombre: cliente.nombre,
+                clienteApellido: cliente.apellido,
+                telefono: cliente.telefono,
+                direccion: cliente.direccion,
+                metodoPago: metodoPago,
+                items: carrito.map(item => ({
+                    productoId: item.id,
+                    cantidad: item.cantidad
+                }))
+            };
+
+            procesandoPedido = true;
+
+            if (btnConfirmarPedido) {
+                btnConfirmarPedido.disabled = true;
+                btnConfirmarPedido.textContent =
+                    metodoPago === "ONLINE"
+                        ? "Conectando con pasarela..."
+                        : "Procesando pedido...";
+            }
+
+            const datos = await enviarPedido(payloadPedido, csrfToken);
+
+            if (metodoPago === "ONLINE") {
+                try {
+                    await iniciarPago(datos, csrfToken);
+                } catch (errorPago) {
+                    throw new Error(
+                        `El pedido #${datos.id} fue registrado, pero no se pudo iniciar el pago: ${errorPago.message} Consulta su estado antes de volver a realizar la compra.`
+                    );
+                }
+
+                return;
+            }
+
+            mostrarPedidoConfirmado(datos, `${cliente.nombre} ${cliente.apellido}`);
+
+        } catch (error) {
+            console.error("Error al procesar el pedido:", error);
+
+            mostrarToast(
+                error.message ||
+                "Ocurrió un error al procesar tu pedido."
+            );
+
+        } finally {
+            procesandoPedido = false;
+
+            if (btnConfirmarPedido) {
+                btnConfirmarPedido.disabled = false;
+            }
+
+            actualizarBotonPago();
+        }
+    });
 
     // =========================================================
-    // 19. INICIALIZACIÓN
+    // 13. INICIALIZACIÓN AL CARGAR LA PÁGINA
     // =========================================================
 
+    configurarLimitesCampos();
     renderCarrito();
-
     filtrarMenu();
-
     actualizarBotonPago();
-
 });

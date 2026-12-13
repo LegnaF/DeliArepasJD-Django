@@ -420,11 +420,12 @@
                             placeholder="correo@ejemplo.com"
                             autocomplete="email"
                             value="{{ email_bloqueado|default:'' }}"
+                            minlength="4"
+                            maxlength="64"
                             {% if bloqueo_activo %}disabled{% endif %}
                             required
                             autofocus
                         >
-
                     </div>
 
                 </div>
@@ -486,6 +487,8 @@
                             name="password"
                             placeholder="Escribe tu contraseña"
                             autocomplete="current-password"
+                            minlength="8"
+                            maxlength="30"
                             {% if bloqueo_activo %}disabled{% endif %}
                             required
                         >

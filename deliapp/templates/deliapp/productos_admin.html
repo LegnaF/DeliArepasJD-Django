@@ -1,35 +1,46 @@
+
 {% load static %}
+<!-- Carga los archivos estáticos del proyecto, como CSS, JavaScript e imágenes. -->
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <!-- Configuración básica del documento HTML. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Título que aparece en la pestaña del navegador. -->
     <title>Gestión de arepas | Deli Arepas JD</title>
 
+    <!-- Vincula los estilos CSS de la página de administración de productos. -->
     <link rel="stylesheet" href="{% static 'deliapp/css/productos_admin.css' %}?v=20261118-2">
 </head>
 
 <body>
 
+<!-- Contenedor principal de la página de gestión de productos. -->
 <main class="products-page">
 
-    <!-- ENCABEZADO -->
+    <!-- ENCABEZADO: contiene el enlace para regresar, el título y el botón de registro. -->
     <header class="products-header">
 
         <div class="header-content">
 
+            <!-- Enlace para regresar al panel de administración. -->
             <a class="back-link" href="{% url 'admin_dashboard' %}">
                 <span aria-hidden="true">←</span>
                 Volver al panel
             </a>
 
+            <!-- Identificación de la sección administrativa. -->
             <span class="eyebrow">
                 DELI AREPAS JD / ADMINISTRACIÓN
             </span>
 
+            <!-- Título principal de la página. -->
             <h1>Gestión de arepas</h1>
 
+            <!-- Descripción de las funciones disponibles en esta sección. -->
             <p>
                 Administra el catálogo, las fotografías, los precios
                 y las existencias de tus productos.
@@ -37,6 +48,7 @@
 
         </div>
 
+        <!-- Botón que redirige al formulario para registrar una nueva arepa. -->
         <a class="primary-button" href="{% url 'producto_crear' %}">
             <span aria-hidden="true">＋</span>
             Registrar arepa
@@ -45,13 +57,15 @@
     </header>
 
 
-    <!-- MENSAJES -->
+    <!-- MENSAJES: muestra las notificaciones enviadas desde las vistas de Django. -->
     {% if messages %}
 
         <section class="messages" aria-live="polite">
 
+            <!-- Recorre los mensajes disponibles para mostrarlos en pantalla. -->
             {% for message in messages %}
 
+                <!-- Muestra el contenido y la categoría del mensaje. -->
                 <div class="message {{ message.tags }}">
                     {{ message }}
                 </div>
@@ -63,9 +77,10 @@
     {% endif %}
 
 
-    <!-- INDICADORES -->
+    <!-- INDICADORES: presenta un resumen de los productos registrados. -->
     <section class="summary-grid">
 
+        <!-- Tarjeta que muestra la cantidad total de productos registrados. -->
         <article class="summary-card">
 
             <div class="summary-icon icon-products">
@@ -77,6 +92,7 @@
                     Productos registrados
                 </span>
 
+                <!-- Muestra el total de productos. Si no hay valor, muestra 0. -->
                 <strong>{{ total_productos|default:0 }}</strong>
 
                 <small>Catálogo completo</small>
@@ -85,6 +101,7 @@
         </article>
 
 
+        <!-- Tarjeta que muestra la cantidad de productos activos. -->
         <article class="summary-card">
 
             <div class="summary-icon icon-active">
@@ -96,6 +113,7 @@
                     Productos activos
                 </span>
 
+                <!-- Muestra el número de productos disponibles en el menú. -->
                 <strong>{{ productos_activos|default:0 }}</strong>
 
                 <small>Disponibles en el menú</small>
@@ -104,6 +122,7 @@
         </article>
 
 
+        <!-- Tarjeta que muestra la cantidad de productos agotados. -->
         <article class="summary-card">
 
             <div class="summary-icon icon-empty">
@@ -115,6 +134,7 @@
                     Productos agotados
                 </span>
 
+                <!-- Muestra el total de productos que necesitan reposición. -->
                 <strong>{{ productos_agotados|default:0 }}</strong>
 
                 <small>Requieren reposición</small>
@@ -125,13 +145,14 @@
     </section>
 
 
-    <!-- CATÁLOGO -->
+    <!-- CATÁLOGO: sección donde se consultan y administran las arepas. -->
     <section class="catalog-panel">
 
         <div class="catalog-heading">
 
             <div>
 
+                <!-- Identificación y título del catálogo. -->
                 <span class="eyebrow">
                     INVENTARIO Y CATÁLOGO
                 </span>
@@ -144,12 +165,15 @@
 
             </div>
 
+            <!-- Comprueba si existen productos para habilitar el buscador. -->
             {% if productos %}
 
                 <div class="search-box">
 
+                    <!-- Icono decorativo del buscador. -->
                     <span aria-hidden="true">⌕</span>
 
+                    <!-- Campo que permite buscar productos por nombre o descripción. -->
                     <input
                         id="product-search"
                         type="search"
@@ -165,14 +189,21 @@
         </div>
 
 
+        <!-- Comprueba si hay productos registrados para mostrar la tabla. -->
         {% if productos %}
 
+            <!-- Muestra la cantidad de productos visibles y el total registrado. -->
             <div class="catalog-count">
 
                 <span>
                     Mostrando
+
+                    <!-- Este contador se actualiza mediante JavaScript. -->
                     <strong id="visible-count">{{ productos|length }}</strong>
+
                     de
+
+                    <!-- Cantidad total de productos enviada desde Django. -->
                     <strong>{{ total_productos }}</strong>
                     productos
                 </span>
@@ -180,10 +211,13 @@
             </div>
 
 
+            <!-- Contenedor que permite organizar la tabla del catálogo. -->
             <div class="table-wrap">
 
+                <!-- Tabla con la información de los productos registrados. -->
                 <table>
 
+                    <!-- ENCABEZADOS: identifican los datos de cada columna. -->
                     <thead>
 
                         <tr>
@@ -198,24 +232,30 @@
                     </thead>
 
 
+                    <!-- CUERPO DE LA TABLA: contiene los productos registrados. -->
                     <tbody id="product-table">
 
+                        <!-- Recorre la lista de productos enviada desde Django. -->
                         {% for item in productos %}
 
+                            <!-- Guarda el nombre y la descripción en minúsculas
+                                 para facilitar la búsqueda con JavaScript. -->
                             <tr
                                 data-name="{{ item.nombre|lower }}"
                                 data-description="{{ item.descripcion|default:''|lower }}"
                             >
 
-                                <!-- PRODUCTO -->
+                                <!-- COLUMNA PRODUCTO: muestra la imagen y los datos de la arepa. -->
                                 <td>
 
                                     <div class="product-cell">
 
                                         <div class="product-image">
 
+                                            <!-- Comprueba si el producto tiene una imagen registrada. -->
                                             {% if item.imagen_archivo %}
 
+                                                <!-- Muestra la imagen almacenada del producto. -->
                                                 <img
                                                     src="{{ item.imagen_archivo.url }}"
                                                     alt="{{ item.nombre }}"
@@ -224,6 +264,7 @@
 
                                             {% else %}
 
+                                                <!-- Muestra una imagen predeterminada si no existe una imagen propia. -->
                                                 <img
                                                     src="{% static 'deliapp/img/arepa3.jpg' %}"
                                                     alt="{{ item.nombre }}"
@@ -235,16 +276,20 @@
                                         </div>
 
 
+                                        <!-- Muestra el nombre, la descripción y el identificador del producto. -->
                                         <div class="product-info">
 
                                             <strong>
                                                 {{ item.nombre }}
                                             </strong>
 
+                                            <!-- Si no existe descripción, muestra un texto predeterminado.
+                                                 Limita el contenido a 75 caracteres. -->
                                             <small>
                                                 {{ item.descripcion|default:"Sin descripción"|truncatechars:75 }}
                                             </small>
 
+                                            <!-- Identificador único del producto. -->
                                             <span class="product-reference">
                                                 Producto #{{ item.id }}
                                             </span>
@@ -256,7 +301,7 @@
                                 </td>
 
 
-                                <!-- PRECIO -->
+                                <!-- COLUMNA PRECIO: muestra el valor del producto sin decimales. -->
                                 <td>
 
                                     <span class="price">
@@ -266,21 +311,24 @@
                                 </td>
 
 
-                                <!-- INVENTARIO -->
+                                <!-- COLUMNA INVENTARIO: muestra las unidades disponibles. -->
                                 <td>
 
+                                    <!-- Si hay más de 10 unidades, muestra inventario normal. -->
                                     {% if item.stock > 10 %}
 
                                         <span class="stock stock-normal">
                                             {{ item.stock }} unidades
                                         </span>
 
+                                    <!-- Si hay entre 1 y 10 unidades, muestra inventario bajo. -->
                                     {% elif item.stock > 0 %}
 
                                         <span class="stock stock-low">
                                             {{ item.stock }} unidades
                                         </span>
 
+                                    <!-- Si no hay unidades disponibles, muestra el estado agotado. -->
                                     {% else %}
 
                                         <span class="stock stock-empty">
@@ -292,15 +340,17 @@
                                 </td>
 
 
-                                <!-- DESCUENTO -->
+                                <!-- COLUMNA DESCUENTO: indica si el producto tiene descuento. -->
                                 <td>
 
+                                    <!-- Comprueba si el porcentaje de descuento es mayor que cero. -->
                                     {% if item.descuento > 0 %}
 
                                         <span class="discount">
                                             -{{ item.descuento }}%
                                         </span>
 
+                                    <!-- Si no tiene descuento, muestra el mensaje correspondiente. -->
                                     {% else %}
 
                                         <span class="no-discount">
@@ -312,11 +362,13 @@
                                 </td>
 
 
-                                <!-- ESTADO -->
+                                <!-- COLUMNA ESTADO: indica si el producto está activo o inactivo. -->
                                 <td>
 
+                                    <!-- Comprueba el estado de disponibilidad del producto. -->
                                     {% if item.activo %}
 
+                                        <!-- Muestra el estado activo. -->
                                         <span class="status status-active">
                                             <span></span>
                                             Activo
@@ -324,6 +376,7 @@
 
                                     {% else %}
 
+                                        <!-- Muestra el estado inactivo. -->
                                         <span class="status status-inactive">
                                             <span></span>
                                             Inactivo
@@ -334,11 +387,12 @@
                                 </td>
 
 
-                                <!-- ACCIONES -->
+                                <!-- COLUMNA ACCIONES: permite editar o eliminar cada producto. -->
                                 <td>
 
                                     <div class="actions">
 
+                                        <!-- Enlace que abre el formulario de edición del producto seleccionado. -->
                                         <a
                                             class="edit-button"
                                             href="{% url 'producto_editar' item.id %}"
@@ -348,6 +402,8 @@
                                         </a>
 
 
+                                        <!-- Enlace para eliminar el producto seleccionado.
+                                             Solicita confirmación antes de continuar. -->
                                         <a
                                             class="delete-button"
                                             href="{% url 'producto_eliminar' item.id %}"
@@ -363,6 +419,7 @@
 
                             </tr>
 
+                        <!-- Finaliza el recorrido de los productos. -->
                         {% endfor %}
 
                     </tbody>
@@ -372,9 +429,10 @@
             </div>
 
 
-            <!-- SIN RESULTADOS -->
+            <!-- SIN RESULTADOS: aparece cuando la búsqueda no encuentra coincidencias. -->
             <div id="no-results" class="no-results" hidden>
 
+                <!-- Icono decorativo de búsqueda. -->
                 <div class="empty-icon">
                     ⌕
                 </div>
@@ -385,6 +443,7 @@
                     Intenta buscar con otro nombre o descripción.
                 </p>
 
+                <!-- Botón que permite limpiar el campo de búsqueda. -->
                 <button type="button" id="clear-search">
                     Limpiar búsqueda
                 </button>
@@ -392,9 +451,10 @@
             </div>
 
 
+        <!-- Si no existen productos, muestra el mensaje de catálogo vacío. -->
         {% else %}
 
-            <!-- CATÁLOGO VACÍO -->
+            <!-- CATÁLOGO VACÍO: informa que todavía no hay arepas registradas. -->
             <div class="empty-state">
 
                 <div class="empty-icon">
@@ -408,6 +468,7 @@
                     el catálogo de Deli Arepas JD.
                 </p>
 
+                <!-- Permite registrar la primera arepa del catálogo. -->
                 <a
                     class="primary-button"
                     href="{% url 'producto_crear' %}"
@@ -422,7 +483,7 @@
     </section>
 
 
-    <!-- PIE -->
+    <!-- PIE DE PÁGINA: identifica el negocio y la sección actual. -->
     <footer class="products-footer">
 
         <span>
@@ -438,7 +499,8 @@
 </main>
 
 
-<!-- BÚSQUEDA -->
+<!-- CARGA EL ARCHIVO JAVASCRIPT QUE CONTROLA LA BÚSQUEDA DE PRODUCTOS.
+     defer permite ejecutarlo después de analizar el documento HTML. -->
 <script src="{% static 'deliapp/js/productos_admin.js' %}" defer></script>
 
 </body>
