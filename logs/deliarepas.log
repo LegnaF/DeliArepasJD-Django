@@ -18408,3 +18408,40 @@ django.template.base.VariableDoesNotExist: Failed lookup for key [preparacion] i
 2026-12-12 20:30:31 | INFO | django.server | "GET /static/deliapp/js/menu.js HTTP/1.1" 304 0
 2026-12-12 20:30:31 | INFO | django.server | "GET /media/arepas/arepa2.jpg HTTP/1.1" 200 28598
 2026-12-12 20:30:31 | INFO | django.server | "GET /media/arepas/arepa1.jpg HTTP/1.1" 200 30295
+2026-12-13 15:10:02 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-13 15:10:10 | INFO | django.server | "GET / HTTP/1.1" 200 21318
+2026-12-13 15:10:10 | INFO | django.server | "GET / HTTP/1.1" 200 21318
+2026-12-13 15:10:12 | INFO | django.server | "GET /login/ HTTP/1.1" 200 14926
+2026-12-13 15:10:12 | INFO | django.server | "GET /static/deliapp/css/login.css HTTP/1.1" 304 0
+2026-12-13 15:10:12 | INFO | django.server | "GET /static/deliapp/js/login.js HTTP/1.1" 304 0
+2026-12-13 15:10:12 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-13 15:10:12 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 13406
+2026-12-13 15:10:18 | INFO | django.server | "POST /login/ HTTP/1.1" 302 0
+2026-12-13 15:10:19 | INFO | django.server | "GET / HTTP/1.1" 200 29507
+2026-12-13 15:10:21 | INFO | django.server | "GET /admin-dashboard/ HTTP/1.1" 200 38306
+2026-12-13 15:10:28 | INFO | django.server | "GET /usuarios/ HTTP/1.1" 200 27100
+2026-12-13 15:10:28 | INFO | django.server | "GET /static/deliapp/js/usuarios.js HTTP/1.1" 304 0
+2026-12-13 15:10:28 | INFO | django.server | "GET /api/usuarios/ HTTP/1.1" 200 449
+2026-12-13 15:11:24 | INFO | django.server | "GET /admin-dashboard/ HTTP/1.1" 200 38306
+2026-12-13 15:11:24 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 200 44871
+2026-12-13 15:11:24 | INFO | django.server | "GET /static/deliapp/js/admin_dashboard.js HTTP/1.1" 200 5108
+2026-12-13 15:11:24 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 200 59312
+2026-12-13 15:11:24 | INFO | django.server | "GET /static/deliapp/css/admin_dashboard.css HTTP/1.1" 200 22025
+2026-12-13 15:11:24 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-13 15:11:24 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 13406
+2026-12-13 15:11:25 | INFO | django.server | "GET /admin-dashboard/ HTTP/1.1" 200 38306
+2026-12-13 15:11:25 | INFO | django.server | "GET /static/deliapp/js/admin_dashboard.js HTTP/1.1" 200 5108
+2026-12-13 15:11:25 | INFO | django.server | "GET /static/deliapp/css/admin_dashboard.css HTTP/1.1" 200 22025
+2026-12-13 15:11:25 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 200 44871
+2026-12-13 15:11:25 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 200 59312
+2026-12-13 15:11:25 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-13 15:11:25 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 13406
+2026-12-13 15:18:28 | INFO | django.server | "GET /empleado-pedidos/ HTTP/1.1" 200 45215
+2026-12-13 15:18:49 | INFO | django.server | "GET /empleado-pedidos/ HTTP/1.1" 200 45215
+2026-12-13 15:18:49 | INFO | django.server | "GET /static/deliapp/css/styles.css?v=20261123 HTTP/1.1" 200 44871
+2026-12-13 15:18:49 | INFO | django.server | "GET /static/deliapp/js/empleado_pedidos.js HTTP/1.1" 200 23525
+2026-12-13 15:18:49 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 200 59312
+2026-12-13 15:18:49 | INFO | django.server | "GET /static/deliapp/css/empleado_pedidos.css?v=20261123 HTTP/1.1" 200 32114
+2026-12-13 15:18:49 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-13 15:18:49 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 13406
+2026-12-13 15:18:53 | INFO | django.server | "PATCH /api/empleado/pedidos/2/ HTTP/1.1" 200 154

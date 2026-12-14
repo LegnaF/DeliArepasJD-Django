@@ -152,7 +152,7 @@ def validar_correo(valor):
 
 
 # ============================================================
-# 4. VALIDACIÓN DE CONTRASEÑA ORIGINAL
+# 4. VALIDACIÓN DE CONTRASEÑA
 # ============================================================
 
 def validar_contrasena(valor):

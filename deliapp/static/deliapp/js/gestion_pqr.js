@@ -11,24 +11,6 @@ SISTEMA DE GESTIÓN DE PQR - DELI AREPAS JD
 Este archivo controla las interacciones de la página
 de administración de Peticiones, Quejas y Reclamos (PQR).
 
-FUNCIONALIDADES:
-1. Configurar los límites de las respuestas.
-2. Obtener el token CSRF de Django.
-3. Mostrar notificaciones al usuario.
-4. Actualizar el listado de solicitudes.
-5. Contar los caracteres de las respuestas.
-6. Enviar respuestas mediante solicitudes AJAX.
-7. Eliminar solicitudes PQR.
-8. Inicializar los contadores al cargar la página.
-
-IMPORTANTE:
-- Django procesa y almacena la información.
-- JavaScript permite realizar las acciones sin recargar
-  inmediatamente toda la página.
-- Las validaciones del navegador complementan las
-  validaciones del servidor, pero no las reemplazan.
-*/
-
 
 // =====================================================
 // 1. CONFIGURACIÓN GENERAL

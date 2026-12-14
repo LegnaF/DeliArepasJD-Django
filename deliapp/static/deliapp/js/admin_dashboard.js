@@ -1,116 +1,12 @@
-
 // Espera a que todo el contenido HTML de la página esté cargado antes de ejecutar las instrucciones de JavaScript.
 document.addEventListener('DOMContentLoaded', function () {
 
-    /* =========================================
-        CAMBIO DE TEMA EXCLUSIVO DEL ADMIN
-    ========================================= */
-
-    // botón que permite cambiar entre el modo claro y oscuro.
-    const toggle = document.getElementById('adminThemeToggle');
-
-    // Obtiene el elemento HTML donde se muestra el texto del botón.
-    const label = document.getElementById('adminThemeLabel');
-
-    // Obtiene el elemento raíz del documento HTML (<html>).
-    // Se utiliza para establecer el tema mediante un atributo data-theme.
-    const root = document.documentElement;
-
-
-    function actualizarBoton(tema) {
-
-        // Comprueba si el tema recibido es oscuro.
-        const esOscuro = tema === 'dark';
-
-        // Verifica que tanto el botón como su etiqueta existan.
-        // Si alguno no existe, termina la función para evitar errores.
-        if (!toggle || !label) return;
-
-        // Actualiza el atributo aria-pressed para indicar
-        // si el botón está activado o desactivado.
-        toggle.setAttribute('aria-pressed', String(esOscuro));
-
-        
-        toggle.setAttribute(
-            'aria-label',
-            esOscuro ? 'Activar modo día' : 'Activar modo noche'
-        );
-
-        // Cambia el texto visible del botón según el tema actual.
-        label.textContent = esOscuro ? 'Modo día' : 'Modo noche';
-    }
-
-
-    // Aplica el tema seleccionado a toda la página.
-    function aplicarTema(tema, guardar = true) {
-
-        // Establece el atributo data-theme en la etiqueta HTML.
-        // Los estilos CSS pueden utilizar este atributo para cambiar colores.
-        root.dataset.theme = tema;
-
-        
-        actualizarBoton(tema);
-
-        
-        if (guardar) {
-
-            // try permite ejecutar el almacenamiento evitando
-            // que un posible error interrumpa el funcionamiento.
-            try {
-
-                // Guarda el tema seleccionado en localStorage
-                // para conservar la preferencia del administrador.
-                localStorage.setItem('deli-admin-tema', tema);
-
-            } catch (error) {
-
-                // Si el navegador no permite utilizar localStorage,
-                // el tema seguirá funcionando durante la visita actual.
-            }
-        }
-    }
-
-
-    // Inicializa el tema de la página.
-    // Si el HTML ya tiene establecido el tema oscuro, lo conserva.
-    // En cualquier otro caso, utiliza el tema claro.
-    
-    aplicarTema(
-        root.dataset.theme === 'dark' ? 'dark' : 'light',
-        false
-    );
-
-
-    // Comprueba que el botón para cambiar el tema exista.
-    if (toggle) {
-
-        // Agrega un evento click para detectar cuando
-        // el administrador presiona el botón de cambio de tema.
-        toggle.addEventListener('click', function () {
-
-            // Comprueba el tema actual y selecciona el contrario.
-            // Si está oscuro, cambia a claro; si está claro, cambia a oscuro.
-            const nuevoTema =
-                root.dataset.theme === 'dark' ? 'light' : 'dark';
-
-            // Agrega una clase CSS que permite ejecutar
-            // una animación visual en el botón.
-            toggle.classList.add('is-animating');
-
-            // Aplica el nuevo tema y guarda la preferencia
-            // del administrador en localStorage.
-            aplicarTema(nuevoTema);
-
-            // Espera 550 milisegundos antes de quitar
-            // la clase de animación del botón.
-            window.setTimeout(function () {
-
-                // Elimina la clase para permitir
-                // que la animación pueda ejecutarse nuevamente.
-                toggle.classList.remove('is-animating');
-
-            }, 550);
-        });
+    // Asegura que el documento utilice siempre el tema claro y elimina preferencias previas del modo oscuro.
+    document.documentElement.dataset.theme = 'light';
+    try {
+        localStorage.removeItem('deli-admin-tema');
+    } catch (error) {
+        // Ignora errores si localStorage está restringido.
     }
 
 

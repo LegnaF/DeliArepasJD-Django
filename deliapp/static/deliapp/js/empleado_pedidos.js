@@ -1,4 +1,3 @@
-
 // Función autoejecutable (IIFE).
 // Permite ejecutar el código inmediatamente sin necesidad de llamarlo.
 (() => {
@@ -8,122 +7,22 @@
 
 
     /* =========================================
-        ELEMENTOS DEL DISEÑO Y CAMBIO DE TEMA
+        CONFIGURACIÓN DE TEMA CLARO FIJO
     ========================================= */
 
     // Obtiene el contenedor principal de la interfaz del empleado.
     const layout = document.getElementById("empleado-layout");
 
-    // Obtiene el botón que permite cambiar entre el modo claro y oscuro.
-    const btnTheme = document.getElementById("btn-theme-toggle");
+    // Asegura que siempre se mantenga el tema claro y limpia preferencias previas.
+    layout?.classList.remove("tema-oscuro");
+    layout?.classList.add("tema-claro");
+    document.body.classList.remove("empleado-dark-body");
 
-    // Obtiene el elemento donde se muestra el icono del tema actual.
-    const themeIcon = document.getElementById("theme-icon");
-
-    // Obtiene el elemento donde se muestra el texto del botón del tema.
-    const themeText = document.getElementById("theme-text");
-
-
-    // Define el código SVG del icono del sol.
-    // Este icono se muestra cuando está activo el modo oscuro,
-    // indicando que el usuario puede cambiar al modo día.
-    // aria-hidden="true" evita que los lectores de pantalla
-    // interpreten el icono como contenido independiente.
-    const iconSol = `
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42
-            M17.65 17.65l1.42 1.42M2 12h2M20 12h2
-            M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>
-        </svg>`;
-
-
-    // Define el código SVG del icono de la luna.
-    // Este icono se muestra cuando está activo el modo claro,
-    // indicando que el usuario puede cambiar al modo noche.
-    const iconLuna = `
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4
-            8.5 8.5 0 1 0 20 15.2Z"/>
-        </svg>`;
-
-
-    // Función encargada de aplicar el tema visual seleccionado.
-    // Recibe true para activar el modo oscuro y false para el modo claro.
-    function aplicarTema(oscuro) {
-
-        // Agrega o elimina la clase tema-oscuro del contenedor principal.
-        // Si oscuro es true, agrega la clase; de lo contrario, la elimina.
-        layout.classList.toggle("tema-oscuro", oscuro);
-
-        // Agrega o elimina la clase tema-claro.
-        // Se activa cuando el modo oscuro no está seleccionado.
-        layout.classList.toggle("tema-claro", !oscuro);
-
-        // Cambia también la apariencia del body para adaptar
-        // el fondo general de la página al modo seleccionado.
-        document.body.classList.toggle("empleado-dark-body", oscuro);
-
-        // Actualiza el icono dependiendo del tema activo.
-        // En modo oscuro muestra el sol y en modo claro muestra la luna.
-        themeIcon.innerHTML = oscuro ? iconSol : iconLuna;
-
-        // Actualiza el texto del botón para indicar
-        // qué modo puede activar el usuario.
-        themeText.textContent = oscuro ? "Modo día" : "Modo noche";
-    }
-
-
-    // Inicializa la variable con el tema claro como valor predeterminado.
-    let temaGuardado = "light";
-
-    // Intenta recuperar el tema que fue guardado anteriormente
-    // en el almacenamiento local del navegador.
     try {
-
-        // Obtiene el valor almacenado con la clave admin-theme.
-        // Si no existe ningún valor guardado, utiliza light.
-        temaGuardado = localStorage.getItem("admin-theme") || "light";
-
+        localStorage.removeItem("admin-theme");
     } catch (error) {
-
-        // Muestra una advertencia en la consola si el navegador
-        // no permite acceder al almacenamiento local.
-        console.warn("No se pudo recuperar el tema guardado.");
+        // Ignora errores si el navegador restringe el almacenamiento local.
     }
-
-
-    // Aplica el tema recuperado del almacenamiento local.
-    // Si el valor es dark, activa el modo oscuro.
-    // En cualquier otro caso, activa el modo claro.
-    aplicarTema(temaGuardado === "dark");
-
-
-    // Asigna el evento click al botón de cambio de tema.
-    // El operador ?. comprueba que el botón exista antes de ejecutar el evento.
-    btnTheme?.addEventListener("click", () => {
-
-        // Comprueba si el contenedor tiene actualmente la clase tema-oscuro.
-        // El signo ! invierte el resultado para obtener el tema contrario.
-        const oscuro = !layout.classList.contains("tema-oscuro");
-
-        // Aplica el nuevo tema seleccionado.
-        aplicarTema(oscuro);
-
-        // Intenta guardar la preferencia del usuario en localStorage.
-        try {
-
-            // Guarda dark si está activo el modo oscuro
-            // o light si está activo el modo claro.
-            localStorage.setItem("admin-theme", oscuro ? "dark" : "light");
-
-        } catch (error) {
-
-            // Muestra una advertencia si no es posible guardar el tema.
-            console.warn("No se pudo guardar el tema.");
-        }
-    });
-
 
 
     /* =========================================
@@ -176,7 +75,6 @@
     });
 
 
-
     /* =========================================
         CONFIGURACIÓN DE LOS ESTADOS DE LOS PEDIDOS
     ========================================= */
@@ -224,7 +122,6 @@
     const tarjetas = () => [
         ...document.querySelectorAll(".pedido-card")
     ];
-
 
 
     /* =========================================
@@ -290,7 +187,6 @@
     }
 
 
-
     /* =========================================
         CÁLCULO DE SUBTOTALES DE LOS PRODUCTOS
     ========================================= */
@@ -335,7 +231,6 @@
             }
         });
     }
-
 
 
     /* =========================================
@@ -466,7 +361,6 @@
     });
 
 
-
     /* =========================================
         ACTUALIZACIÓN DE LA LISTA DE PEDIDOS
     ========================================= */
@@ -491,7 +385,6 @@
         // actualizada de los pedidos al servidor.
         window.location.reload();
     });
-
 
 
     /* =========================================
@@ -722,7 +615,6 @@
     };
 
 
-
     /* =========================================
         INICIALIZACIÓN DEL SISTEMA
     ========================================= */
@@ -736,7 +628,6 @@
 
     // Aplica inicialmente los filtros para mostrar
     // los pedidos que coincidan con los valores predeterminados.
-
     aplicarFiltros();
 
 })();
