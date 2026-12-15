@@ -16,7 +16,7 @@ IMPORTANTE:
 - Los formularios nuevos exigen nombre y apellido.
 - Nombre y apellido: mínimo 3 y máximo 30 caracteres.
 - Correo de registro: mínimo 8 y máximo 30 caracteres.
-- Contraseña original: mínimo 3 y máximo 30 caracteres.
+- Contraseña original: mínimo 8 y máximo 30 caracteres.
 - Los hashes de contraseña no se validan desde estos formularios.
 - Las validaciones se mantienen sincronizadas con models.py.
 ============================================================================
@@ -62,7 +62,7 @@ MAXIMO_NOMBRE = 30
 MINIMO_CORREO = 8
 MAXIMO_CORREO = 30
 
-MINIMO_CONTRASENA = 3
+MINIMO_CONTRASENA = 8
 MAXIMO_CONTRASENA = 30
 
 MINIMO_TELEFONO = 9
@@ -318,7 +318,7 @@ class RegistroForm(forms.Form):
         }),
         error_messages={
             "required": "La contraseña es obligatoria.",
-            "min_length": "La contraseña debe tener mínimo 3 caracteres.",
+            "min_length": "La contraseña debe tener mínimo 8 caracteres.",
             "max_length": "La contraseña no puede superar los 30 caracteres.",
         }
     )
@@ -339,7 +339,7 @@ class RegistroForm(forms.Form):
         }),
         error_messages={
             "required": "Debes confirmar tu contraseña.",
-            "min_length": "La contraseña debe tener mínimo 3 caracteres.",
+            "min_length": "La contraseña debe tener mínimo 8 caracteres.",
             "max_length": "La contraseña no puede superar los 30 caracteres.",
         }
     )

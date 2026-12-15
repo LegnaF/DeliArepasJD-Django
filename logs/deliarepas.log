@@ -18445,3 +18445,267 @@ django.template.base.VariableDoesNotExist: Failed lookup for key [preparacion] i
 2026-12-13 15:18:49 | WARNING | django.request | Not Found: /favicon.ico
 2026-12-13 15:18:49 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 13406
 2026-12-13 15:18:53 | INFO | django.server | "PATCH /api/empleado/pedidos/2/ HTTP/1.1" 200 154
+2026-12-14 13:01:16 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-14 13:01:30 | INFO | django.server | "GET / HTTP/1.1" 200 21318
+2026-12-14 13:01:30 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 200 59312
+2026-12-14 13:01:30 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 200 44871
+2026-12-14 13:01:30 | INFO | django.server | "GET /static/deliapp/js/notificaciones.js HTTP/1.1" 200 5520
+2026-12-14 13:01:30 | INFO | django.server | "GET /static/deliapp/img/fondo.jpg HTTP/1.1" 200 143613
+2026-12-14 13:11:27 | INFO | django.server | "GET /login/ HTTP/1.1" 200 14926
+2026-12-14 13:11:27 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 304 0
+2026-12-14 13:11:27 | INFO | django.server | "GET /static/deliapp/css/login.css HTTP/1.1" 200 33234
+2026-12-14 13:11:27 | INFO | django.server | "GET /static/deliapp/js/login.js HTTP/1.1" 200 13956
+2026-12-14 13:11:27 | INFO | django.server | "GET /static/deliapp/img/inicio.jpg HTTP/1.1" 200 623276
+2026-12-14 13:11:27 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-14 13:11:27 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 13406
+2026-12-14 13:11:31 | INFO | django.server | "GET /registro/ HTTP/1.1" 200 14286
+2026-12-14 13:13:07 | INFO | django.utils.autoreload | C:\Users\Aprendiz\Documents\proyectos\DeliArepasJD-Django\deliapp\models.py changed, reloading.
+2026-12-14 13:13:08 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-14 13:13:13 | INFO | django.utils.autoreload | C:\Users\Aprendiz\Documents\proyectos\DeliArepasJD-Django\deliapp\models.py changed, reloading.
+2026-12-14 13:13:14 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-14 13:13:39 | INFO | django.utils.autoreload | C:\Users\Aprendiz\Documents\proyectos\DeliArepasJD-Django\deliapp\forms.py changed, reloading.
+2026-12-14 13:13:40 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-14 13:13:56 | INFO | django.utils.autoreload | C:\Users\Aprendiz\Documents\proyectos\DeliArepasJD-Django\deliapp\forms.py changed, reloading.
+2026-12-14 13:13:57 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-14 13:14:43 | INFO | django.utils.autoreload | C:\Users\Aprendiz\Documents\proyectos\DeliArepasJD-Django\deliapp\forms.py changed, reloading.
+2026-12-14 13:14:44 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-14 13:14:45 | INFO | django.utils.autoreload | C:\Users\Aprendiz\Documents\proyectos\DeliArepasJD-Django\deliapp\forms.py changed, reloading.
+2026-12-14 13:14:46 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-14 13:14:58 | INFO | django.utils.autoreload | C:\Users\Aprendiz\Documents\proyectos\DeliArepasJD-Django\deliapp\forms.py changed, reloading.
+2026-12-14 13:14:59 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-14 13:18:00 | INFO | django.utils.autoreload | C:\Users\Aprendiz\Documents\proyectos\DeliArepasJD-Django\deliapp\auth_views.py changed, reloading.
+2026-12-14 13:18:00 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-14 13:18:18 | INFO | django.utils.autoreload | C:\Users\Aprendiz\Documents\proyectos\DeliArepasJD-Django\deliapp\auth_views.py changed, reloading.
+2026-12-14 13:18:19 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-14 13:19:03 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-14 13:19:08 | INFO | django.server | "GET /registro/ HTTP/1.1" 200 14286
+2026-12-14 13:19:08 | INFO | django.server | "GET /static/deliapp/css/login.css HTTP/1.1" 304 0
+2026-12-14 13:19:08 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 304 0
+2026-12-14 13:19:08 | INFO | django.server | "GET /static/deliapp/js/login.js HTTP/1.1" 304 0
+2026-12-14 13:19:08 | INFO | django.server | "GET /static/deliapp/img/inicio.jpg HTTP/1.1" 304 0
+2026-12-14 13:19:13 | INFO | django.server | "GET /registro/ HTTP/1.1" 200 14286
+2026-12-14 13:19:13 | INFO | django.server | "GET /static/deliapp/js/login.js HTTP/1.1" 200 13956
+2026-12-14 13:19:13 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 200 59312
+2026-12-14 13:19:13 | INFO | django.server | "GET /static/deliapp/css/login.css HTTP/1.1" 200 33234
+2026-12-14 13:19:13 | INFO | django.server | "GET /static/deliapp/img/inicio.jpg HTTP/1.1" 200 623276
+2026-12-14 13:19:13 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-14 13:19:13 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 13406
+2026-12-14 13:21:22 | INFO | django.server | "POST /registro/ HTTP/1.1" 200 14664
+2026-12-14 13:21:53 | INFO | django.server | "GET /login/ HTTP/1.1" 200 14926
+2026-12-14 13:21:54 | INFO | django.server | "GET / HTTP/1.1" 200 21318
+2026-12-14 13:21:54 | INFO | django.server | "GET /static/deliapp/js/notificaciones.js HTTP/1.1" 304 0
+2026-12-14 13:21:54 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 304 0
+2026-12-14 13:21:54 | INFO | django.server | "GET /static/deliapp/img/fondo.jpg HTTP/1.1" 304 0
+2026-12-14 13:22:41 | INFO | django.server | "GET /menu/ HTTP/1.1" 200 24733
+2026-12-14 13:22:41 | INFO | django.server | "GET /static/deliapp/css/menu.css HTTP/1.1" 200 41862
+2026-12-14 13:22:41 | INFO | django.server | "GET /static/deliapp/js/menu.js HTTP/1.1" 200 33668
+2026-12-14 13:22:41 | INFO | django.server | "GET /static/deliapp/img/arepa3.jpg HTTP/1.1" 200 42296
+2026-12-14 13:33:18 | INFO | django.server | "GET / HTTP/1.1" 200 21648
+2026-12-14 13:33:18 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 200 44871
+2026-12-14 13:33:18 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 200 59312
+2026-12-14 13:33:18 | INFO | django.server | "GET /static/deliapp/img/fondo.jpg HTTP/1.1" 200 143613
+2026-12-14 13:33:19 | INFO | django.server | "GET /static/deliapp/js/notificaciones.js HTTP/1.1" 200 5520
+2026-12-14 13:33:19 | INFO | django.server | "GET /static/deliapp/img/favicon.svg?v=3 HTTP/1.1" 200 1873
+2026-12-14 13:33:37 | INFO | django.server | "GET / HTTP/1.1" 200 21648
+2026-12-14 13:33:37 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 304 0
+2026-12-14 13:33:37 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 304 0
+2026-12-14 13:33:37 | INFO | django.server | "GET /static/deliapp/js/notificaciones.js HTTP/1.1" 304 0
+2026-12-14 13:33:37 | INFO | django.server | "GET /static/deliapp/img/fondo.jpg HTTP/1.1" 304 0
+2026-12-14 13:34:53 | INFO | django.server | "GET /login/ HTTP/1.1" 200 14926
+2026-12-14 13:34:53 | INFO | django.server | "GET /static/deliapp/css/login.css HTTP/1.1" 304 0
+2026-12-14 13:34:53 | INFO | django.server | "GET /static/deliapp/js/login.js HTTP/1.1" 304 0
+2026-12-14 13:34:53 | INFO | django.server | "GET /static/deliapp/img/inicio.jpg HTTP/1.1" 304 0
+2026-12-14 13:35:04 | INFO | django.server | "POST /login/ HTTP/1.1" 302 0
+2026-12-14 13:35:04 | INFO | django.server | "GET / HTTP/1.1" 200 29837
+2026-12-14 13:35:09 | INFO | django.server | "GET /menu/ HTTP/1.1" 200 30460
+2026-12-14 13:35:09 | INFO | django.server | "GET /static/deliapp/css/menu.css HTTP/1.1" 304 0
+2026-12-14 13:35:09 | INFO | django.server | "GET /static/deliapp/js/menu.js HTTP/1.1" 304 0
+2026-12-14 13:35:09 | INFO | django.server | "GET /static/deliapp/img/arepa3.jpg HTTP/1.1" 304 0
+2026-12-14 13:35:17 | INFO | django.server | "GET /cliente/ HTTP/1.1" 200 17222
+2026-12-14 13:35:17 | INFO | django.server | "GET /static/deliapp/css/cliente.css HTTP/1.1" 200 15869
+2026-12-14 13:35:17 | INFO | django.server | "GET /static/deliapp/js/cliente_dashboard.js HTTP/1.1" 200 3885
+2026-12-14 13:35:18 | INFO | django.server | "GET /admin-dashboard/ HTTP/1.1" 200 36743
+2026-12-14 13:35:18 | INFO | django.server | "GET /static/deliapp/css/admin_dashboard.css HTTP/1.1" 200 22025
+2026-12-14 13:35:18 | INFO | django.server | "GET /static/deliapp/js/admin_dashboard.js HTTP/1.1" 200 5108
+2026-12-14 13:35:20 | INFO | django.server | "GET /admin-dashboard/productos/ HTTP/1.1" 200 14340
+2026-12-14 13:35:20 | INFO | django.server | "GET /static/deliapp/css/productos_admin.css?v=20261118-2 HTTP/1.1" 200 40110
+2026-12-14 13:35:20 | INFO | django.server | "GET /static/deliapp/js/productos_admin.js HTTP/1.1" 200 3685
+2026-12-14 13:35:22 | INFO | django.server | "GET /admin-dashboard/productos/crear/ HTTP/1.1" 200 9500
+2026-12-14 13:35:22 | INFO | django.server | "GET /static/deliapp/css/productos_admin.css?v=20261209 HTTP/1.1" 200 40110
+2026-12-14 13:35:22 | INFO | django.server | "GET /static/deliapp/js/producto_formulario.js HTTP/1.1" 200 3265
+2026-12-14 13:36:13 | INFO | django.server | "POST /admin-dashboard/productos/crear/ HTTP/1.1" 302 0
+2026-12-14 13:36:13 | INFO | django.server | "GET /admin-dashboard/productos/ HTTP/1.1" 200 21059
+2026-12-14 13:36:13 | INFO | django.server | "GET /media/arepas/arepa_carne_Rmd31qG.jpg HTTP/1.1" 200 41842
+2026-12-14 13:36:17 | INFO | django.server | "GET /admin-dashboard/ HTTP/1.1" 200 36743
+2026-12-14 13:36:18 | INFO | django.server | "GET /menu/ HTTP/1.1" 200 33673
+2026-12-14 13:36:18 | INFO | django.server | "GET /media/arepas/arepa_carne_Rmd31qG.jpg HTTP/1.1" 304 0
+2026-12-14 13:36:29 | INFO | django.server | "GET /cliente/ HTTP/1.1" 200 17222
+2026-12-14 13:36:36 | INFO | django.server | "GET /menu/ HTTP/1.1" 200 33673
+2026-12-14 13:36:36 | INFO | django.server | "GET /media/arepas/arepa_carne_Rmd31qG.jpg HTTP/1.1" 304 0
+2026-12-14 13:36:55 | INFO | django.server | "POST /api/pedidos/ HTTP/1.1" 201 84
+2026-12-14 13:36:55 | INFO | django.server | "POST /api/pagos/iniciar/ HTTP/1.1" 200 318
+2026-12-14 13:40:51 | INFO | django.server | "GET /menu/ HTTP/1.1" 200 27946
+2026-12-14 13:40:52 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 304 0
+2026-12-14 13:40:52 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 304 0
+2026-12-14 13:40:52 | INFO | django.server | "GET /static/deliapp/css/menu.css HTTP/1.1" 200 41862
+2026-12-14 13:40:52 | INFO | django.server | "GET /static/deliapp/js/menu.js HTTP/1.1" 200 33668
+2026-12-14 13:40:52 | INFO | django.server | "GET /static/deliapp/img/arepa3.jpg HTTP/1.1" 200 42296
+2026-12-14 13:40:52 | INFO | django.server | "GET /media/arepas/arepa_carne_Rmd31qG.jpg HTTP/1.1" 200 41842
+2026-12-14 13:40:52 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-14 13:40:52 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 13406
+2026-12-14 13:41:01 | INFO | django.server | "GET /login/ HTTP/1.1" 200 14926
+2026-12-14 13:41:01 | INFO | django.server | "GET /static/deliapp/css/login.css HTTP/1.1" 200 33234
+2026-12-14 13:41:01 | INFO | django.server | "GET /static/deliapp/js/login.js HTTP/1.1" 200 13956
+2026-12-14 13:41:01 | INFO | django.server | "GET /static/deliapp/img/inicio.jpg HTTP/1.1" 200 623276
+2026-12-14 13:41:10 | INFO | django.server | "GET /registro/ HTTP/1.1" 200 14286
+2026-12-14 13:44:13 | INFO | django.server | "GET /pagos/retorno/?pedido_id=3&id=12269016-1797273843-63868 HTTP/1.1" 302 0
+2026-12-14 13:44:13 | INFO | django.server | "GET /consultar-pedido/ HTTP/1.1" 200 16086
+2026-12-14 13:44:13 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 304 0
+2026-12-14 13:44:13 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 304 0
+2026-12-14 13:44:13 | INFO | django.server | "GET /static/deliapp/css/consultar_pedido.css HTTP/1.1" 200 4102
+2026-12-14 13:44:16 | INFO | django.server | "GET /cliente/ HTTP/1.1" 200 17222
+2026-12-14 13:44:16 | INFO | django.server | "GET /static/deliapp/css/cliente.css HTTP/1.1" 304 0
+2026-12-14 13:44:16 | INFO | django.server | "GET /static/deliapp/js/cliente_dashboard.js HTTP/1.1" 304 0
+2026-12-14 13:44:18 | INFO | django.server | "GET /cliente/ HTTP/1.1" 200 17222
+2026-12-14 13:44:32 | INFO | django.server | "GET / HTTP/1.1" 200 27367
+2026-12-14 13:44:32 | INFO | django.server | "GET /static/deliapp/js/notificaciones.js HTTP/1.1" 304 0
+2026-12-14 13:44:32 | INFO | django.server | "GET /static/deliapp/img/fondo.jpg HTTP/1.1" 304 0
+2026-12-14 13:44:34 | INFO | django.server | "GET /menu/ HTTP/1.1" 200 33673
+2026-12-14 13:44:34 | INFO | django.server | "GET /static/deliapp/css/menu.css HTTP/1.1" 304 0
+2026-12-14 13:44:34 | INFO | django.server | "GET /static/deliapp/js/menu.js HTTP/1.1" 304 0
+2026-12-14 13:44:34 | INFO | django.server | "GET /static/deliapp/img/arepa3.jpg HTTP/1.1" 304 0
+2026-12-14 13:44:34 | INFO | django.server | "GET /media/arepas/arepa_carne_Rmd31qG.jpg HTTP/1.1" 304 0
+2026-12-14 13:44:41 | INFO | django.server | "POST /api/pedidos/ HTTP/1.1" 201 84
+2026-12-14 13:44:41 | INFO | django.server | "POST /api/pagos/iniciar/ HTTP/1.1" 200 318
+2026-12-14 13:45:15 | INFO | django.server | "GET /pagos/retorno/?pedido_id=4&id=12269016-1797273899-90564 HTTP/1.1" 302 0
+2026-12-14 13:45:15 | INFO | django.server | "GET /consultar-pedido/ HTTP/1.1" 200 16086
+2026-12-14 13:45:17 | INFO | django.server | "GET /menu/ HTTP/1.1" 200 33673
+2026-12-14 13:45:24 | INFO | django.server | "POST /api/pedidos/ HTTP/1.1" 201 84
+2026-12-14 13:45:24 | INFO | django.server | "POST /api/pagos/iniciar/ HTTP/1.1" 200 318
+2026-12-14 13:48:16 | INFO | django.utils.autoreload | C:\Users\Aprendiz\Documents\proyectos\DeliArepasJD-Django\deliapp\auth_views.py changed, reloading.
+2026-12-14 13:48:17 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-14 13:48:21 | INFO | django.utils.autoreload | C:\Users\Aprendiz\Documents\proyectos\DeliArepasJD-Django\deliapp\auth_views.py changed, reloading.
+2026-12-14 13:48:21 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-14 13:48:31 | INFO | django.utils.autoreload | C:\Users\Aprendiz\Documents\proyectos\DeliArepasJD-Django\deliapp\auth_views.py changed, reloading.
+2026-12-14 13:48:31 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-14 13:48:39 | INFO | django.server | "GET /pagos/retorno/?pedido_id=5&id=12269016-1797273941-25763 HTTP/1.1" 302 0
+2026-12-14 13:48:39 | INFO | django.server | "GET /consultar-pedido/ HTTP/1.1" 200 16086
+2026-12-14 13:48:41 | INFO | django.server | "GET / HTTP/1.1" 200 27367
+2026-12-14 13:48:43 | INFO | django.server | "GET / HTTP/1.1" 200 27367
+2026-12-14 13:48:43 | INFO | django.server | "GET /static/deliapp/img/favicon.svg?v=3 HTTP/1.1" 200 1873
+2026-12-14 13:48:44 | INFO | django.server | "POST /logout/ HTTP/1.1" 302 0
+2026-12-14 13:48:44 | INFO | django.server | "GET / HTTP/1.1" 200 24110
+2026-12-14 13:48:46 | INFO | django.server | "GET /login/ HTTP/1.1" 200 14926
+2026-12-14 13:48:46 | INFO | django.server | "GET /static/deliapp/css/login.css HTTP/1.1" 304 0
+2026-12-14 13:48:46 | INFO | django.server | "GET /static/deliapp/js/login.js HTTP/1.1" 304 0
+2026-12-14 13:48:46 | INFO | django.server | "GET /static/deliapp/img/inicio.jpg HTTP/1.1" 304 0
+2026-12-14 13:48:49 | INFO | django.server | "GET /registro/ HTTP/1.1" 200 14284
+2026-12-14 13:49:33 | INFO | django.utils.autoreload | C:\Users\Aprendiz\Documents\proyectos\DeliArepasJD-Django\deliapp\auth_views.py changed, reloading.
+2026-12-14 13:49:34 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-14 13:49:47 | INFO | django.utils.autoreload | C:\Users\Aprendiz\Documents\proyectos\DeliArepasJD-Django\deliapp\auth_views.py changed, reloading.
+2026-12-14 13:49:48 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-14 13:49:52 | INFO | django.server | "GET /registro/ HTTP/1.1" 200 14280
+2026-12-14 13:49:52 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 200 59312
+2026-12-14 13:49:52 | INFO | django.server | "GET /static/deliapp/css/login.css HTTP/1.1" 200 33234
+2026-12-14 13:49:52 | INFO | django.server | "GET /static/deliapp/js/login.js HTTP/1.1" 200 13956
+2026-12-14 13:49:52 | INFO | django.server | "GET /static/deliapp/img/inicio.jpg HTTP/1.1" 200 623276
+2026-12-14 13:49:52 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-14 13:49:52 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 13406
+2026-12-14 15:03:58 | INFO | django.server | "GET /login/ HTTP/1.1" 200 14926
+2026-12-14 15:03:58 | INFO | django.server | "GET /static/deliapp/css/login.css HTTP/1.1" 304 0
+2026-12-14 15:03:58 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 304 0
+2026-12-14 15:03:58 | INFO | django.server | "GET /static/deliapp/js/login.js HTTP/1.1" 304 0
+2026-12-14 15:03:58 | INFO | django.server | "GET /static/deliapp/img/inicio.jpg HTTP/1.1" 304 0
+2026-12-14 15:04:11 | INFO | django.server | "POST /login/ HTTP/1.1" 302 0
+2026-12-14 15:04:11 | INFO | django.server | "GET / HTTP/1.1" 200 29837
+2026-12-14 15:04:11 | INFO | django.server | "GET /static/deliapp/js/notificaciones.js HTTP/1.1" 304 0
+2026-12-14 15:04:11 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 304 0
+2026-12-14 15:04:11 | INFO | django.server | "GET /static/deliapp/img/fondo.jpg HTTP/1.1" 304 0
+2026-12-14 15:04:14 | INFO | django.server | "GET /cliente/ HTTP/1.1" 200 17222
+2026-12-14 15:04:14 | INFO | django.server | "GET /static/deliapp/js/cliente_dashboard.js HTTP/1.1" 304 0
+2026-12-14 15:04:14 | INFO | django.server | "GET /static/deliapp/css/cliente.css HTTP/1.1" 304 0
+2026-12-14 15:04:31 | INFO | django.server | "GET /admin-dashboard/ HTTP/1.1" 200 42052
+2026-12-14 15:04:31 | INFO | django.server | "GET /static/deliapp/css/admin_dashboard.css HTTP/1.1" 304 0
+2026-12-14 15:04:31 | INFO | django.server | "GET /static/deliapp/js/admin_dashboard.js HTTP/1.1" 304 0
+2026-12-14 15:04:34 | INFO | django.server | "GET /admin-dashboard/productos/ HTTP/1.1" 200 20669
+2026-12-14 15:04:34 | INFO | django.server | "GET /static/deliapp/css/productos_admin.css?v=20261118-2 HTTP/1.1" 304 0
+2026-12-14 15:04:34 | INFO | django.server | "GET /static/deliapp/js/productos_admin.js HTTP/1.1" 304 0
+2026-12-14 15:04:34 | INFO | django.server | "GET /static/deliapp/img/arepa3.jpg HTTP/1.1" 304 0
+2026-12-14 15:04:34 | INFO | django.server | "GET /media/arepas/arepa_carne_Rmd31qG.jpg HTTP/1.1" 200 41842
+2026-12-14 15:04:39 | INFO | django.server | "GET /admin-dashboard/productos/crear/ HTTP/1.1" 200 9500
+2026-12-14 15:04:39 | INFO | django.server | "GET /static/deliapp/css/productos_admin.css?v=20261209 HTTP/1.1" 304 0
+2026-12-14 15:04:39 | INFO | django.server | "GET /static/deliapp/js/producto_formulario.js HTTP/1.1" 304 0
+2026-12-14 15:04:42 | INFO | django.server | "GET /admin-dashboard/productos/ HTTP/1.1" 200 20669
+2026-12-14 15:04:44 | INFO | django.server | "GET /admin-dashboard/productos/editar/2/ HTTP/1.1" 200 9795
+2026-12-14 15:04:47 | INFO | django.server | "GET /admin-dashboard/productos/ HTTP/1.1" 200 20669
+2026-12-14 15:05:20 | INFO | django.server | "GET /admin-dashboard/productos/editar/2/ HTTP/1.1" 200 9795
+2026-12-14 15:10:33 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-14 15:10:41 | INFO | django.server | "GET /admin-dashboard/productos/editar/2/ HTTP/1.1" 200 9795
+2026-12-14 15:10:42 | INFO | django.server | "GET /admin-dashboard/productos/ HTTP/1.1" 200 20669
+2026-12-14 15:38:01 | INFO | django.server | "GET / HTTP/1.1" 200 21649
+2026-12-14 15:38:01 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 304 0
+2026-12-14 15:38:02 | INFO | django.server | "GET /static/deliapp/img/fondo.jpg HTTP/1.1" 304 0
+2026-12-14 15:38:02 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 304 0
+2026-12-14 15:38:02 | INFO | django.server | "GET /static/deliapp/js/notificaciones.js HTTP/1.1" 304 0
+2026-12-14 15:38:19 | INFO | django.server | "GET /admin-dashboard/productos/ HTTP/1.1" 200 20669
+2026-12-14 15:38:19 | INFO | django.server | "GET /static/deliapp/css/productos_admin.css?v=20261118-2 HTTP/1.1" 304 0
+2026-12-14 15:38:19 | INFO | django.server | "GET /static/deliapp/js/productos_admin.js HTTP/1.1" 304 0
+2026-12-14 15:38:19 | INFO | django.server | "GET /static/deliapp/img/arepa3.jpg HTTP/1.1" 304 0
+2026-12-14 15:38:19 | INFO | django.server | "GET /media/arepas/arepa_carne_Rmd31qG.jpg HTTP/1.1" 304 0
+2026-12-14 15:38:22 | INFO | django.server | "GET /admin-dashboard/ HTTP/1.1" 200 42052
+2026-12-14 15:38:22 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 304 0
+2026-12-14 15:38:22 | INFO | django.server | "GET /static/deliapp/css/admin_dashboard.css HTTP/1.1" 304 0
+2026-12-14 15:38:22 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 304 0
+2026-12-14 15:38:22 | INFO | django.server | "GET /static/deliapp/js/admin_dashboard.js HTTP/1.1" 304 0
+2026-12-14 15:38:23 | INFO | django.server | "GET / HTTP/1.1" 200 27368
+2026-12-14 15:38:23 | INFO | django.server | "GET /static/deliapp/js/notificaciones.js HTTP/1.1" 304 0
+2026-12-14 15:38:23 | INFO | django.server | "GET /static/deliapp/img/fondo.jpg HTTP/1.1" 304 0
+2026-12-14 15:38:24 | INFO | django.server | "GET / HTTP/1.1" 200 27368
+2026-12-14 15:38:24 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 200 59312
+2026-12-14 15:38:24 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 200 44871
+2026-12-14 15:38:24 | INFO | django.server | "GET /static/deliapp/js/notificaciones.js HTTP/1.1" 200 5520
+2026-12-14 15:38:24 | INFO | django.server | "GET /static/deliapp/img/fondo.jpg HTTP/1.1" 200 143613
+2026-12-14 15:38:24 | INFO | django.server | "GET /static/deliapp/img/favicon.svg?v=3 HTTP/1.1" 200 1873
+2026-12-14 16:34:57 | INFO | django.utils.autoreload | C:\Users\Aprendiz\Documents\proyectos\DeliArepasJD-Django\deliapp\auth_views.py changed, reloading.
+2026-12-14 16:34:58 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-14 16:35:08 | INFO | django.utils.autoreload | C:\Users\Aprendiz\Documents\proyectos\DeliArepasJD-Django\deliapp\auth_views.py changed, reloading.
+2026-12-14 16:35:08 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-14 16:40:22 | INFO | django.server | "GET / HTTP/1.1" 200 27368
+2026-12-14 16:40:22 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 304 0
+2026-12-14 16:40:22 | INFO | django.server | "GET /static/deliapp/js/notificaciones.js HTTP/1.1" 304 0
+2026-12-14 16:40:22 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 200 44892
+2026-12-14 16:40:22 | INFO | django.server | "GET /static/deliapp/img/fondo.jpg HTTP/1.1" 304 0
+2026-12-14 16:40:22 | INFO | django.server | "GET /static/deliapp/img/favicon.svg?v=3 HTTP/1.1" 304 0
+2026-12-14 16:41:56 | INFO | django.server | "GET / HTTP/1.1" 200 27368
+2026-12-14 16:41:56 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 200 41930
+2026-12-14 16:41:56 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 200 59312
+2026-12-14 16:41:56 | INFO | django.server | "GET /static/deliapp/js/notificaciones.js HTTP/1.1" 200 5520
+2026-12-14 16:41:56 | INFO | django.server | "GET /static/deliapp/img/fondo.jpg HTTP/1.1" 200 143613
+2026-12-14 16:41:56 | INFO | django.server | "GET /static/deliapp/img/favicon.svg?v=3 HTTP/1.1" 200 1873
+2026-12-14 16:41:57 | INFO | django.server | "GET / HTTP/1.1" 200 27368
+2026-12-14 16:41:57 | INFO | django.server | "GET /static/deliapp/js/notificaciones.js HTTP/1.1" 200 5520
+2026-12-14 16:41:57 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 200 41930
+2026-12-14 16:41:57 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 200 59312
+2026-12-14 16:41:57 | INFO | django.server | "GET /static/deliapp/img/fondo.jpg HTTP/1.1" 200 143613
+2026-12-14 16:41:57 | INFO | django.server | "GET /static/deliapp/img/favicon.svg?v=3 HTTP/1.1" 200 1873
+2026-12-14 16:41:58 | INFO | django.server | "GET / HTTP/1.1" 200 27368
+2026-12-14 16:41:58 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 200 41930
+2026-12-14 16:41:58 | INFO | django.server | "GET /static/deliapp/js/notificaciones.js HTTP/1.1" 200 5520
+2026-12-14 16:41:58 | INFO | django.server | "GET /static/deliapp/img/logo.jpeg HTTP/1.1" 200 59312
+2026-12-14 16:41:58 | INFO | django.server | "GET /static/deliapp/img/fondo.jpg HTTP/1.1" 200 143613
+2026-12-14 16:41:58 | INFO | django.server | "GET /static/deliapp/img/favicon.svg?v=3 HTTP/1.1" 200 1873
+2026-12-14 16:42:11 | INFO | django.server | "GET /menu/ HTTP/1.1" 200 33673
+2026-12-14 16:42:11 | INFO | django.server | "GET /static/deliapp/css/menu.css HTTP/1.1" 304 0
+2026-12-14 16:42:11 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 304 0
+2026-12-14 16:42:11 | INFO | django.server | "GET /static/deliapp/js/menu.js HTTP/1.1" 304 0
+2026-12-14 16:42:11 | INFO | django.server | "GET /static/deliapp/img/arepa3.jpg HTTP/1.1" 304 0
+2026-12-14 16:42:11 | INFO | django.server | "GET /media/arepas/arepa_carne_Rmd31qG.jpg HTTP/1.1" 304 0
+2026-12-14 16:42:11 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-14 16:42:11 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 13406
+2026-12-14 16:42:13 | INFO | django.server | "GET /cliente/ HTTP/1.1" 200 17222
+2026-12-14 16:42:13 | INFO | django.server | "GET /static/deliapp/js/cliente_dashboard.js HTTP/1.1" 304 0
+2026-12-14 16:42:13 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 304 0
+2026-12-14 16:42:13 | INFO | django.server | "GET /static/deliapp/css/cliente.css HTTP/1.1" 304 0
+2026-12-14 16:50:44 | INFO | django.server | "GET /cliente/ HTTP/1.1" 200 17222
+2026-12-14 16:50:44 | INFO | django.server | "GET /static/deliapp/css/styles.css HTTP/1.1" 304 0
+2026-12-14 20:44:16 | INFO | django.utils.autoreload | Watching for file changes with StatReloader

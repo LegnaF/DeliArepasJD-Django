@@ -87,7 +87,7 @@ MAXIMO_NOMBRE = 30
 
 MAXIMO_CORREO = 30
 
-MINIMO_CONTRASENA = 3
+MINIMO_CONTRASENA = 8
 MAXIMO_CONTRASENA = 30
 
 
@@ -314,7 +314,7 @@ class EmailAuthenticationForm(forms.Form):
         }),
         error_messages={
             "required": "La contraseña es obligatoria.",
-            "min_length": "La contraseña debe tener mínimo 3 caracteres.",
+            "min_length": "La contraseña debe tener mínimo 8 caracteres.",
             "max_length": "La contraseña no puede superar 30 caracteres.",
         }
     )
@@ -417,7 +417,7 @@ class RegistroForm(UserCreationForm):
         strip=True,
         widget=forms.TextInput(attrs={
             "class": "form-control",
-            "placeholder": "Ej. Jefferson",
+            "placeholder": "Ej. juan",
             "autocomplete": "given-name",
             "minlength": str(MINIMO_NOMBRE),
             "maxlength": str(MAXIMO_NOMBRE),
@@ -437,7 +437,7 @@ class RegistroForm(UserCreationForm):
         strip=True,
         widget=forms.TextInput(attrs={
             "class": "form-control",
-            "placeholder": "Ej. Alfonso",
+            "placeholder": "Ej. Pinzon",
             "autocomplete": "family-name",
             "minlength": str(MINIMO_NOMBRE),
             "maxlength": str(MAXIMO_NOMBRE),
@@ -474,24 +474,24 @@ class RegistroForm(UserCreationForm):
             "email",
         )
 
+    
     def __init__(self, *args, **kwargs):
         """
-        Configura los campos de contraseña de Django.
+        Configura los campos de contraseña del registro.
 
-        Se conserva la validación de contraseñas configurada
-        en el proyecto para no debilitar su seguridad.
+        Establece un mínimo de 8 y un máximo de 30 caracteres
+        tanto en la validación de Django como en el navegador.
         """
 
         super().__init__(*args, **kwargs)
 
-        self.fields["password1"].min_length = MINIMO_CONTRASENA
-        self.fields["password1"].max_length = MAXIMO_CONTRASENA
-
-        self.fields["password2"].min_length = MINIMO_CONTRASENA
-        self.fields["password2"].max_length = MAXIMO_CONTRASENA
-
         for campo in ("password1", "password2"):
 
+            # Límites de validación del formulario.
+            self.fields[campo].min_length = MINIMO_CONTRASENA
+            self.fields[campo].max_length = MAXIMO_CONTRASENA
+
+            # Configuración visual y autocompletado.
             self.fields[campo].widget.attrs.update({
                 "class": "form-control",
                 "placeholder": (
@@ -503,6 +503,7 @@ class RegistroForm(UserCreationForm):
                 "minlength": str(MINIMO_CONTRASENA),
                 "maxlength": str(MAXIMO_CONTRASENA),
             })
+
 
     def clean_first_name(self):
         """Valida y normaliza el nombre."""

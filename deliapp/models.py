@@ -160,7 +160,7 @@ def validar_contrasena(valor):
     Valida la contraseña original que escribe la persona.
 
     Límites:
-    - Mínimo 3 caracteres.
+    - Mínimo 8 caracteres.
     - Máximo 30 caracteres.
 
     IMPORTANTE:
@@ -175,7 +175,7 @@ def validar_contrasena(valor):
             "La contraseña es obligatoria."
         )
 
-    if len(contrasena) < 3:
+    if len(contrasena) < 8:
         raise ValidationError(
             "La contraseña debe contener mínimo 3 caracteres."
         )

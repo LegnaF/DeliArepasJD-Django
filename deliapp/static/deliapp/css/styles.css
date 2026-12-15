@@ -1,10 +1,9 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
 /* =========================================================
    DELI AREPAS JD
    ESTILOS GLOBALES
-   Diseño responsive - Modo claro y oscuro
+   Diseño responsive - Modo claro
    ========================================================= */
 
 /* 1. VARIABLES */
@@ -32,26 +31,11 @@
     --transicion: .3s ease;
 }
 
-html[data-theme="dark"] {
-    color-scheme: dark;
-
-    --color-fondo: #171a20;
-    --color-superficie: #222832;
-    --color-superficie-secundaria: #2b3440;
-    --color-texto: #f3eee7;
-    --color-texto-secundario: #b9c2ce;
-    --color-borde: #3b4654;
-    --color-navbar: #171b22;
-    --color-footer: #12161c;
-    --color-acento: #f59e0b;
-    --color-acento-hover: #fbbf24;
-    --color-campo: #1b222c;
-    --color-sombra: rgba(0, 0, 0, .25);
-}
-
 /* 2. RESET Y ESTRUCTURA GENERAL */
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -62,7 +46,6 @@ html {
     min-height: 100%;
     scroll-behavior: smooth;
     background: var(--color-fondo);
-    transition: background-color var(--transicion);
 }
 
 body {
@@ -73,9 +56,6 @@ body {
     overflow-x: hidden;
     background: var(--color-fondo);
     color: var(--color-texto);
-    transition:
-        background-color var(--transicion),
-        color var(--transicion);
 }
 
 main.main,
@@ -555,14 +535,6 @@ a {
     background: #a83b2b;
     border-color: #a83b2b;
     transform: translateY(-2px);
-}
-
-/* El tema no tiene botón visible en este diseño */
-
-.theme-toggle,
-#themeToggle,
-[data-theme-toggle] {
-    display: none !important;
 }
 
 /* =========================================================
@@ -1326,8 +1298,7 @@ a {
     transition:
         transform .45s cubic-bezier(.22, 1, .36, 1),
         box-shadow .45s ease,
-        border-color .45s ease,
-        background-color var(--transicion);
+        border-color .45s ease;
 }
 
 .infoCard::before {
@@ -1571,8 +1542,7 @@ a {
 
     transition:
         transform .45s ease,
-        box-shadow .45s ease,
-        background-color var(--transicion);
+        box-shadow .45s ease;
 }
 
 .pqrCard::before {
@@ -1718,10 +1688,6 @@ a {
     margin-top: 3px;
 }
 
-html[data-theme="dark"] .formError {
-    color: #ff8f87;
-}
-
 /* Alertas */
 
 .alerta-pqr {
@@ -1745,18 +1711,6 @@ html[data-theme="dark"] .formError {
     border-color: #f2b8b5;
     background: #fff0ef;
     color: #a12622;
-}
-
-html[data-theme="dark"] .alerta-exito {
-    border-color: #286b42;
-    background: #193b29;
-    color: #a8e6bb;
-}
-
-html[data-theme="dark"] .alerta-error {
-    border-color: #7f3434;
-    background: #482323;
-    color: #ffb5ad;
 }
 
 /* Botón enviar */
@@ -1837,8 +1791,6 @@ footer.footer {
 
     background: var(--color-footer);
     color: #ffffff;
-
-    transition: background-color var(--transicion);
 }
 
 .footer-contenido {
@@ -1913,70 +1865,7 @@ footer.footer {
 }
 
 /* =========================================================
-   11. MODO OSCURO
-   ========================================================= */
-
-html[data-theme="dark"] .cimientosSection,
-html[data-theme="dark"] .pqrSection {
-    background: var(--color-fondo);
-    color: var(--color-texto);
-}
-
-html[data-theme="dark"] .sectionTitle,
-html[data-theme="dark"] .pqrTitle,
-html[data-theme="dark"] .cardTitle,
-html[data-theme="dark"] .formTitle,
-html[data-theme="dark"] .contactoValor {
-    color: var(--color-texto);
-}
-
-html[data-theme="dark"] .cardText,
-html[data-theme="dark"] .pqrDesc,
-html[data-theme="dark"] .contactoLabel {
-    color: var(--color-texto-secundario);
-}
-
-html[data-theme="dark"] .infoCard,
-html[data-theme="dark"] .pqrCard {
-    border-color: var(--color-borde);
-    background: var(--color-superficie);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, .18);
-}
-
-html[data-theme="dark"] .infoCard:hover,
-html[data-theme="dark"] .pqrCard:hover {
-    border-color: rgba(245, 158, 11, .35);
-    box-shadow: 0 22px 48px rgba(0, 0, 0, .28);
-}
-
-html[data-theme="dark"] .formInput,
-html[data-theme="dark"] .formTextarea,
-html[data-theme="dark"] .formGroup input,
-html[data-theme="dark"] .formGroup textarea,
-html[data-theme="dark"] .formGroup select {
-    border-color: var(--color-borde);
-    background: var(--color-campo);
-    color: var(--color-texto);
-}
-
-html[data-theme="dark"] .formInput:focus,
-html[data-theme="dark"] .formTextarea:focus,
-html[data-theme="dark"] .formGroup input:focus,
-html[data-theme="dark"] .formGroup textarea:focus {
-    border-color: var(--color-acento);
-    background: var(--color-superficie-secundaria);
-}
-
-html[data-theme="dark"] .formLabel {
-    color: var(--color-texto);
-}
-
-html[data-theme="dark"] .contactoItem:hover {
-    background: rgba(255, 255, 255, .04);
-}
-
-/* =========================================================
-   12. TABLETS
+   11. TABLETS
    ========================================================= */
 
 @media (max-width: 1100px) {
@@ -2011,7 +1900,7 @@ html[data-theme="dark"] .contactoItem:hover {
 }
 
 /* =========================================================
-   13. CELULARES Y TABLETAS PEQUEÑAS
+   12. CELULARES Y TABLETAS PEQUEÑAS
    ========================================================= */
 
 @media (max-width: 768px) {
@@ -2123,7 +2012,7 @@ html[data-theme="dark"] .contactoItem:hover {
 }
 
 /* =========================================================
-   14. CELULARES PEQUEÑOS
+   13. CELULARES PEQUEÑOS
    ========================================================= */
 
 @media (max-width: 430px) {
@@ -2191,7 +2080,7 @@ html[data-theme="dark"] .contactoItem:hover {
 }
 
 /* =========================================================
-   15. ACCESIBILIDAD Y MOVIMIENTO REDUCIDO
+   14. ACCESIBILIDAD Y MOVIMIENTO REDUCIDO
    ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -2205,11 +2094,9 @@ html[data-theme="dark"] .contactoItem:hover {
     }
 }
 
-
-
-/* =====================================================
-   NOTIFICACIONES GENERALES - DELI AREPAS JD
-===================================================== */
+/* =========================================================
+   15. NOTIFICACIONES GENERALES - DELI AREPAS JD
+   ========================================================= */
 
 .notificaciones-inicio {
     width: min(92%, 680px);

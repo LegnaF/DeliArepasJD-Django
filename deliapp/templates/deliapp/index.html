@@ -252,7 +252,7 @@
 
                         <!-- Icono decorativo de la tarjeta -->
                         <div class="iconContainer" aria-hidden="true">
-                            ◎
+                            🎯
                         </div>
 
                         <!-- Identificación de la misión empresarial -->
@@ -454,22 +454,19 @@
                         {% csrf_token %}
 
 
+                        
                         <!-- NOMBRE -->
                         <div class="formGroup">
 
-                            <!-- Etiqueta asociada al campo de nombre del formulario Django -->
                             <label
                                 class="formLabel"
                                 for="{{ form.nombre.id_for_label }}"
                             >
-                                Nombre Completo
+                                Nombre
                             </label>
 
-
-                            <!-- Renderiza el campo de nombre definido en el formulario -->
                             {{ form.nombre }}
 
-                            <!-- Comprueba si existen errores de validación en el campo -->
                             {% if form.nombre.errors %}
                                 <div class="formError" role="alert">
                                     {{ form.nombre.errors }}
@@ -478,6 +475,26 @@
 
                         </div>
 
+
+                        <!-- APELLIDO -->
+                        <div class="formGroup">
+
+                            <label
+                                class="formLabel"
+                                for="{{ form.apellido.id_for_label }}"
+                            >
+                                Apellido
+                            </label>
+
+                            {{ form.apellido }}
+
+                            {% if form.apellido.errors %}
+                                <div class="formError" role="alert">
+                                    {{ form.apellido.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
 
                         <!-- CORREO O CELULAR -->
                         <div class="formGroup">
